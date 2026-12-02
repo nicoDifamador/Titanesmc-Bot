@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Bot multipropósito oficial de TitanesMC, basado en Milrato.",
   "private": true,
+  "overrides": {
+    "discord-giveaways": {
+      "deepmerge-ts": "^8.0.2",
+      "serialize-javascript": "^7.1.4"
+    }
+  },
   "engines": {
     "node": ">=22.12.0"
   },
