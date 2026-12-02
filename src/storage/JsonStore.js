@@ -97,6 +97,33 @@ class JsonStore {
     return this.get(key, property);
   }
 
+  push(key, value, property) {
+    const current = this.get(key, property);
+    const next = Array.isArray(current) ? current : [];
+    next.push(clone(value));
+    this.set(key, next, property);
+    return clone(next);
+  }
+
+  inc(key, property, amount = 1) {
+    const current = Number(this.get(key, property) || 0) + Number(amount);
+    this.set(key, current, property);
+    return current;
+  }
+
+  dec(key, property, amount = 1) {
+    return this.inc(key, property, -Number(amount));
+  }
+
+  math(key, operator, amount, property) {
+    const current = Number(this.get(key, property) || 0);
+    const operand = Number(amount);
+    const operations = { "+": current + operand, "-": current - operand, "*": current * operand, "/": current / operand };
+    if (!Object.prototype.hasOwnProperty.call(operations, operator)) throw new Error(`Unsupported math operator: ${operator}`);
+    this.set(key, operations[operator], property);
+    return operations[operator];
+  }
+
   filter(predicate) {
     const values = Object.values(this.data).map(clone).filter(predicate);
     return { array: () => values.slice(), length: values.length };
