@@ -56,3 +56,47 @@ if (!Object.getOwnPropertyDescriptor(Discord.Guild.prototype, "me")) {
 }
 
 module.exports = Discord;
+
+function normalizePayload(payload, options) {
+  if (payload instanceof Discord.EmbedBuilder) {
+    return [{ ...(options || {}), embeds: [payload] }];
+  }
+  if (payload instanceof Discord.AttachmentBuilder) {
+    return [{ ...(options || {}), files: [payload] }];
+  }
+  return options === undefined ? [payload] : [payload, options];
+}
+
+const messageReply = Discord.Message.prototype.reply;
+Discord.Message.prototype.reply = function reply(payload, options) {
+  return messageReply.apply(this, normalizePayload(payload, options));
+};
+
+const messageEdit = Discord.Message.prototype.edit;
+Discord.Message.prototype.edit = function edit(payload, options) {
+  return messageEdit.apply(this, normalizePayload(payload, options));
+};
+
+const messageDelete = Discord.Message.prototype.delete;
+Discord.Message.prototype.delete = function del(options) {
+  if (!options || typeof options.timeout !== "number") return messageDelete.call(this, options);
+  const timeout = options.timeout;
+  return new Promise(resolve => setTimeout(() => messageDelete.call(this).then(resolve).catch(resolve), timeout));
+};
+
+for (const ChannelType of [Discord.TextChannel, Discord.DMChannel, Discord.ThreadChannel]) {
+  if (!ChannelType?.prototype?.send) continue;
+  const channelSend = ChannelType.prototype.send;
+  ChannelType.prototype.send = function send(payload, options) {
+    return channelSend.apply(this, normalizePayload(payload, options));
+  };
+  if (ChannelType.prototype.awaitMessages) {
+    const awaitMessages = ChannelType.prototype.awaitMessages;
+    ChannelType.prototype.awaitMessages = function collect(filterOrOptions, options) {
+      if (typeof filterOrOptions === "function") {
+        return awaitMessages.call(this, { ...(options || {}), filter: filterOrOptions });
+      }
+      return awaitMessages.call(this, filterOrOptions);
+    };
+  }
+}
