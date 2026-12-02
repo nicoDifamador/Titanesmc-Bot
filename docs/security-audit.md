@@ -7,6 +7,7 @@
 - El bloque de evaluación arbitraria (`eval`) del upstream fue retirado.
 - La categoría `🔞 NSFW Commands` se conserva como referencia histórica, pero no se carga en el runtime de TitanesMC.
 - El arranque sin `DISCORD_TOKEN` falla de forma explícita y no intenta autenticarse.
+- `npm test` cubre imports, sintaxis, operaciones del store JSON, operaciones del store MariaDB con pool simulado y normalización del adaptador musical.
 
 ## Riesgos pendientes antes de producción
 
