@@ -1,5 +1,5 @@
 const config = require("../config")
-const { ActivityType } = require("discord.js");
+const { ActivityType, ChannelType, PermissionFlagsBits } = require("discord.js");
 console.log("Loading Setups".brightCyan)
 const functions = require("../functions");
 const { inviteUrl, supportLine, websiteLine } = require("../src/branding");
@@ -304,8 +304,8 @@ module.exports = (client) => {
                 .reduce((string, category) => string + "\n\n" + category);
         let channel = guild.channels.cache.find(
             channel =>
-              channel.type === "text" &&
-              channel.permissionsFor(guild.me).has("SEND_MESSAGES")
+              channel.type === ChannelType.GuildText &&
+              channel.permissionsFor(guild.me).has(PermissionFlagsBits.SendMessages)
           );
          channel.send(embed.setDescription(info.substr(0,1950) + `\`... to see all other cmds type: \`${config.prefix}help\``));
          channel.send("**TUTORIAL VIDEO:**\nhttps://youtu.be/DpWLmoLd84Y")
@@ -316,26 +316,26 @@ module.exports = (client) => {
                 try{
                     const channel = newState.member.guild.channels.cache.find(
                         channel =>
-                          channel.type === "text" &&
+                          channel.type === ChannelType.GuildText &&
                           ( channel.name.includes("cmd") ||channel.name.includes("command") ||  channel.name.includes("bot") ) &&
-                          channel.permissionsFor(newState.member.guild.me).has("SEND_MESSAGES")
+                          channel.permissionsFor(newState.member.guild.me).has(PermissionFlagsBits.SendMessages)
                       );
                       channel.send("Don't unmute me!, i muted my self again! This safes Data so it gives you a faster and smoother experience")
                       let queue = client.distube.getQueue(newState.member.guild.id);
                       if(!queue) return console.log("NO QUEUE");
-                      queue.connection.voice.setDeaf(true);
+                      queue.voice.setSelfDeaf(true);
                 }catch (error) {
                     try{
                         console.log(error)
                         const channel = newState.member.guild.channels.cache.find(
                             channel =>
-                              channel.type === "text" &&
-                              channel.permissionsFor(newState.member.guild.me).has("SEND_MESSAGES")
+                            channel.type === ChannelType.GuildText &&
+                          channel.permissionsFor(newState.member.guild.me).has(PermissionFlagsBits.SendMessages)
                           );
                           channel.send("Don't unmute me!, i muted my self again! This safes Data so it gives you a faster and smoother experience")
                           let queue = client.distube.getQueue(newState.member.guild.id);
                           if(!queue) return console.log("NO QUEUE");
-                          queue.connection.voice.setDeaf(true);
+                          queue.voice.setSelfDeaf(true);
                     }catch (error) {
                         console.log(error)
                     }

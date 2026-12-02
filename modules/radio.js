@@ -120,26 +120,23 @@ else {
          .setFooter(client.user.username, client.user.displayAvatarURL())  
      )
 
-      //If not in the same channel return error
-      if (message.guild.me.connection && channel !== message.guild.me.voice.channel)
-      return message.reply(`You must be in the same Voice Channel as me`);
-
-    if(!volume) volume = 50
-    
-    //try to join the Channel
-    let connection = await channel.join().catch(console.error);
-    //mute yourself
-    try{  await connection.voice.setSelfDeaf(true); }catch{  }
-    try{  await connection.voice.setDeaf(true);    }catch{  }
-
+    const currentQueue = client.distube.getQueue(message.guild);
+    if (currentQueue?.voiceChannel && currentQueue.voiceChannel.id !== channel.id) {
+      return message.reply("Debes estar en el mismo canal de voz que el bot.");
+    }
+    if (currentQueue) await currentQueue.stop().catch(() => {});
     try {
-      const dispatcher = await connection.play(song.url);
-      await dispatcher.setVolumeLogarithmic(volume / 100)
-      dispatcher.on("end", end => { channel.leave(); });
-      dispatcher.on("error", end => { channel.leave(); });
+      await client.distube.play(channel, song.url, {
+        message,
+        textChannel: message.channel,
+        member: message.member,
+        metadata: { radio: true, station: song.title },
+      });
+      const queue = client.distube.getQueue(message.guild);
+      if (queue) queue.setVolume(Number(volume || 50));
     } catch (error) {
-      console.error(error);
-      await channel.leave();
+      console.error("Interactive radio failed:", error.message);
+      return message.reply("No pude iniciar esta estación de radio.");
     }
   
 }catch(e){console.log("RADIO:".underline.red + " :: " + e.stack.toString().red)}

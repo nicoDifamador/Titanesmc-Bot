@@ -1,5 +1,5 @@
 const config = require("../config")
-const {MessageEmbed} = require("discord.js")
+const { MessageEmbed, ChannelType, PermissionFlagsBits } = require("discord.js")
 module.exports = function (bot, options) {
     const description = {
         name: "jointocreate",
@@ -9,7 +9,7 @@ module.exports = function (bot, options) {
     let disabled = new MessageEmbed()
     .setColor(config.colors.no)
     .setTitle("Your Owner disabled all Join to Creates Channels! Sorry")
-    .setFooter("Milrato", config.AVATARURL)
+    .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
     console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${description.version} from ("${description.filename}")`.bold.green)
 
@@ -25,23 +25,23 @@ module.exports = function (bot, options) {
   let oldchanelid = "unknown"
   if (oldState && oldState.channel && oldState.channel.parent && oldState.channel.parent.name) oldparentname = oldState.channel.parent.name
   if (oldState && oldState.channel && oldState.channel.name) oldchannelname = oldState.channel.name
-  if (oldState && oldState.channelID) oldchanelid = oldState.channelID
+  if (oldState && oldState.channelId) oldchanelid = oldState.channelId
 
   let newparentname = "unknown"
   let newchannelname = "unknown"
   let newchanelid = "unknown"
   if (newState && newState.channel && newState.channel.parent && newState.channel.parent.name) newparentname = newState.channel.parent.name
   if (newState && newState.channel && newState.channel.name) newchannelname = newState.channel.name
-  if (newState && newState.channelID) newchanelid = newState.channelID
+  if (newState && newState.channelId) newchanelid = newState.channelId
 
-  if (oldState.channelID) {
+  if (oldState.channelId) {
       if (typeof oldState.channel.parent !== "undefined") {
           oldChannelName = `${oldparentname}\n\t**${oldchannelname}**\n*${oldchanelid}*`
       } else {
           oldChannelName = `-\n\t**${oldparentname}**\n*${oldchanelid}*`
       }
   }
-  if (newState.channelID) {
+  if (newState.channelId) {
       if (typeof newState.channel.parent !== "undefined") {
           newChannelName = `${newparentname}\n\t**${newchannelname}**\n*${newchanelid}*`
       } else {
@@ -49,7 +49,7 @@ module.exports = function (bot, options) {
       }
   }
   // JOINED V12
-  if (!oldState.channelID && newState.channelID) {
+  if (!oldState.channelId && newState.channelId) {
     bot.setups.ensure(newState.guild.id, {
       jointocreate: {
           enabled: false,
@@ -58,13 +58,13 @@ module.exports = function (bot, options) {
       }
     });
     let jointocreate = bot.setups.get(newState.guild.id, "jointocreate");
-   if(!jointocreate.channels.includes(newState.channelID)) return;
+   if(!jointocreate.channels.includes(newState.channelId)) return;
    if(!jointocreate.enabled) return newState.member.send(disabled).catch(e=>console.log("JOIN_TO_CREATE:".underline.red + " :: " + e.stack.toString().red));
     jointocreatechannel(newState);  
    
   }
   // LEFT V12
-  if (oldState.channelID && !newState.channelID) {
+  if (oldState.channelId && !newState.channelId) {
     bot.setups.ensure(newState.guild.id, {
       jointocreate: {
           enabled: false,
@@ -73,12 +73,12 @@ module.exports = function (bot, options) {
       }
   });
       let jointocreate = bot.setups.get(newState.guild.id, "jointocreate");
-      if (jointocreate.tempchannels.includes(oldState.channelID)) {
+      if (jointocreate.tempchannels.includes(oldState.channelId)) {
         if(!jointocreate.enabled) return newState.member.send(disabled).catch(e=>console.log("JOIN_TO_CREATE:".underline.red + " :: " + e.stack.toString().red));
-            var vc = oldState.guild.channels.cache.get(oldState.channelID);
+            var vc = oldState.guild.channels.cache.get(oldState.channelId);
             if (vc.members.size < 1) { 
               try{
-              bot.setups.remove(newState.guild.id, oldState.channelID, "jointocreate.tempchannels");
+              bot.setups.remove(newState.guild.id, oldState.channelId, "jointocreate.tempchannels");
               }catch{}
               console.log(oldState.member.user.username + "#" + oldState.member.user.discriminator + " :: Room wurde gelöscht")
             return vc.delete().catch(e=> console.log("JOIN_TO_CREATE:".underline.red + " :: " + e.stack.toString().red)); 
@@ -90,7 +90,7 @@ module.exports = function (bot, options) {
       
     
   }
-  if (oldState.channelID && newState.channelID) {
+  if (oldState.channelId && newState.channelId) {
     bot.setups.ensure(newState.guild.id, {
       jointocreate: {
           enabled: false,
@@ -99,18 +99,18 @@ module.exports = function (bot, options) {
       }
   });
     // False positive check
-    if (oldState.channelID !== newState.channelID) {
+    if (oldState.channelId !== newState.channelId) {
       let jointocreate = bot.setups.get(newState.guild.id, "jointocreate");
       
-      if(jointocreate.channels.includes(newState.channelID)) {
+      if(jointocreate.channels.includes(newState.channelId)) {
         if(!jointocreate.enabled) return newState.member.send(disabled).catch(e=>console.log("JOIN_TO_CREATE:".underline.red + " :: " + e.stack.toString().red));
         jointocreatechannel(oldState);  
       }
-      if (jointocreate.tempchannels.includes(oldState.channelID)) {
-         var vc = oldState.guild.channels.cache.get(oldState.channelID);
+      if (jointocreate.tempchannels.includes(oldState.channelId)) {
+         var vc = oldState.guild.channels.cache.get(oldState.channelId);
         if (vc.members.size < 1) { 
           try{
-            bot.setups.remove(newState.guild.id, oldState.channelID, "jointocreate.tempchannels");
+            bot.setups.remove(newState.guild.id, oldState.channelId, "jointocreate.tempchannels");
             }catch{}
           console.log(oldState.member.user.username + "#" + oldState.member.user.discriminator + " :: Room wurde gelöscht")
         return vc.delete().catch(e=> console.log("JOIN_TO_CREATE:".underline.red + " :: " + e.stack.toString().red)); 
@@ -123,21 +123,21 @@ module.exports = function (bot, options) {
   async function jointocreatechannel(user) {
     console.log(user.member.user.username + "#" + user.member.user.discriminator + " :: Created a Room")
     await user.guild.channels.create(`┇${user.member.user.username}'s Room`, {
-      type: 'voice',
+      type: ChannelType.GuildVoice,
       parent: user.channel.parent.id, //ADMINISTRATOR
       permissionOverwrites: [
         {
           id: user.id,
-          allow: ['MANAGE_CHANNELS'],
+          allow: [PermissionFlagsBits.ManageChannels],
         },
         {
           id: user.guild.id,
-          allow: ['VIEW_CHANNEL'],
+          allow: [PermissionFlagsBits.ViewChannel],
         },
       ],
     }).then(async vc => {
       user.setChannel(vc);
-      bot.setups.push(newState.guild.id, vc.id, "jointocreate.tempchannels");
+      bot.setups.push(user.guild.id, vc.id, "jointocreate.tempchannels");
     })
   }
   }catch(e){console.log("JOIN_TO_CREATE:".underline.red + " :: " + e.stack.toString().red)}
