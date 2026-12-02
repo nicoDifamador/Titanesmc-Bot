@@ -11,7 +11,7 @@
 
 ## Riesgos pendientes antes de producción
 
-1. `npm audit --omit=dev` todavía reporta vulnerabilidades heredadas del árbol antiguo: 7 moderadas, 11 altas y 1 crítica en la auditoría local actual. Hay que reemplazar paquetes legacy y repetir la auditoría antes de publicar.
+1. `npm audit --omit=dev` todavía reporta vulnerabilidades heredadas del árbol antiguo: 7 moderadas, 3 altas y 0 críticas en la auditoría local actual. Hay que reemplazar paquetes legacy y repetir la auditoría antes de publicar.
 2. La compatibilidad Discord.js 12 → 14 todavía usa un puente temporal (`src/discord-compat.js`). Los comandos de música, radio y eventos deben migrarse a APIs nativas modernas y probarse con un servidor de staging.
 3. Persisten enlaces de marca del upstream en funciones visuales y algunos mensajes heredados. Deben pasar a la configuración TitanesMC o eliminarse antes del lanzamiento.
 4. La persistencia actual es un puente JSON local. Hay un esquema inicial en `database/schema.sql`, pero la migración final debe incluir repositorios MariaDB, migraciones, backups y comprobación de restauración.

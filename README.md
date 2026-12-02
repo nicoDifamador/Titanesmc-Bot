@@ -8,6 +8,7 @@ El proyecto parte del código upstream documentado en [UPSTREAM.md](docs/UPSTREA
 
 - Node.js 22.12 o superior.
 - FFmpeg disponible en el sistema para reproducción y filtros de audio.
+- Una librería Opus compatible; la instalación usa `opusscript` para evitar el binario nativo de `@discordjs/opus`.
 - Un bot de Discord con `Message Content Intent`, `Guild Members` y `Presence Intent` habilitados cuando la instalación lo requiera.
 - Para producción: almacenamiento persistente y, antes del lanzamiento final, MariaDB.
 
