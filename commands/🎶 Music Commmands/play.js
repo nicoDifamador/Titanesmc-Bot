@@ -2,7 +2,7 @@ const functions = require("../../functions")
 const config = require("../../config")
 var { getData, getPreview } = require("spotify-url-info");
 const ytsr = require("youtube-sr")
-const DeezerPublicApi = require('deezer-public-api');
+const { DeezerPublicApi } = require('deezer-public-api');
 let deezer = new DeezerPublicApi();
 module.exports = {
     name: "play",
