@@ -1,6 +1,7 @@
 const Discord = require("discord.js")
 const config = require("../../config")
 const { version } = require("discord.js");
+const { inviteUrl, supportLine, websiteLine } = require("../../src/branding")
 module.exports = {
     name: "info",
     category: "⚙️ Utility Commands",
@@ -30,7 +31,7 @@ module.exports = {
     const embed = new Discord.MessageEmbed()
         .setAuthor(
             `Information about the ${client.user.username} Bot`,
-            config.AVATARURL, "https://discord.com/api/oauth2/authorize?client_id=798583657592782868&permissions=8&scope=bot%20applications.commands"
+            config.AVATARURL, inviteUrl(client)
         )
         .setColor(config.colors.yes)
         .addFields(
@@ -104,10 +105,10 @@ module.exports = {
     \u200b
     `)
     
-    .addField("***BOT BY:***", `
-    >>> <@442355791412854784>  \`Tomato#6966\` [\`Website\`](https://musicium.eu)
-    `) .addField("***SUPPORT:***", `
-    >>> [\`Server\`](https://discord.gg/JtHCfTMem2) | [\`Musicium - Website\`](https://musicium.eu) | [\`Invite\`](https://discord.com/oauth2/authorize?client_id=789845410998779904&permissions=8&scope=bot%20applications.commands/)
+    .addField("***TITANESMC:***", `
+    >>> ${websiteLine()} | [\`Invitar\`](${inviteUrl(client)})
+    `) .addField("***SOPORTE:***", `
+    >>> ${supportLine()}
     `).setFooter(client.user.username, config.AVATARURL)
     message.channel.send(embed)
   }

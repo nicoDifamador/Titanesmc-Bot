@@ -2,6 +2,7 @@ const { MessageEmbed } = require("discord.js");
 const { stripIndents } = require("common-tags");
 const config = require("../../config")
 const functions = require("../../functions")
+const { inviteUrl, supportLine, websiteLine } = require("../../src/branding")
 module.exports = {
     name: "help",
     aliases: ["h"],
@@ -22,13 +23,13 @@ module.exports = {
 async function getAll(client, message) {
     const embed = new MessageEmbed()
         .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
-        .addField("**__BOT BY:__**", `
-        >>> <@442355791412854784> \`Tomato#6966\` [\`Website\`](https://musicium.eu) [\`INVITE\`](https://discord.com/api/oauth2/authorize?client_id=798583657592782868&permissions=8&scope=bot%20applications.commands)
+        .addField("**__TITANESMC BOT:__**", `
+        >>> ${websiteLine()} | [\`INVITAR\`](${inviteUrl(client)})
         `)
             .addField("**__Music - Supported sources__**", `
         >>> \`Youtube\`, \`Spotify\`, \`Soundcloud\`, [\`More\`](https://links.musicium.eu), ...
         `)
-        .addField("**__TUTORIAL VIDEO__**", "https://youtu.be/DpWLmoLd84Y\n\n[\`Support Server\`](https://discord.gg/wvCp7q88G3)")
+        .addField("**__SOPORTE__**", supportLine())
         .setFooter(`To see command descriptions and usage type   ${prefix}help [CMD Name]`, config.AVATARURL)
         .setTitle(`Help Menu\n\nPrefix: \`${prefix}\``)
         .setDescription("***Use the Prefix infront of EACH command, to see its properties!***\n\n***TO GET STARTED:*** Type: `//setup`")
