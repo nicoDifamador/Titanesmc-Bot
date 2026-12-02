@@ -23,6 +23,8 @@ module.exports = {
     user: process.env.DB_USER || "titanesmc",
     password: process.env.DB_PASSWORD || "",
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 5),
+    connectTimeout: Number(process.env.DB_CONNECT_TIMEOUT || 5000),
+    acquireTimeout: Number(process.env.DB_ACQUIRE_TIMEOUT || 5000),
   },
   links: {
     website: process.env.BOT_WEBSITE_URL || "",
