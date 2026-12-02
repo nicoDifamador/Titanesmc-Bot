@@ -42,10 +42,6 @@ module.exports = {
             client.distube.stop(message);
         } catch {}
 
-        try {
-            voicestate.channel.leave();
-        } catch {}
-
     }, Number(args[0]) * 1000 * 60 * 60)
   }
 };

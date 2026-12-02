@@ -30,9 +30,5 @@ module.exports = {
         client.distube.stop(message);
     } catch {
     }
-    try {
-         message.member.voice.channel.leave();
-    } catch (error) {
-    }
   }
   };
