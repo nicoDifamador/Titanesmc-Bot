@@ -32,7 +32,7 @@ module.exports = {
         try {
             let embed = new Discord.MessageEmbed()
                 .setColor(color)
-                .setAuthor(message.author.tag , message.member.user.displayAvatarURL({ dynamic: true }), "https://dc.musicium.eu")
+                .setAuthor(message.author.tag , message.member.user.displayAvatarURL({ dynamic: true }), config.links.website || undefined)
                 .setFooter(client.user.username, client.user.displayAvatarURL());
             if (title) embed.setTitle(title);
             if (description) embed.setDescription(description);
@@ -121,7 +121,7 @@ module.exports = {
             .addField("❔ Filter:", `>>> ${queue.filter || "<:NO:805375191819616266>"}`, true)
             .addField("🎧 DJ-Role:", `>>> ${message.guild.roles.cache.get(client.settings.get(message.guild.id, `djrole`)) ? message.guild.roles.cache.get(client.settings.get(message.guild.id, `djrole`)) : "\`No Dj-Role setu+\`"}`, true)
             .setFooter(client.user.username, client.user.displayAvatarURL())
-            .setAuthor(message.author.tag , message.member.user.displayAvatarURL({ dynamic: true }), "https://milrato.musicium.eu")
+            .setAuthor(message.author.tag , message.member.user.displayAvatarURL({ dynamic: true }), config.links.website || undefined)
             .setThumbnail(song.thumbnail)
     
             var playingMessage = await message.channel.send(embed1)

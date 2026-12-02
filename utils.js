@@ -25,8 +25,8 @@ exports.formatNumber = (number) => {
 
 const randomFooter = () => {
     return exports.randomSelection([
-        'MILRATO by Tomato#6966',
-        'MILRATO by Tomato#6966',
+        'TitanesMC Bot',
+        'TitanesMC Bot',
     ]);
 };
 

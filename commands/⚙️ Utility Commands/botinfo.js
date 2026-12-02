@@ -57,7 +57,7 @@ module.exports = {
           .addField("💻 Platform", `\`\`${os.platform()}\`\``, true)
           .addField("API Latency", `\`${(client.ws.ping)}ms\``, true)
           
-          .setFooter("Coded by:    Tomato#6966",config.AVATARURL)
+          .setFooter("TitanesMC Bot",config.AVATARURL)
       message.channel.send(botinfo)
   });
   }

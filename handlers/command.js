@@ -1,5 +1,5 @@
 const { readdirSync } = require("fs");
-const { EmbedBuilder, PermissionFlagsBits } = require("discord.js");
+const { EmbedBuilder } = require("discord.js");
 const ascii = require("ascii-table");
 const config = require("../config");
 
@@ -41,7 +41,6 @@ module.exports = client => {
   });
 
   const music = client.distube;
-  const messageFor = queue => client.musicMessages.get(queue.id) || queue.textChannel;
   const send = (queue, title, description, color = config.colors.yes) => {
     const channel = queue?.textChannel;
     if (!channel) return;
@@ -53,7 +52,6 @@ module.exports = client => {
   music.on("initQueue", queue => {
     queue.autoplay = false;
     queue.volume = 30;
-    client.musicMessages.set(queue.id, client.musicMessages.get(queue.id));
   });
 
   music.on("playSong", (queue, song) => {

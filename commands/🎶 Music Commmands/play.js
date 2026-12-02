@@ -16,7 +16,7 @@ module.exports = {
              if(client.settings.get(message.guild.id, `djroles`).toString()!==""){
               let isdj=false;
               let leftb = "";
-                  if(client.settings.get(message.guild.id, `djroles`).join("") === "") 
+                  if(client.settings.get(message.guild.id, `djroles`).join("") === "")
                       leftb = "no Channels, aka all Channels are Bot Channels"
                   else
                       for(let i = 0; i < client.settings.get(message.guild.id, `djroles`).length; i++){
@@ -40,9 +40,9 @@ module.exports = {
           let items = result.data;
           let songsarray = [];
           let tracklength = items.length;
-         /* if(tracklength > 25) 
+         /* if(tracklength > 25)
           {
-              message.reply("the current maximum of tracks for deezer playlists are 25 tracks, if you wanna use bigger playlists, then dm `Tomato#6966`\n\nI will use the first 25 songs!"); 
+              message.reply("El máximo actual para playlists de Deezer es de 25 canciones; se usarán las primeras 25.");
               tracklength = 25;
           } */
           functions.embedbuilder(client, 5000, message, config.colors.yes, "<:youtube:769675858431705109> Fetching the songs!", "This will take me around about: " + tracklength/2 + " seconds");
@@ -63,9 +63,9 @@ module.exports = {
         let items = info.tracks.items;
         let songsarray = [];
         let tracklength = items.length;
-        if(tracklength > 25) 
+        if(tracklength > 25)
         {
-            message.reply("the current maximum of tracks for spotify playlists are 25 tracks, if you wanna use bigger playlists, then dm `Tomato#6966`\n\nI will use the first 25 songs!"); 
+            message.reply("El máximo actual para playlists de Spotify es de 25 canciones; se usarán las primeras 25.");
             tracklength = 25;
         }
         functions.embedbuilder(client, 5000, message, config.colors.yes, "<:youtube:769675858431705109> Fetching the songs!", "This will take me around about: " + tracklength/2 + " seconds");

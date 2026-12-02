@@ -27,7 +27,7 @@ async function getAll(client, message) {
         >>> ${websiteLine()} | [\`INVITAR\`](${inviteUrl(client)})
         `)
             .addField("**__Music - Supported sources__**", `
-        >>> \`Youtube\`, \`Spotify\`, \`Soundcloud\`, [\`More\`](https://links.musicium.eu), ...
+        >>> \`Youtube\`, \`Spotify\`, \`Soundcloud\`, \`More sources configured by TitanesMC\`, ...
         `)
         .addField("**__SOPORTE__**", supportLine())
         .setFooter(`To see command descriptions and usage type   ${prefix}help [CMD Name]`, config.AVATARURL)

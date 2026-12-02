@@ -1,6 +1,8 @@
 
+const Discord = require("discord.js")
 const functions = require("../../functions")
 const config = require("../../config")
+const { supportLine } = require("../../src/branding")
 module.exports = {
     name: "support",
 	aliases: ["sup"],
@@ -12,7 +14,7 @@ module.exports = {
             new Discord.MessageEmbed()
                 .setColor(config.colors.yes)
                 .setFooter(client.user.username, config.AVATARURL) 
-                .setAuthor(""+client.user.username + " | Support", client.user.displayAvatarURL(), "https://milrato.eu")
-                .setDescription("[\`Server\`](https://discord.gg/wvCp7q88G3)")
+                .setAuthor(""+client.user.username + " | Soporte", client.user.displayAvatarURL(), config.links.website || undefined)
+                .setDescription(supportLine())
             )}
 }
