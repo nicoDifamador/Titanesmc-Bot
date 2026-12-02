@@ -1,7 +1,7 @@
 
 const api = require('novelcovid');
 const { Client, Collection, MessageEmbed } = require(`discord.js`);
-const config = require("../../config.json")
+const config = require("../../config")
 const path = require("path");
 module.exports = {
 

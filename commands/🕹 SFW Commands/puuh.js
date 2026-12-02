@@ -17,7 +17,7 @@ const ranmemes = [
   "https://i.pinimg.com/originals/61/82/50/618250c7a0f561d9188226352d5c69b0.png",
   "https://www.thebestsocial.media/de/wp-content/uploads/sites/3/2019/04/Pu-1.png",
 ]
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "puuh",
   category: "🕹 SFW Commands",

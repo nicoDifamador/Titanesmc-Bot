@@ -1,5 +1,5 @@
 //Here the command starts
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
 	//definition
 	name: "resetranking", //the name of the command 

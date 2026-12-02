@@ -1,7 +1,7 @@
 const Canvas = require('canvas');
 const { MessageEmbed } = require('discord.js');
 const Discord = require(`discord.js`);
-const config = require("../../config.json")
+const config = require("../../config")
 const canvacord = require("canvacord");
 const path = require("path");
 module.exports = {

@@ -1,5 +1,5 @@
 const Discord = require("discord.js")
-const config = require("./config.json")
+const config = require("./config")
 const functions = require("./functions2")
 module.exports = {
     getMember: function(message, toFind = '') {
@@ -307,7 +307,7 @@ module.exports = {
                     .join(", ");
             }
             let prefix = client.settings.get(message.guild.id, `prefix`);
-            if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config.json file
+            if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
         
             let embeds = [];
             let k = 10;

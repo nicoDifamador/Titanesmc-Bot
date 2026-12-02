@@ -1,7 +1,4 @@
 
-/* INDEX.js
-	const reactionrole = require("./modules/reactionrole"); reactionrole(client); 
-*/
 module.exports = (client) => {
     //ADDING ROLES
     const description = {

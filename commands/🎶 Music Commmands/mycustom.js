@@ -1,5 +1,5 @@
 const functions = require("../../functions")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
     name: "mycustom",
     category: "🎶 Music Commmands",

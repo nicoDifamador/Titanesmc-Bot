@@ -1,7 +1,7 @@
 const { stripIndents } = require("common-tags");
 const insta = require("user-instagram");
 const { Client, Collection, MessageEmbed } = require(`discord.js`);
-const config = require("../../config.json")
+const config = require("../../config")
 const path = require("path");
 module.exports = {
 

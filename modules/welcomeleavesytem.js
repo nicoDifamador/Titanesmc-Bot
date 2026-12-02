@@ -1,4 +1,4 @@
-const config = require("../config.json");
+const config = require("../config");
 const { MessageEmbed,MessageAttachment } = require("discord.js");
 const { Welcomer, Leaver } = require("canvacord");
 const fetch = require("node-fetch");

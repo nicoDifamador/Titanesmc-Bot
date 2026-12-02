@@ -5,7 +5,7 @@ const Discord = require(`discord.js`);
 const canvacord = require("canvacord");
 
 const functions = require("../../functions")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "beautiful",
 	aliases: ["beautiful"],

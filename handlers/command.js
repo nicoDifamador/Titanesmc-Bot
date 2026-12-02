@@ -1,6 +1,6 @@
 const { readdirSync } = require("fs");
 
-const config = require("../config.json")
+const config = require("../config")
 const ascii = require("ascii-table");
 let table = new ascii("Commands");
 const functions = require("../functions");

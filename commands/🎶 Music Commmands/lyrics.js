@@ -1,5 +1,5 @@
 const { KSoftClient } = require('@ksoft/api');
-const config = require("../../config.json")
+const config = require("../../config")
 const ksoft = new KSoftClient(config.ksoftapi);
 const functions = require("../../functions")
 module.exports = {

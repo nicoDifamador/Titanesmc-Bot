@@ -1,4 +1,4 @@
-const config = require("../config.json");
+const config = require("../config");
 const { MessageEmbed } = require("discord.js");
 const fetch = require("node-fetch");
 module.exports = function (client, options) {
@@ -35,7 +35,8 @@ module.exports = function (client, options) {
           files: ['./something.txt']
       })
      
-      fetch(`http://api.brainshop.ai/get?bid=153861&key=0ZjvbPWKAxJvcJ96&uid=1&msg=${encodeURIComponent(message)}`)
+      if (!config.brainshopApiKey) return message.channel.send("El chatbot no está configurado todavía.");
+      fetch(`https://api.brainshop.ai/get?bid=${encodeURIComponent(config.brainshopBotId)}&key=${encodeURIComponent(config.brainshopApiKey)}&uid=${encodeURIComponent(message.author.id)}&msg=${encodeURIComponent(message.content)}`)
      .then(res => res.json())
      .then(data => {
      message.channel.send(data.cnt).catch(e => console.log("CHATBOT:".underline.red + " :: " + e.stack.toString().red));

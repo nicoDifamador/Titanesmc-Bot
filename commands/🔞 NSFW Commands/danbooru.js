@@ -1,7 +1,7 @@
 const randomPuppy = require('random-puppy');
 const request = require('node-fetch');
 const fs = require("fs")
-const config = require("../../config.json")
+const config = require("../../config")
 const Discord = require('discord.js');
 const booru = require('booru');
 

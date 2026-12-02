@@ -1,11 +1,9 @@
 
 const { MessageEmbed } = require("discord.js");
-const { Client, Collection } = require("discord.js");
-const client = new Client({ disableMentions: "everyone" });
 
 const got = require('got');
 const functions = require("../../functions")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "amazeme",
 	aliases: ["amazeme"],

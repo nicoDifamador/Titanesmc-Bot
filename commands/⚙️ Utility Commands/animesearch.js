@@ -1,6 +1,6 @@
 const Discord = require("discord.js");
 const malScraper = require('mal-scraper');
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "animesearch",
   category: "⚙️ Utility Commands",

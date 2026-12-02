@@ -1,5 +1,5 @@
 const functions = require("../../functions")
-const config = require("../../config.json")
+const config = require("../../config")
 var { getData, getPreview } = require("spotify-url-info");
 const ytsr = require("youtube-sr")
 const DeezerPublicApi = require('deezer-public-api');

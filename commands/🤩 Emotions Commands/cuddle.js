@@ -2,7 +2,7 @@ const client = require('nekos.life');
 const Discord = require('discord.js')
 const neko = new client();
 
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "cuddle",
   category: "🤩 Emotions Commands",

@@ -1,5 +1,5 @@
 const functions = require("../../functions")
-const config = require("../../config.json");
+const config = require("../../config");
 const { MessageEmbed,MessageAttachment } = require("discord.js");
 const Discord = require("discord.js")
 const Canvacord = require("canvacord");

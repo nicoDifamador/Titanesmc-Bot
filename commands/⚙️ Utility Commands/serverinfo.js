@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "serverinfo",
   category: "⚙️ Utility Commands",

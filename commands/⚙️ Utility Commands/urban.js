@@ -1,6 +1,6 @@
 const Discord = require('discord.js')
 const urban = require('urban.js')
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
     name: "urban",
     category: "⚙️ Utility Commands",

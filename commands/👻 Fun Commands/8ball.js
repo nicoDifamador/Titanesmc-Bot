@@ -32,7 +32,7 @@ const answers = [
 ];
 
 const functions = require("../../functions")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
     name: "8ball",
 	aliases: ["8balls"],

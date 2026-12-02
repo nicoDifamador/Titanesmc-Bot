@@ -1,7 +1,6 @@
 
-const { Client, Collection, MessageEmbed } = require("discord.js");
-const config = require("../../config.json")
-const client = new Client({ disableMentions: "everyone" });
+const { MessageEmbed } = require("discord.js");
+const config = require("../../config")
 const got = require('got');
 const path = require("path");
 module.exports = {

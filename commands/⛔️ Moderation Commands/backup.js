@@ -1,5 +1,5 @@
 const Discord = require("discord.js");
-const config = require("../../config.json")
+const config = require("../../config")
 const backup = require("discord-backup");
 backup.setStorageFolder(__dirname+"/backups/");
 module.exports = {

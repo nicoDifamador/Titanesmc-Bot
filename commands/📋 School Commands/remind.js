@@ -4,7 +4,7 @@ const math = require('math-expression-evaluator');
 const stripIndents = require('common-tags').stripIndents;
 const ms = require("ms");
 const { HORIZONTAL_ALIGN_CENTER } = require('jimp');
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "remind",
   aliases: ["remind"],

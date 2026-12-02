@@ -1,5 +1,5 @@
 const functions = require("../../functions")
-const config = require("../../config.json")
+const config = require("../../config")
 //CHARTS
 let {playlist1, playlist2, playlist3, playlist4, playlist5, playlist6} = require("../../playlists.json")
 module.exports = {

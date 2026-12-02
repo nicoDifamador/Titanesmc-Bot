@@ -3,7 +3,7 @@
   ////////////////////////////
   const { MessageEmbed } = require("discord.js");
   const Discord = require("discord.js");
-  const config = require("../config.json")
+  const config = require("../config")
   //all radio stations
   const { Radiostations } = require("../radiostations.json")
   const radios  =  require("../radiostations.json")
@@ -21,7 +21,7 @@
     
   try{
     let prefix = client.settings.get(message.guild.id, `prefix`);
-    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config.json file
+    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
 
  //LINKS
  if(!args[0])

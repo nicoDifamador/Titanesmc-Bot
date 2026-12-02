@@ -1,4 +1,4 @@
-const config = require("../config.json")
+const config = require("../config")
 console.log("Loading Setups".brightCyan)
 const functions = require("../functions");
 const guildonlycounter = new Map();

@@ -1,5 +1,5 @@
 const {  MessageEmbed } = require("discord.js");
-const config = require("../config.json");
+const config = require("../config");
 module.exports = {
     all: async (client) => {
         const description = {name: "logger", filename: "logger.js",version: "4.3" }

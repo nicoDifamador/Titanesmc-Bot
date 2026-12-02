@@ -2,24 +2,32 @@ var colors = require('colors');
 ///////////////MODULES///////////////
 /////////////////////////////////////
 //LOADING CONFIG FOR QUICK
-const config = require("./config.json");
+const config = require("./config");
+require("./src/discord-compat");
 ////////////
-const { Client, Collection } = require("discord.js");
+const { Client, Collection, GatewayIntentBits, Partials } = require("discord.js");
 const Discord = require('discord.js'); 
 const fs = require("fs");
-const DisTube = require("distube");
+const { DisTube } = require("distube");
+const { YouTubePlugin } = require("@distube/youtube");
+const { SpotifyPlugin } = require("@distube/spotify");
+const { SoundCloudPlugin } = require("@distube/soundcloud");
 const Canvas = require('canvas');
 Canvas.registerFont("Genta.ttf", { family: "Genta" }); //loading a font
 //creating the client
 const client = new Client({
-    messageCacheLifetime: 60,
-    fetchAllMembers: false,
-
-    messageCacheMaxSize: 10,
-    shards: "auto",
-    shardCount: 5,
-    disableEveryone: true,
-    partials: ['MESSAGE', 'CHANNEL', 'REACTION']
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.GuildMessageReactions,
+        GatewayIntentBits.GuildVoiceStates,
+        GatewayIntentBits.GuildPresences,
+        GatewayIntentBits.MessageContent,
+        GatewayIntentBits.DirectMessages,
+        GatewayIntentBits.DirectMessageReactions,
+    ],
+    partials: [Partials.Message, Partials.Channel, Partials.Reaction],
 });
 
 client.commands = new Collection();
@@ -28,18 +36,21 @@ client.aliases = new Collection();
 const cooldowns = new Collection();
 //audiosetups
 client.distube = new DisTube(client, {
-    youtubeCookie: config.cookie,
-    searchSongs: true,
     emitNewSongOnly: true,
-    highWaterMark: 1024*1024*64,
-    leaveOnEmpty: true,
-    leaveOnFinish: true,
-    leaveOnStop: true,
-    searchSongs: false,
-    youtubeDL: true,
-    updateYouTubeDL: false,
-    customFilters: config.customs
-})
+    plugins: [
+        new YouTubePlugin(config.cookie ? { cookies: config.cookie } : {}),
+        new SpotifyPlugin({
+            api: {
+                clientId: process.env.SPOTIFY_CLIENT_ID,
+                clientSecret: process.env.SPOTIFY_CLIENT_SECRET,
+            },
+        }),
+        new SoundCloudPlugin({
+            clientId: process.env.SOUNDCLOUD_CLIENT_ID,
+            oauthToken: process.env.SOUNDCLOUD_OAUTH_TOKEN,
+        }),
+    ],
+});
 client.setMaxListeners(0);
 require('events').defaultMaxListeners = 0;
 //Externalfiles setups
@@ -67,15 +78,15 @@ const logger = require("./modules/logger"); logger.all(client);
 
 const functions = require("./functions")
 //databases setups
-const Enmap = require("enmap");
-client.settings = new Enmap({ name: "settings", dataDir: "./databases/settings" }); 
-client.setups = new Enmap({ name: "setups", dataDir: "./databases/setups" }); 
-client.infos = new Enmap({ name: "infos", dataDir: "./databases/infos" }); 
-client.custom = new Enmap({ name: "custom", dataDir: "./databases/playlist" }); 
-client.custom2 = new Enmap({ name: "custom", dataDir: "./databases/playlist2" }); 
-client.points = new Enmap({ name: "points", dataDir: "./databases/ranking" }); 
-client.reactionrole = new Enmap({ name: "reactionrole", dataDir: "./databases/reactionrole" }); 
-client.apply = new Enmap({ name: "apply", dataDir: "./databases/apply" })
+const JsonStore = require("./src/storage/JsonStore");
+client.settings = new JsonStore({ name: "settings", dataDir: "./databases/settings" });
+client.setups = new JsonStore({ name: "setups", dataDir: "./databases/setups" });
+client.infos = new JsonStore({ name: "infos", dataDir: "./databases/infos" });
+client.custom = new JsonStore({ name: "custom", dataDir: "./databases/playlist" });
+client.custom2 = new JsonStore({ name: "custom", dataDir: "./databases/playlist2" });
+client.points = new JsonStore({ name: "points", dataDir: "./databases/ranking" });
+client.reactionrole = new JsonStore({ name: "reactionrole", dataDir: "./databases/reactionrole" });
+client.apply = new JsonStore({ name: "apply", dataDir: "./databases/apply" })
 //registering a command setup
 
 client.on("message", async message => {
@@ -83,30 +94,12 @@ client.on("message", async message => {
     if(!message.guild) return;
     //GET THE PREFIX
     let prefix = client.settings.get(message.guild.id, `prefix`);
-    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config.json file
+    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
 
     if (!message.content.startsWith(prefix) && message.content.includes(client.user.id))
         message.reply(new Discord.MessageEmbed().setColor(config.colors.yes).setAuthor(`${message.author.username}, My prefix is ${prefix}, to get started; type ${prefix}help`, message.author.displayAvatarURL({ dynamic: true }), "https://discord.com/api/oauth2/authorize?client_id=798583657592782868&permissions=8&scope=bot%20applications.commands"));
     if(!message.content.startsWith(prefix)) return;
     
-    const { inspect } = require('util');
-    if (message.content.startsWith(prefix + "eval")) { //if cmd == eval
-        const evalargs = message.content.split(' ');
-        evalargs.shift();
-        //Allowed user:
-        if (message.author.id !== '442355791412854784') return;
-        let evaled;
-        try {
-            if(evalargs.join(' ').includes("token")) return console.log("ERROR NO TOKEN GRABBING ;)");
-            evaled = await eval(evalargs.join(' '));
-            if(evaled.toString().includes(client.token)) return console.log("ERROR NO TOKEN GRABBING ;)"); //just to be 100% sure
-            return message.channel.send("\`\`\`" + inspect(evaled) + "\`\`\`");
-        }
-        catch (error) {
-            console.log(error.toString().red);
-            return message.reply('there was an error during evaluation.');
-        }
-    }
     //CHECK IF IN A BOT CHANNEL OR NOT
     if(client.settings.get(message.guild.id, `botchannel`).toString()!==""){
         if (!client.settings.get(message.guild.id, `botchannel`).includes(message.channel.id) && !message.member.hasPermission("ADMINISTRATOR")) {
@@ -162,7 +155,15 @@ client.on("message", async message => {
         return message.reply(`Unkown command, try: ${prefix}help`)
 });
 
-client.login(config.token);
+if (!config.token) {
+    console.error("DISCORD_TOKEN is required. Copy .env.example to .env and configure it before starting the bot.");
+    process.exitCode = 1;
+} else {
+    client.login(config.token).catch(error => {
+        console.error("Discord login failed:", error.message);
+        process.exitCode = 1;
+    });
+}
 
 //BOT CODED BY: Tomato#6966
 //DO NOT SHARE WITHOUT ALLOW!

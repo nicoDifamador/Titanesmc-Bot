@@ -1,5 +1,5 @@
 const Discord = require("discord.js")
-const config = require("../../config.json")
+const config = require("../../config")
 const { version } = require("discord.js");
 module.exports = {
     name: "info",
@@ -8,7 +8,7 @@ module.exports = {
   usage: "info",
   run: async (client, message, args) => {
     let prefix = client.settings.get(message.guild.id, `prefix`);
-    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config.json file
+    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
     let totalMembers = client.guilds.cache.reduce((c, g) => c + g.memberCount, 0);
     let days = Math.floor(client.uptime / 86400000);
     let hours = Math.floor(client.uptime / 3600000) % 24;

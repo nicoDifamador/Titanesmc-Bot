@@ -5,7 +5,7 @@ const fastwords = ["Hello","Test","WoW","milraf","America","Milrato","Tomato","D
 "seed","arrangement","force","conductor","float","stable","recycle","social","coalition","dangerous","inhibition","install","pioneer","finished","abortion","forge","hallway","cute","fossil","crackpot","expertise","salesperson","name","enchanting","live","love","everything","married","least","children","beautiful","wink","remember","playing","typing","fun","crying",
 "husband","something","mother","years","Year","Yeah","yes","no","ice-cream","actually","brother","sister","lmao","okay","welcome","chair","market","wait","brush","gold","thick","enemy","flexible","amputate","price","bitch","sulphur"];
 const { Client, Collection, MessageEmbed } = require("discord.js");
-const config = require("../../config.json")
+const config = require("../../config")
 const path = require("path");
 module.exports = {
 

@@ -1,4 +1,4 @@
-const eco = require("discord-economy");
+const eco = require("../../src/economy");
 module.exports = {
     name: "coinflip",
     category: "💸 Economy Commands",

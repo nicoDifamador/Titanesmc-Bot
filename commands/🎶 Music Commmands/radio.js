@@ -1,5 +1,5 @@
 const radio = require("../../modules/radio")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
     name: "radio",
     category: "🎶 Music Commmands",

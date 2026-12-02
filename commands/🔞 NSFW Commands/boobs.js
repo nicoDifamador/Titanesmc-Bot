@@ -2,7 +2,7 @@ const superagent = require("node-fetch");
 const Discord = require('discord.js')
 
 const rp = require('request-promise-native');
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
     name: "boobs",
     category: "🔞 NSFW Commands",

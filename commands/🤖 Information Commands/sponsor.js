@@ -1,5 +1,5 @@
 const {MessageEmbed} =require("discord.js")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
 	name: "sponsor",
 	category: "🤖 Information Commands",

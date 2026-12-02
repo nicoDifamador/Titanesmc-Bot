@@ -1,6 +1,6 @@
 const { MessageEmbed } = require("discord.js");
 const { stripIndents } = require("common-tags");
-const config = require("../../config.json")
+const config = require("../../config")
 const functions = require("../../functions")
 module.exports = {
     name: "help",
@@ -12,7 +12,7 @@ module.exports = {
     run: async (client, message, args) => {    
          //GET THE PREFIX
     let prefix = client.settings.get(message.guild.id, `prefix`);
-    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config.json file
+    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
  if (args[0]) {
             return getCMD(client, message, args[0]);
         } else {

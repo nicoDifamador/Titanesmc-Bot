@@ -1,8 +1,5 @@
 
-/* INDEX.js
-	const ticketsystem = require("./modules/simpleticketmodule"); ticketsystem(client); 
-*/
-const config = require("../config.json")
+const config = require("../config")
 
 const discord = require("discord.js");
 const {

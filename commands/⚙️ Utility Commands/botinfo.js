@@ -5,7 +5,7 @@ const m = require("moment-duration-format");
 let os = require('os')
 let cpuStat = require("cpu-stat")
 const ms = require("ms")
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
     name: "botinfo",
     category: "⚙️ Utility Commands",

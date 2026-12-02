@@ -2,7 +2,7 @@ const utils = require('../../utils');
 
 const math = require('math-expression-evaluator');
 const stripIndents = require('common-tags').stripIndents;
-const config = require("../../config.json")
+const config = require("../../config")
 module.exports = {
   name: "e",
   aliases: ["e"],
