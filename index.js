@@ -51,6 +51,7 @@ client.distube = new DisTube(client, {
         }),
     ],
 });
+require("./src/music-adapter").installMusicAdapter(client);
 client.setMaxListeners(0);
 require('events').defaultMaxListeners = 0;
 //Externalfiles setups
