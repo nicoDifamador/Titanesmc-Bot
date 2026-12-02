@@ -6,7 +6,6 @@ module.exports = {
   ...fileConfig,
   token: process.env.DISCORD_TOKEN || fileConfig.token,
   prefix: process.env.BOT_PREFIX || fileConfig.prefix || "!",
-  ksoftapi: process.env.KSOFT_API_KEY || fileConfig.ksoftapi,
   cookie: process.env.YOUTUBE_COOKIE || fileConfig.cookie,
   brainshopApiKey: process.env.BRAINSHOP_API_KEY || "",
   brainshopBotId: process.env.BRAINSHOP_BOT_ID || "153861",
