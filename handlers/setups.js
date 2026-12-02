@@ -1,6 +1,8 @@
 const config = require("../config")
+const { ActivityType } = require("discord.js");
 console.log("Loading Setups".brightCyan)
 const functions = require("../functions");
+const { inviteUrl, supportLine, websiteLine } = require("../src/branding");
 const guildonlycounter = new Map();
 module.exports = (client) => {
    
@@ -8,8 +10,8 @@ module.exports = (client) => {
     client.on("ready", () => {
         setInterval(() => {
             stateswitch = !stateswitch; //change state
-            if (stateswitch) client.user.setActivity(`${config.prefix}help | milrato.eu`, { type: "PLAYING" });
-            else client.user.setActivity(`${client.guilds.cache.reduce((c, g) => c + g.memberCount, 0)} User | ${client.guilds.cache.size} Server`, { type: "PLAYING" });
+            if (stateswitch) client.user.setActivity(`${config.prefix}help | TitanesMC`, { type: ActivityType.Playing });
+            else client.user.setActivity(`${client.guilds.cache.reduce((c, g) => c + g.memberCount, 0)} usuarios | ${client.guilds.cache.size} servidores`, { type: ActivityType.Playing });
         }, 5000); //5 second delay
     
         
@@ -282,11 +284,11 @@ module.exports = (client) => {
         const embed = new MessageEmbed()
             .setColor(config.colors.yes)
             .setTitle('Help Menu - THANKS FOR INVITING ME!')
-                .addField("**__BOT BY:__**", `
-                >>> <@442355791412854784> \`Tomato#6966\` [\`Website\`](https://musicium.eu) [\`INVITE\`](https://discord.com/oauth2/authorize?client_id=789845410998779904&permissions=8&scope=bot%20applications.commands)
+                .addField("**__TITANESMC BOT:__**", `
+                >>> ${websiteLine()} | [\`Invitar\`](${inviteUrl(client)})
                 `)
                     .addField("**__Music - Supported sources__**", `
-                >>> \`Youtube\`, \`Soundcloud\`, [\`More\`](https://links.musicium.eu), ...
+                >>> \`Youtube\`, \`Spotify\`, \`Soundcloud\`
                 `)
             .setFooter("To see command descriptions and usage type   ,help [CMD Name]", client.user.displayAvatarURL())
             

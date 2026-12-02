@@ -1,4 +1,5 @@
 const Discord = require("discord.js");
+const { PermissionFlagsBits } = Discord;
 
 class LegacyEmbedBuilder extends Discord.EmbedBuilder {
   setAuthor(name, iconURL, url) {
@@ -44,7 +45,10 @@ if (!Discord.Collection.prototype.array) {
 
 if (!Discord.GuildMember.prototype.hasPermission) {
   Discord.GuildMember.prototype.hasPermission = function hasPermission(permission) {
-    return this.permissions.has(permission);
+    const normalized = typeof permission === "string"
+      ? PermissionFlagsBits[permission] || PermissionFlagsBits[permission.toUpperCase()] || permission
+      : permission;
+    return this.permissions.has(normalized);
   };
 }
 
