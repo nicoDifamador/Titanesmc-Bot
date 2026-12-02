@@ -1,7 +1,7 @@
 
 const { MessageEmbed } = require("discord.js");
 
-const got = require('got');
+const fetch = require('node-fetch');
 const functions = require("../../functions")
 const config = require("../../config")
 module.exports = {
@@ -12,8 +12,7 @@ module.exports = {
     usage: "amazeme",
     run: async (client, message, args) => {
    
-    got('https://www.reddit.com/r/interestingasfuck/random.json').then(response => {
-      let content = JSON.parse(response.body);
+    fetch('https://www.reddit.com/r/interestingasfuck/random.json', { headers: { "User-Agent": "TitanesMC-Bot/1.0" } }).then(response => response.json()).then(content => {
       var title = content[0].data.children[0].data.title;
       var amazeme = content[0].data.children[0].data.url;
       let jokeembed = new MessageEmbed()

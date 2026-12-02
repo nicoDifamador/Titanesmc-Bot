@@ -1,7 +1,7 @@
 
 const { MessageEmbed } = require("discord.js");
 const config = require("../../config")
-const got = require('got');
+const fetch = require('node-fetch');
 const path = require("path");
 module.exports = {
 
@@ -11,15 +11,14 @@ module.exports = {
 description: "*Image cmd in the style:* " + path.parse(__filename).name ,
   run: async (client, message, args) => {
    
-    got('https://www.reddit.com/r/jokes/random/.json').then(response => {
-      let content = JSON.parse(response.body);
+    fetch('https://www.reddit.com/r/jokes/random/.json', { headers: { "User-Agent": "TitanesMC-Bot/1.0" } }).then(response => response.json()).then(content => {
       var title = content[0].data.children[0].data.title;
       var joke = content[0].data.children[0].data.selftext;
       let jokeembed = new MessageEmbed()
       .setDescription(joke)
       .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
       .setTitle(title)
-      .setAuthor(`${BOTNAME} | Joke`)
+      .setAuthor(`${client.user.username} | Joke`)
       .setTimestamp()
       .setFooter(client.user.username, config.AVATARURL)
   
