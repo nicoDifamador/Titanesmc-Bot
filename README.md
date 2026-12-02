@@ -1,73 +1,46 @@
-# Milrato
+# TitanesMC Bot
 
-**Note this Discord Bot Repository is the Same as for the Public Bot [Milrato](https://dc.milrato.eu) if u want to support me, then please [invite](https://dc.milrato.eu) him!**
+Bot multipropósito para la comunidad TitanesMC. Incluye moderación, utilidades, economía, ranking, tickets, configuración de servidores y música.
 
-I will **NOT** give Support if the BOT does not work for you, this is a garbage build and yeah, my community wished that the source goes public ENJOY ;)
+El proyecto parte del código upstream documentado en [UPSTREAM.md](docs/UPSTREAM.md). Se mantienen los avisos de licencia y procedencia; el runtime activo se está adaptando a la identidad, necesidades y políticas de TitanesMC.
 
-## [**DISCORD SUPPORT SERVER INVITE**](https://support.milrato.eu)
+## Requisitos
 
-## Installation | How to use the Bot
+- Node.js 22.12 o superior.
+- FFmpeg disponible en el sistema para reproducción y filtros de audio.
+- Un bot de Discord con `Message Content Intent`, `Guild Members` y `Presence Intent` habilitados cuando la instalación lo requiera.
+- Para producción: almacenamiento persistente y, antes del lanzamiento final, MariaDB.
 
- **1.** Install [node.js v12+](https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode) or higher
+## Instalación local
 
- **2.** Download this repo and unzip it    |    or git clone it
+```bash
+git clone https://github.com/nicoDifamador/Titanesmc-Bot.git
+cd Titanesmc-Bot
+npm ci
+cp .env.example .env
+# editar .env y agregar DISCORD_TOKEN
+npm test
+npm start
+```
 
- **3.** Install all of the packages with **`npm install`** 
+El bot se niega a iniciar si falta `DISCORD_TOKEN`. Las claves de integraciones son opcionales y deben permanecer fuera de Git.
 
- **4** Fill in the parameters, RIGHT in `config.json`! **YOU HAVE TO INCLUDE A COOKIE, KSOFT API, TOKEN AND AVATARURL**
+## Configuración
 
- **5.** start the bot with **`node index.js`**
+Las variables están enumeradas en `.env.example`. Las más importantes son:
 
-#### **NOTE:**
+- `DISCORD_TOKEN`: token privado del bot.
+- `BOT_PREFIX`: prefijo de comandos heredados.
+- `BOT_INVITE_URL`, `BOT_SUPPORT_URL`, `BOT_WEBSITE_URL`: enlaces públicos de TitanesMC.
+- `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOUNDCLOUD_CLIENT_ID` y `SOUNDCLOUD_OAUTH_TOKEN`: fuentes musicales opcionales.
+- `RADIO_GUILD_ID` y `RADIO_VOICE_CHANNEL_ID`: habilitan la radio fija solo si ambos están definidos.
 
-*If you are having errors/problems with starting delete the package.json file and do, before you install the packages `npm init`*
+## Estado de producción
 
+El arranque, la carga de módulos y la instalación reproducible están verificados localmente. La persistencia actual es un puente JSON compatible con la API del upstream; no debe considerarse la solución final para varias réplicas. Antes de producción faltan la migración a MariaDB, revisión completa de dependencias legacy, pruebas contra Discord en staging, permisos mínimos por comando y backups/restauración.
 
-# SUPPORT ME
+Consulta [security-audit.md](docs/security-audit.md) y [modernization-status.md](docs/modernization-status.md) para el estado detallado.
 
-You can always Support me by inviting one of my **own Discord Bots**
+## Créditos y licencia
 
-[![2021's best Music Bot | Lava Music](https://cdn.discordapp.com/attachments/748533465972080670/817088638780440579/test3.png)](https://lava.milrato.eu)
-[![Musicium Music Bot](https://cdn.discordapp.com/attachments/742446682381221938/770055673965707264/test1.png)](https://musicium.eu)
-[![Milrato Multi Bot](https://cdn.discordapp.com/attachments/742446682381221938/770056826724679680/test1.png)](https://milrato.eu)
-
-This repository only exists, because of these DISCORD BOTS, so make sure to invite it, so that i can keep this Repo up to date ;)
-
-## BEST HOSTING | Bittmax.de
-BITTMAX Quality is their solution.
-Bittmax is our first and probably most important sponsor!
-
-**What they are offering:**
-> Quality LXC & KVM (Root) Server
-> Minecraft Hosting, as well as BungeeCord Network Hosting support
-> Cheap and fast Domains
-> WEBHOSTING
-> DISCORD, TEAMSPEAK, Setups / Music Bots
-> GAME SERVER, Rust, Gary's Mod, ..
-
-**Discord Server:**
-[https://discord.gg/GgjJZCyYKD](https://discord.gg/GgjJZCyYKD)
-
-**Website:**
-[https://bittmax.de/](https://bittmax.de/])
-
-GET **5%** OFF EVERYTHING FOR EVER!
-Code: **`x10`**
-
-## MC-Host24.de
-MC-Host24.de is selling the Best Digital Hosting Services ever!
-Like For games..
-
-**What they are offering:**
-> Quality LXC & KVM (Root) Server
-> WORLDS BEST Minecraft Hosting,
-> Cheap and fast Domains
-> WEBHOSTING
-> DISCORD, TEAMSPEAK, Setups / Music Bots
-> GAME SERVER, Rust, Gary's Mod, ..
-
-**Discord Server:**
-[https://discord.com/invite/4dGuGXK4A4](https://discord.com/invite/4dGuGXK4A4)
-
-**Website:**
-[mc-host24.de](https://mc-host24.de/user/affiliate/3121])
+La procedencia del código, el commit base, la licencia upstream y los créditos se registran en [UPSTREAM.md](docs/UPSTREAM.md). Las contribuciones específicas de TitanesMC se publican en este repositorio bajo los términos compatibles con esa licencia.

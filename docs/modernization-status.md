@@ -14,21 +14,25 @@
 - [x] Migrar la configuración sensible a variables de entorno.
 - [x] Eliminar el comando heredado de ejecución arbitraria (`eval`).
 - [x] Adaptar el arranque base a intents y plugins de Discord.js 14/DisTube 5.
+- [x] Añadir un adaptador transitorio para comandos heredados y eventos DisTube 5.
+- [x] Añadir operaciones faltantes al puente de persistencia usadas por el código heredado.
+- [x] Documentar instalación y parámetros de FeatherPanel/Pterodactyl sin desplegar.
 - [x] Excluir la categoría NSFW del cargador de comandos TitanesMC.
 
 ## Fases pendientes
 
 - [x] Reparar las dependencias bloqueantes y validar `npm ci`.
 - [ ] Completar la eliminación de dependencias heredadas vulnerables.
-- [ ] Elegir versión LTS y versión moderna de Discord.js.
-- [ ] Migrar configuración a variables de entorno.
-- [ ] Eliminar `eval`, secretos hardcodeados, IDs y publicidad heredada.
+- [x] Elegir versión de Node y versión moderna de Discord.js.
+- [x] Migrar secretos y configuración operativa a variables de entorno.
+- [ ] Eliminar todos los IDs fijos y enlaces/publicidad heredada restantes.
 - [x] Excluir comandos NSFW.
 - [ ] Migrar Enmap a MariaDB con migraciones y transacciones.
-- [ ] Recuperar música y radio con una arquitectura mantenida.
-- [ ] Adaptar identidad, idioma y permisos de TitanesMC.
+- [ ] Completar la recuperación de música y radio con una arquitectura mantenida.
+- [ ] Completar la adaptación de identidad, idioma y permisos de TitanesMC.
 - [ ] Añadir integraciones de Minecraft/Velocity.
-- [ ] Preparar Docker/FeatherPanel/Pterodactyl.
+- [x] Documentar la preparación de FeatherPanel/Pterodactyl.
+- [ ] Añadir imagen Docker reproducible si el entorno final la requiere.
 - [ ] Añadir pruebas automatizadas e integración.
 - [ ] Validar despliegue en un entorno de pruebas antes de producción.
 

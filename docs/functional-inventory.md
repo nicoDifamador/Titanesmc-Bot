@@ -31,10 +31,8 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 | NSFW | `commands/🔞 NSFW Commands/` | No incluido en TitanesMC | Excluir y documentar |
 | Fun/SFW/social | Categorías `👻`, `🕹`, `🤩` | Recuperable por partes | Traducir y adaptar a comunidad Minecraft |
 
-## Dependencias usadas pero no declaradas
+## Estado de dependencias
 
-El código importa estos paquetes sin declararlos en el `package.json` raíz:
+Las dependencias importadas por el código están declaradas en el `package.json` raíz y `npm ci` genera un lockfile reproducible. La dependencia Git rota de `discord-giveaways` fue sustituida por una versión publicada.
 
-`canvas`, `distube`, `gifs-pro`, `moment`, `moment-duration-format`, `ms`, `node-fetch` y `superagent`.
-
-Además, la dependencia declarada `discord-giveaways` apunta a un branch Git que ya no existe. La instalación debe repararse antes de generar un lockfile fiable.
+Queda pendiente retirar o reemplazar dependencias legacy vulnerables, especialmente las relacionadas con imágenes, HTTP y módulos que solo pertenecen a comandos heredados. La auditoría actual está registrada en `docs/security-audit.md`.
