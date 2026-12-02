@@ -19,6 +19,11 @@ class LegacyEmbedBuilder extends Discord.EmbedBuilder {
   setImage(url) {
     return url ? super.setImage(url) : this;
   }
+
+  attachFiles(files) {
+    this._legacyFiles = Array.isArray(files) ? files : [files];
+    return this;
+  }
 }
 
 class LegacyAttachmentBuilder extends Discord.AttachmentBuilder {
@@ -45,10 +50,27 @@ if (!Discord.Collection.prototype.array) {
 
 if (!Discord.GuildMember.prototype.hasPermission) {
   Discord.GuildMember.prototype.hasPermission = function hasPermission(permission) {
-    const normalized = typeof permission === "string"
-      ? PermissionFlagsBits[permission] || PermissionFlagsBits[permission.toUpperCase()] || permission
-      : permission;
-    return this.permissions.has(normalized);
+    const values = Array.isArray(permission) ? permission : [permission];
+    return values.every(value => {
+      const normalized = typeof value === "string"
+        ? PermissionFlagsBits[value] || PermissionFlagsBits[value.toUpperCase()] || value
+        : value;
+      return this.permissions.has(normalized);
+    });
+  };
+}
+
+if (!Discord.GuildMemberManager.prototype.get) {
+  Discord.GuildMemberManager.prototype.get = function get(id) { return this.cache.get(id); };
+}
+
+if (!Discord.GuildMemberManager.prototype.find) {
+  Discord.GuildMemberManager.prototype.find = function find(predicate) { return this.cache.find(predicate); };
+}
+
+if (!Discord.Guild.prototype.member) {
+  Discord.Guild.prototype.member = function member(user) {
+    return this.members.cache.get(typeof user === "string" ? user : user?.id);
   };
 }
 
@@ -63,10 +85,13 @@ module.exports = Discord;
 
 function normalizePayload(payload, options) {
   if (payload instanceof Discord.EmbedBuilder) {
-    return [{ ...(options || {}), embeds: [payload] }];
+    return [{ ...(options || {}), embeds: [payload], files: payload._legacyFiles || options?.files }];
   }
   if (payload instanceof Discord.AttachmentBuilder) {
     return [{ ...(options || {}), files: [payload] }];
+  }
+  if (options instanceof Discord.EmbedBuilder) {
+    return [{ content: payload, embeds: [options], files: options._legacyFiles }];
   }
   return options === undefined ? [payload] : [payload, options];
 }
