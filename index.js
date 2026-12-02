@@ -85,14 +85,34 @@ const logger = require("./modules/logger"); logger.all(client);
 const functions = require("./functions")
 //databases setups
 const JsonStore = require("./src/storage/JsonStore");
-client.settings = new JsonStore({ name: "settings", dataDir: "./databases/settings" });
-client.setups = new JsonStore({ name: "setups", dataDir: "./databases/setups" });
-client.infos = new JsonStore({ name: "infos", dataDir: "./databases/infos" });
-client.custom = new JsonStore({ name: "custom", dataDir: "./databases/playlist" });
-client.custom2 = new JsonStore({ name: "custom", dataDir: "./databases/playlist2" });
-client.points = new JsonStore({ name: "points", dataDir: "./databases/ranking" });
-client.reactionrole = new JsonStore({ name: "reactionrole", dataDir: "./databases/reactionrole" });
-client.apply = new JsonStore({ name: "apply", dataDir: "./databases/apply" })
+const MariaDbStore = require("./src/storage/MariaDbStore");
+const storeDefinitions = [
+    ["settings", "./databases/settings", "settings"],
+    ["setups", "./databases/setups", "setups"],
+    ["infos", "./databases/infos", "infos"],
+    ["custom", "./databases/playlist", "custom"],
+    ["custom2", "./databases/playlist2", "custom2"],
+    ["points", "./databases/ranking", "points"],
+    ["reactionrole", "./databases/reactionrole", "reactionrole"],
+    ["apply", "./databases/apply", "apply"],
+];
+
+let databasePool;
+if (config.storageBackend.toLowerCase() === "mariadb") {
+    const mariadb = require("mariadb");
+    databasePool = mariadb.createPool(config.database);
+    client.storageReady = Promise.all(storeDefinitions.map(async ([property, , name]) => {
+        client[property] = new MariaDbStore({ name, pool: databasePool });
+        await client[property].ready;
+    }));
+    client.storageReady.catch(error => console.error("MariaDB storage initialization failed:", error.message));
+} else {
+    for (const [property, dataDir, name] of storeDefinitions) {
+        client[property] = new JsonStore({ name, dataDir });
+    }
+    client.storageReady = Promise.resolve();
+}
+client.storagePool = databasePool;
 //registering a command setup
 
 client.on("message", async message => {
@@ -165,8 +185,8 @@ if (!config.token) {
     console.error("DISCORD_TOKEN is required. Copy .env.example to .env and configure it before starting the bot.");
     process.exitCode = 1;
 } else {
-    client.login(config.token).catch(error => {
-        console.error("Discord login failed:", error.message);
+    client.storageReady.then(() => client.login(config.token)).catch(error => {
+        console.error("Startup failed:", error.message);
         process.exitCode = 1;
     });
 }

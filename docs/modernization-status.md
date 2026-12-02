@@ -17,6 +17,7 @@
 - [x] Añadir un adaptador transitorio para comandos heredados y eventos DisTube 5.
 - [x] Añadir operaciones faltantes al puente de persistencia usadas por el código heredado.
 - [x] Preparar un esquema MariaDB inicial para la migración escalonada.
+- [x] Añadir backend MariaDB opcional con caché compatible y migrador JSON transaccional.
 - [x] Documentar instalación y parámetros de FeatherPanel/Pterodactyl sin desplegar.
 - [x] Excluir la categoría NSFW del cargador de comandos TitanesMC.
 
@@ -28,7 +29,8 @@
 - [x] Migrar secretos y configuración operativa a variables de entorno.
 - [ ] Eliminar todos los IDs fijos y enlaces/publicidad heredada restantes.
 - [x] Excluir comandos NSFW.
-- [ ] Migrar Enmap a MariaDB con repositorios, migraciones, transacciones y backups.
+- [ ] Activar MariaDB en staging y validar carga, escrituras, migración y restauración.
+- [ ] Retirar el puente JSON después de validar MariaDB con repositorios, migraciones, transacciones y backups.
 - [ ] Completar la recuperación de música y radio con una arquitectura mantenida.
 - [ ] Completar la adaptación de identidad, idioma y permisos de TitanesMC.
 - [ ] Añadir integraciones de Minecraft/Velocity.

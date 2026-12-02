@@ -15,6 +15,15 @@ module.exports = {
   supportGuildId: process.env.SUPPORT_GUILD_ID || "",
   radioGuildId: process.env.RADIO_GUILD_ID || "",
   radioVoiceChannelId: process.env.RADIO_VOICE_CHANNEL_ID || "",
+  storageBackend: process.env.STORAGE_BACKEND || "json",
+  database: {
+    host: process.env.DB_HOST || "127.0.0.1",
+    port: Number(process.env.DB_PORT || 3306),
+    database: process.env.DB_NAME || "titanesmc",
+    user: process.env.DB_USER || "titanesmc",
+    password: process.env.DB_PASSWORD || "",
+    connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 5),
+  },
   links: {
     website: process.env.BOT_WEBSITE_URL || "",
     support: process.env.BOT_SUPPORT_URL || "",

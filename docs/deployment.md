@@ -20,6 +20,7 @@ Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatori
 3. Configurar el token y habilitar los intents privilegiados necesarios en Discord Developer Portal.
 4. Arrancar en staging y probar mensajes, permisos, música, radio, tickets y persistencia.
 5. Configurar reinicio automático del panel y revisar logs.
-6. Pasar a producción solo después de completar MariaDB, backups y la auditoría de dependencias.
+6. Para probar MariaDB, ejecutar `database/schema.sql`, configurar `STORAGE_BACKEND=mariadb`, validar la conexión y usar `npm run migrate:json` una sola vez sobre una copia respaldada.
+7. Pasar a producción solo después de completar MariaDB, backups y la auditoría de dependencias.
 
 No se incluye un despliegue automático ni se solicita el token desde este repositorio.
