@@ -60,6 +60,17 @@ class MariaDbStore {
     return this.writeQueue;
   }
 
+  #removeRecord(key) {
+    const recordKey = String(key);
+    this.writeQueue = this.writeQueue
+      .then(() => this.pool.query(
+        "DELETE FROM bot_store_records WHERE store_name = ? AND record_key = ?",
+        [this.name, recordKey]
+      ))
+      .catch(error => console.error(`MariaDB delete failed for ${this.name}/${recordKey}:`, error.message));
+    return this.writeQueue;
+  }
+
   get(key, property) {
     const record = this.data[String(key)];
     return clone(property === undefined ? record : readPath(record, property));
@@ -87,7 +98,11 @@ class MariaDbStore {
 
   delete(key, property) {
     const id = String(key);
-    if (property === undefined) delete this.data[id];
+    if (property === undefined) {
+      delete this.data[id];
+      this.#removeRecord(id);
+      return true;
+    }
     else {
       const parts = segments(property);
       let cursor = this.data[id];

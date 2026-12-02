@@ -51,7 +51,7 @@
   },
   "scripts": {
     "start": "node index.js",
-    "test": "npm run audit:imports && node --check index.js",
+    "test": "npm run audit:imports && node --check index.js && node scripts/test-core.js",
     "audit:imports": "node scripts/audit-imports.js",
     "migrate:json": "node scripts/migrate-json-to-mariadb.js"
   },
