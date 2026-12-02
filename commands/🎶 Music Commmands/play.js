@@ -36,7 +36,7 @@ module.exports = {
         let track = args.join(" ").split("/")
 
         track = track[track.length-1]
-        deezer.playlist.tracks(track).then(async function(result) {
+        deezer.playlist.tracks({ id: track }).then(async function(result) {
           let items = result.data;
           let songsarray = [];
           let tracklength = items.length;
