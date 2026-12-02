@@ -10,6 +10,7 @@ table.setHeading("Command", "Load status");
 console.log("Welcome to HANDLER SERVICE // By https://x10-gaming.eu/service/dc // Discord: Tomato#6966".brightYellow)
 module.exports = (client) => {
     readdirSync("./commands/").forEach(dir => {
+        if (dir === "🔞 NSFW Commands") return;
         const commands = readdirSync(`./commands/${dir}/`).filter(file => file.endsWith(".js"));
         for (let file of commands) {
             let pull = require(`../commands/${dir}/${file}`);
@@ -36,7 +37,7 @@ const guildonlycounter = new Map();
                 if(!member.voice) return;
                 if (!member.voice.channel)
                     return;
-                if(member.voice.channel.id === "738019409527963682") return;
+                if(config.radioVoiceChannelId && member.voice.channel.id === config.radioVoiceChannelId) return;
                 if (member.voice.channel.members.size === 1) {if (!guildonlycounter.has(guild.id)) return guildonlycounter.set(guild.id);
                     try { guildonlycounter.delete(guild.id);return member.voice.channel.leave();} catch {}  }
             });

@@ -14,6 +14,7 @@
 - [x] Migrar la configuración sensible a variables de entorno.
 - [x] Eliminar el comando heredado de ejecución arbitraria (`eval`).
 - [x] Adaptar el arranque base a intents y plugins de Discord.js 14/DisTube 5.
+- [x] Excluir la categoría NSFW del cargador de comandos TitanesMC.
 
 ## Fases pendientes
 
@@ -22,7 +23,7 @@
 - [ ] Elegir versión LTS y versión moderna de Discord.js.
 - [ ] Migrar configuración a variables de entorno.
 - [ ] Eliminar `eval`, secretos hardcodeados, IDs y publicidad heredada.
-- [ ] Excluir comandos NSFW.
+- [x] Excluir comandos NSFW.
 - [ ] Migrar Enmap a MariaDB con migraciones y transacciones.
 - [ ] Recuperar música y radio con una arquitectura mantenida.
 - [ ] Adaptar identidad, idioma y permisos de TitanesMC.

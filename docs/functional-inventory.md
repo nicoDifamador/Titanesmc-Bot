@@ -8,7 +8,7 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 - 12 módulos de sistema.
 - 3 handlers principales.
 - 8 directorios de persistencia Enmap.
-- 13 categorías de comandos, incluida la categoría NSFW que será excluida de TitanesMC.
+- 13 categorías de comandos en el origen; la categoría NSFW se conserva como referencia, pero queda excluida del runtime TitanesMC.
 
 ## Matriz de recuperación
 

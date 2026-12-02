@@ -54,7 +54,7 @@ client.distube = new DisTube(client, {
 client.setMaxListeners(0);
 require('events').defaultMaxListeners = 0;
 //Externalfiles setups
-client.categories = fs.readdirSync("./commands/");
+client.categories = fs.readdirSync("./commands/").filter(category => category !== "🔞 NSFW Commands");
 ["command"].forEach(handler => {
     require(`./handlers/${handler}`)(client);
 });
@@ -73,7 +73,12 @@ const welcomeleavesytem = require("./modules/welcomeleavesytem"); welcomeleavesy
 const membercount = require("./modules/membercount"); membercount(client); 
 const reactionrole = require("./modules/reactionrole"); reactionrole(client); 
 const apply = require("./modules/apply"); apply(client); 
-const radiomodule = require("./modules/radiomodule"); radiomodule(client, "738019408982573137", "738019409527963682"/*, radiostation, volume*/);
+const radiomodule = require("./modules/radiomodule");
+if (config.radioGuildId && config.radioVoiceChannelId) {
+    radiomodule(client, config.radioGuildId, config.radioVoiceChannelId);
+} else {
+    console.log("Radio module disabled: RADIO_GUILD_ID and RADIO_VOICE_CHANNEL_ID are not configured.");
+}
 const logger = require("./modules/logger"); logger.all(client);  
 
 const functions = require("./functions")
@@ -97,7 +102,7 @@ client.on("message", async message => {
     if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
 
     if (!message.content.startsWith(prefix) && message.content.includes(client.user.id))
-        message.reply(new Discord.MessageEmbed().setColor(config.colors.yes).setAuthor(`${message.author.username}, My prefix is ${prefix}, to get started; type ${prefix}help`, message.author.displayAvatarURL({ dynamic: true }), "https://discord.com/api/oauth2/authorize?client_id=798583657592782868&permissions=8&scope=bot%20applications.commands"));
+        message.reply(new Discord.MessageEmbed().setColor(config.colors.yes).setAuthor(`${message.author.username}, My prefix is ${prefix}, to get started; type ${prefix}help`, message.author.displayAvatarURL({ dynamic: true }), config.links.invite || undefined));
     if(!message.content.startsWith(prefix)) return;
     
     //CHECK IF IN A BOT CHANNEL OR NOT
