@@ -1,41 +1,17 @@
-const superagent = require("node-fetch");
-const Discord = require('discord.js')
+const fetch = require("node-fetch");
+const { MessageEmbed } = require("discord.js");
+const config = require("../../config");
 
-const rp = require('request-promise-native');
-const config = require("../../config")
 module.exports = {
-    name: "ass",
-    category: "🔞 NSFW Commands",
-  description: "Sends ass",
+  name: "ass",
+  category: "🔞 NSFW Commands",
+  description: "Legacy NSFW command retained for reference only.",
   usage: "ass",
-  run: async (client, message, args, level) => {
-
-
-  var errMessage = "This is not an NSFW Channel";
-  if (!message.channel.nsfw) {
-      message.react('💢');
-
-      return message.reply(errMessage)
-      .then(msg => {
-      msg.delete({ timeout: 3000 })
-      })
-      
-  }
-
-  return rp.get('http://api.obutts.ru/butts/0/1/random').then(JSON.parse).then(function(res)  {
-    return rp.get({
-        url:'http://media.obutts.ru/' + res[0].preview,
-        encoding: null
-    });
-}).then(function(res)   {
-
-const ass = new Discord.MessageEmbed()
-      .setTitle("Ass")
-      .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
-      .setImage("attachment://file.png").attachFiles([{ attachment: res, name: "file.png" }])
-
-
-    message.channel.send(ass);
-});
-  }
-  };
+  run: async (client, message) => {
+    if (!message.channel.nsfw) return message.reply("This is not an NSFW channel.");
+    const response = await fetch("https://api.obutts.ru/butts/0/1/random");
+    const [item] = await response.json();
+    const image = await fetch(`https://media.obutts.ru/${item.preview}`).then(result => result.buffer());
+    return message.channel.send({ embeds: [new MessageEmbed().setTitle("Ass").setColor(config.colors.yes).setImage("attachment://file.png")], files: [{ attachment: image, name: "file.png" }] });
+  },
+};

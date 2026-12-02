@@ -1,57 +1,44 @@
-const weather = require('weather-js');
-const { Client, Collection, MessageEmbed } = require(`discord.js`);
-const config = require("../../config")
+const fetch = require("node-fetch");
+const { MessageEmbed } = require("discord.js");
+const config = require("../../config");
 
-const path = require("path");
 module.exports = {
-
-  name: path.parse(__filename).name,
+  name: "weather",
   category: "👻 Fun Commands",
-  useage: `${path.parse(__filename).name} <C/F> <Location>`,
-description: "*Image cmd in the style:* " + path.parse(__filename).name ,
+  usage: "weather <C/F> <Location>",
+  description: "Muestra el clima actual de una ubicación.",
   run: async (client, message, args) => {
-    //get the name to search for
-    let degree;
-      //check if the user entered a first arg
-      if(args[0]){
-        //check if the first argument was a valid degree type
-        if(args[0] === "C" || args[0] === "c" || args[0] === "F" || args[0] === "f"){
-            degree = args[0].toUpperCase();
-        } else{
-            return message.channel.send("Enter a valid degree type (C | F).");
-        }
-      } else{
-        return message.channel.send(`Wrong Format try: \`${PREFIX}weather <C/F> <Location>\``);
-      }
+    const degree = String(args[0] || "").toUpperCase();
+    if (!["C", "F"].includes(degree)) return message.channel.send("Indica una unidad válida: `C` o `F`.");
+    const location = args.slice(1).join(" ");
+    if (!location) return message.channel.send(`Uso: \`${config.prefix}weather <C/F> <Ubicación>\``);
 
-      //check if there was a second arg
-      if(!args[1]) return message.channel.send("Enter a location to search for.");
-
-      //search for the location and specify degree type
-      weather.find({search: args[1], degreeType: degree}, function(err, result) {
-        try{
-          //TODO: add a 5 day forecast
-
-          //create a new embed with the weather data
-          let embed = new MessageEmbed()
-            .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
-            .setTitle(`Weather`)
-            .setThumbnail(result[0].current.imageUrl)
-            .setDescription(`Showing weather data for ${result[0].location.name}`)
-            .addField("**Temp:**", `${result[0].current.temperature}°${result[0].location.degreetype}`, true)
-            .addField("**Weather:**", `${result[0].current.skytext}`, true)
-            .addField("**Day:**", `${result[0].current.shortday}`, true)
-            .addField("**Feels like:**", `${result[0].current.feelslike}°${result[0].location.degreetype}`, true)
-            .addField("**Humidity:**", `${result[0].current.humidity}%`, true)
-            .addField("**Wind:**", `${result[0].current.winddisplay}`, true)
-            .setFooter(client.user.username, config.AVATARURL)
-
-          message.channel.send(embed); 
-        } catch(err){
-          console.log(err); //log an error to the console if one occurs
-
-          return message.channel.send("Are you sure that place exists?"); //return message to channel
-        }
+    try {
+      const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`, {
+        headers: { "User-Agent": "TitanesMC-Bot/1.0" },
       });
-  }
-}
+      if (!response.ok) throw new Error(`Weather provider returned ${response.status}`);
+      const data = await response.json();
+      const current = data.current_condition?.[0];
+      const area = data.nearest_area?.[0];
+      if (!current || !area) throw new Error("Location not found");
+      const temp = degree === "C" ? current.temp_C : current.temp_F;
+      const feels = degree === "C" ? current.FeelsLikeC : current.FeelsLikeF;
+      const unit = `°${degree}`;
+      const embed = new MessageEmbed()
+        .setColor(config.colors.yes)
+        .setFooter(client.user.username, config.AVATARURL)
+        .setTitle("Clima")
+        .setDescription(`Datos actuales para ${area.areaName?.[0]?.value || location}`)
+        .addField("Temperatura", `${temp}${unit}`, true)
+        .addField("Estado", current.weatherDesc?.[0]?.value || "Desconocido", true)
+        .addField("Sensación", `${feels}${unit}`, true)
+        .addField("Humedad", `${current.humidity}%`, true)
+        .addField("Viento", `${current.windspeedKmph} km/h`, true);
+      return message.channel.send(embed);
+    } catch (error) {
+      console.error("Weather lookup failed:", error.message);
+      return message.channel.send("No encontré esa ubicación o el servicio meteorológico no está disponible.");
+    }
+  },
+};
