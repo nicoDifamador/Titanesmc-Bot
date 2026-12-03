@@ -57,7 +57,8 @@ module.exports = {
         }
     },
     errorbuilder: function (error) {
-            console.log(error.stack.toString().red)
+            const detail = error instanceof Error ? error.stack || error.message : String(error ?? "Unknown error");
+            console.error(detail)
     },
     QueueEmbed: function(queue) {
         try {
