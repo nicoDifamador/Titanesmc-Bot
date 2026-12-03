@@ -22,7 +22,7 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 | Playlists | `playlists.json`, `databases/playlist*` | Persistencia local | Migrar a MariaDB |
 | Economía | `commands/💸 Economy Commands/`, `src/economy.js` | Store configurable JSON/MariaDB | Validar operaciones concurrentes y migración en staging |
 | Ranking/XP | `modules/ranking.js`, `commands/📈 Ranking Commands/` | Persistencia Enmap | Migrar con compatibilidad de datos |
-| Tickets | `modules/simpleticketmodule.js`, `commands/⛔️ Moderation Commands/close.js` | Usa archivos temporales | Rehacer transcripciones y limpieza segura |
+| Tickets | `modules/simpleticketmodule.js`, `commands/⛔️ Moderation Commands/close.js`, `src/transcript.js` | Transcripciones DOCX con temporales únicos y limpieza posterior | Validar cierre concurrente en staging y permisos del bot |
 | Bienvenidas/despedidas | `modules/welcomeleavesytem.js` | Recuperable | Adaptar mensajes e identidad TitanesMC |
 | Autoroles/reacciones | `modules/reactionrole.js` | Recuperable | Revisar eventos e intents |
 | Aplicaciones | `modules/apply.js` | Recuperable | Adaptar formularios y persistencia |
