@@ -51,7 +51,7 @@ async function getAll(client, message) {
             .setThumbnail(client.user.displayAvatarURL())
             .setTitle("HELP MENU")
             .setFooter(`To see command descriptions and inforamtion, type: ${config.prefix}help [CMD NAME]`, client.user.displayAvatarURL())
-            for (let i = 0; i < 5; i += 1) {
+            for (let i = 0; i < 5 && j + i < client.categories.length; i += 1) {
                 const current = client.categories[j+i]
                 const info = commands(current);
                 const items = info

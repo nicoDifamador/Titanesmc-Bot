@@ -166,3 +166,12 @@ for (const ChannelType of [Discord.TextChannel, Discord.DMChannel, Discord.Threa
     };
   }
 }
+
+for (const UserType of [Discord.User, Discord.GuildMember]) {
+  if (!UserType?.prototype?.send || UserType.prototype.__titanesLegacySend) continue;
+  const userSend = UserType.prototype.send;
+  UserType.prototype.send = function send(payload, options) {
+    return userSend.apply(this, normalizePayload(payload, options));
+  };
+  UserType.prototype.__titanesLegacySend = true;
+}

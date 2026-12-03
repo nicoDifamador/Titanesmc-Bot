@@ -101,6 +101,7 @@ async function testDiscordCompatibilityHelpers() {
   };
   assert.equal(Discord.GuildMember.prototype.hasPermission.call(member, "BAN_MEMBERS"), true);
   assert.equal(Discord.GuildMember.prototype.hasPermission.call(member, "MANAGE_GUILD"), false);
+  assert.equal(Discord.User.prototype.__titanesLegacySend, true);
 }
 
 (async () => {

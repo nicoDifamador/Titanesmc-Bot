@@ -40,7 +40,7 @@ module.exports = {
           .addField("\u200b", `\u200b`, true)
 
 
-          .addField("📁 Voice-Channels", `\`${client.channels.cache.filter(ch => ch.type === "voice").size}\``, true)
+          .addField("📁 Voice-Channels", `\`${client.channels.cache.filter(ch => ch.isVoiceBased?.()).size}\``, true)
           .addField("📁 Connected Channels", `\`${connectedchannelsamount}\``, true)
           .addField("\u200b", `\u200b`, true)
 
