@@ -7,7 +7,8 @@ module.exports = {
     category: "♨️ Music-Filter Commands",
     useage: `<${path.parse(__filename).name}>`,
   description: "*Adds a Filter named " + path.parse(__filename).name ,
-  run: async (client, message, args) => {
+  run: async (client, message, args, prefix) => {
+    prefix = prefix || client.settings.get(message.guild.id, `prefix`) || config.prefix;
               //CHECK IF DJ LOL
               if(client.settings.get(message.guild.id, `djroles`).toString()!==""){
                 let isdj=false;
@@ -29,7 +30,7 @@ module.exports = {
           
 
     const queue = client.distube.getQueue(message);
-    let filter = message.content.slice(config.prefix.length).split(" ")[0];
+    let filter = message.content.slice(prefix.length).split(" ")[0];
     if(args[0]){
       let bassboostfilter = `bassboost${Math.floor(Number(args[0]))}`;
       switch(Math.floor(Number(args[0]))){
@@ -139,7 +140,7 @@ module.exports = {
           break;
       }
     }
-    else  if (message.content.slice(config.prefix.length).split(" ")[0] === queue.filter) filter = "clear";
+    else  if (message.content.slice(prefix.length).split(" ")[0] === queue.filter) filter = "clear";
     else{
       filter = await client.distube.setFilter(message, filter);
       await functions.embedbuilder(client, 3000, message, config.colors.yes, "Adding filter!", filter)
