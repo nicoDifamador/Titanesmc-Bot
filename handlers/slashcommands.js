@@ -20,9 +20,14 @@ module.exports = client => {
         { name: "invite", description: "Genera un enlace seguro para invitar el bot." },
       ];
       const guildId = config.commandGuildId || undefined;
+      if (guildId) {
+        // Remove global copies left by previous deployments before using the
+        // immediate guild scope for staging. This prevents duplicate entries.
+        await client.application.commands.set([], undefined);
+      }
       await client.application.commands.set(commands, guildId);
       console.log(guildId
-        ? `Slash commands registered for TitanesMC guild ${guildId}.`
+        ? `Slash commands registered only for TitanesMC guild ${guildId}.`
         : "Slash commands registered globally for TitanesMC (global propagation can take time).");
     } catch (error) {
       console.error("Slash command registration failed:", error.message);
