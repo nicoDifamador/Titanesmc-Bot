@@ -26,6 +26,7 @@
 ## Fases pendientes
 
 - [x] Reparar las dependencias bloqueantes y validar `npm ci`.
+- [x] Actualizar Canvacord dentro de la API compatible y documentar la incompatibilidad de la rama 6.
 - [x] Eliminar las dependencias directas vulnerables heredadas y validar `npm audit` limpio.
 - [x] Elegir versión de Node y versión moderna de Discord.js.
 - [x] Migrar secretos y configuración operativa a variables de entorno.

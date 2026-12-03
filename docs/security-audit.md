@@ -20,6 +20,8 @@
 5. La persistencia actual es un puente JSON local. Economía, configuración y sistemas heredados ya comparten el backend seleccionado; hay esquema inicial, migración transaccional, backup/restauración documentados y espera de escrituras pendientes en `database/schema.sql` y `scripts/`. Falta validar todo con una instancia MariaDB de staging.
 6. Faltan pruebas con un bot real, permisos mínimos por comando y un despliegue reproducible en FeatherPanel/Pterodactyl.
 
+La versión compatible de `canvacord` se fijó en `5.4.10`; `6.x` fue probada y descartada porque elimina las APIs `Canvas`, `Rank`, `Welcomer` y `Leaver` utilizadas por los comandos visuales. Su migración requiere adaptar esos comandos individualmente.
+
 ## Criterio de salida
 
 No se considera listo para producción hasta que `npm ci`, las pruebas, la auditoría de dependencias, la migración de base de datos y una prueba controlada en staging pasen sin secretos en el repositorio.
