@@ -24,7 +24,7 @@
 ## Fases pendientes
 
 - [x] Reparar las dependencias bloqueantes y validar `npm ci`.
-- [ ] Completar la eliminación de dependencias heredadas vulnerables.
+- [x] Eliminar las dependencias directas vulnerables heredadas y validar `npm audit` limpio.
 - [x] Elegir versión de Node y versión moderna de Discord.js.
 - [x] Migrar secretos y configuración operativa a variables de entorno.
 - [ ] Eliminar todos los IDs fijos y enlaces/publicidad heredada restantes.

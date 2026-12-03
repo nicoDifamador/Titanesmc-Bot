@@ -9,6 +9,7 @@ module.exports = {
   cookie: process.env.YOUTUBE_COOKIE || fileConfig.cookie,
   brainshopApiKey: process.env.BRAINSHOP_API_KEY || "",
   brainshopBotId: process.env.BRAINSHOP_BOT_ID || "153861",
+  translateApiUrl: process.env.TRANSLATE_API_URL || "https://api.mymemory.translated.net/get",
   AVATARURL: process.env.BOT_AVATAR_URL || fileConfig.AVATARURL,
   ownerId: process.env.BOT_OWNER_ID || "",
   supportGuildId: process.env.SUPPORT_GUILD_ID || "",
