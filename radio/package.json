@@ -1,12 +1,13 @@
 {
-  "name": "bots",
+  "name": "titanesmc-radio-legacy",
   "version": "2.1.4",
-  "description": "A Waiting Room Bot ala Tomato",
+  "description": "Implementación de radio heredada conservada para referencia; el runtime usa modules/radiomodule.js.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "Tomato#6966",
+  "author": "TitanesMC",
+  "private": true,
   "license": "ISC",
   "dependencies": {
     "@discordjs/opus": "^0.3.3",

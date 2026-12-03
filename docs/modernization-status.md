@@ -28,7 +28,7 @@
 - [x] Eliminar las dependencias directas vulnerables heredadas y validar `npm audit` limpio.
 - [x] Elegir versión de Node y versión moderna de Discord.js.
 - [x] Migrar secretos y configuración operativa a variables de entorno.
-- [ ] Eliminar todos los IDs fijos y enlaces/publicidad heredada restantes.
+- [x] Eliminar IDs fijos y enlaces/publicidad heredada de comandos y configuración activa.
 - [x] Excluir comandos NSFW.
 - [ ] Activar MariaDB en staging y validar carga, escrituras, migración y restauración.
 - [ ] Retirar el puente JSON después de validar MariaDB con repositorios, migraciones, transacciones y backups.

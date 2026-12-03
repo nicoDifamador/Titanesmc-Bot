@@ -4,16 +4,13 @@ module.exports = {
     name: "vote",
 	aliases: ["rate"],
     category: "🤖 Information Commands",
-    description: "Votes for Musicium",
+    description: "Muestra el enlace de votación oficial de TitanesMC, si está configurado.",
     usage: "vote",
     run: async (client, message, args) => {
-        return message.reply(
-            new Discord.MessageEmbed()
+        const embed = new Discord.MessageEmbed()
                 .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
-                .setFooter(client.user.username, config.AVATARURL)  
-                .setTitle("Vote for Musicium")
-                .setURL("https://top.gg/bot/769642999227351070/vote")
-                .setDescription(`[Every Vote is appreciated THANKS! <3](https://top.gg/bot/769642999227351070/vote)`)
-        )
+                .setTitle("Votar por TitanesMC Bot");
+        if (!config.links.vote) return message.reply(embed.setDescription("El enlace de votación todavía no fue configurado."));
+        return message.reply(embed.setURL(config.links.vote).setDescription(`[Abrir enlace de votación](${config.links.vote})`));
     }
 }

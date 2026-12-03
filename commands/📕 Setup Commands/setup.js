@@ -503,7 +503,7 @@ function reactionrolesystem(){
             .setColor(config.colors.yes)
             .setTitle("THIS IS A INFORMATION EMBED!")
             .setDescription(`
-       **How to setup Milrato's Reaction Role!**
+       **How to setup TitanesMC's Reaction Role!**
        > 1. React to message __BELOW__ **this** message
 
        > 2. Then, afterwards a new message appears! After that, you can PING the ROLE for the reacted EMOJI
@@ -522,7 +522,7 @@ function reactionrolesystem(){
        *You have 30 seconds for each input!*
        `)
         .setThumbnail(config.AVATARURL)
-            .setFooter("Milrato", config.AVATARURL)
+            .setFooter("TitanesMC Bot", config.AVATARURL)
             message.channel.send(rembed)
             let objet = {
               MESSAGE_ID: "",
@@ -1698,7 +1698,7 @@ ${!client.setups.get(message.guild.id, "jointocreate.enabled") ?
                     .setColor(config.colors.yes)
                     .setTitle("Your Join to Create Setup was Successfully!")
                     .setDescription(`You can now connect to: \`${channel.name}\`\n\nIf you want another one, then simply create another one.\nIf you don't want it any more, then just delete the channel!`)
-                    .setFooter("Milrato", config.AVATARURL)
+                    .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
             })
@@ -1763,7 +1763,7 @@ ${!client.setups.get(message.guild.id, "logger.enabled") ?
     msg.channel.awaitMessages(m=>m.author.id===message.author.id,{max:1,time:30000,errors:['time']}).then(collected=>{
       switch(collected.first().content.toString()){
         case "1":
-          message.guild.channels.create("MILRATO-LOGGER", {
+          message.guild.channels.create("TITANESMC-LOGGER", {
             type: 'text',
               permissionOverwrites: [
                 {
@@ -1784,7 +1784,7 @@ ${!client.setups.get(message.guild.id, "logger.enabled") ?
                     .setColor(config.colors.yes)
                     .setTitle("Your Logger Setup has been successfully created!")
                     .setDescription(`You can now see logs in: ${channel}\n\nIf you don't want it any more, then just delete the channel!`)
-                    .setFooter("Milrato", config.AVATARURL)
+                    .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
 
@@ -1848,7 +1848,7 @@ ${!client.setups.get(message.guild.id, "aichatsystem.enabled") ?
     msg.channel.awaitMessages(m=>m.author.id===message.author.id,{max:1,time:30000,errors:['time']}).then(collected=>{
       switch(collected.first().content.toString()){
         case "1":
-          message.guild.channels.create("MILRATO-AI-CHAT", {
+          message.guild.channels.create("TITANESMC-AI-CHAT", {
             type: 'text',
               permissionOverwrites: [
                 {
@@ -1869,7 +1869,7 @@ ${!client.setups.get(message.guild.id, "aichatsystem.enabled") ?
                     .setColor(config.colors.yes)
                     .setTitle("Your Ai Chat Setup has been successfully created!")
                     .setDescription(`You can chat with me in: ${channel}\n\nIf you don't want it any more, then just delete the channel!`)
-                    .setFooter("Milrato", config.AVATARURL)
+                    .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
               channel.send(`${message.author} You can now Chat with me ;)`)
@@ -1933,7 +1933,7 @@ ${!client.setups.get(message.guild.id, "counter.enabled") ?
     msg.channel.awaitMessages(m=>m.author.id===message.author.id,{max:1,time:30000,errors:['time']}).then(collected=>{
       switch(collected.first().content.toString()){
         case "1":
-          message.guild.channels.create("MILRATO-Counter-CHAT", {
+          message.guild.channels.create("TITANESMC-Counter-CHAT", {
             type: 'text',
               permissionOverwrites: [
                 {
@@ -1956,7 +1956,7 @@ ${!client.setups.get(message.guild.id, "counter.enabled") ?
                     .setColor(config.colors.yes)
                     .setTitle("Your Counter Chat Setup has been successfully created!")
                     .setDescription(`You can now count with me in: ${channel}\n\nIf you don't want it any more, then just delete the channel!`)
-                    .setFooter("Milrato", config.AVATARURL)
+                    .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
               channel.send(`${message.author} You can now Count with me ;)`)
@@ -2049,7 +2049,7 @@ ${!client.setups.get(message.guild.id, "counter.enabled") ?
                     .setColor(config.colors.yes)
                     .setTitle("Your Member-Counter Setup has been successfully created!")
                     .setDescription(`You can edit the message by rerunning the \`//setup\` cmd\nI will change the number, for every 10 Members Joins/Leaves\n\nIf you don't want it any more, then just delete the channel!`)
-                    .setFooter("Milrato", config.AVATARURL)
+                    .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
             })
@@ -2160,7 +2160,7 @@ function ticketsystem(){
             let msg6 = new MessageEmbed()
     .setTitle(`**Hey ${message.author.username}!**`)
     .setDescription(`Please input the message of the ticket setup (React with 🔓 to open a ticket | is always provided)`)
-    .setFooter("Milrato", config.AVATARURL)
+    .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
     .setColor(config.colors.yes)
     message.reply(msg6).then(msg => {
@@ -2201,7 +2201,7 @@ function ticketsystem(){
              channel.send(new MessageEmbed()
              .setTitle(`**Create a Ticket**`)
              .setDescription(`${ticketmsg}\n\nReact with 🔓 to open a ticket`)
-             .setFooter("Milrato", config.AVATARURL)
+             .setFooter("TitanesMC Bot", config.AVATARURL)
              .setThumbnail(config.AVATARURL)
              .setColor(config.colors.yes)
              ).then(msg=>{
@@ -2213,7 +2213,7 @@ function ticketsystem(){
                     .setColor(config.colors.yes)
                     .setTitle("Your Ticket Setup is created, you can edit everything by running `//setup` again")
                     .setDescription(`<#${channel.id}>`)
-                    .setFooter("Milrato", config.AVATARURL)
+                    .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
               })

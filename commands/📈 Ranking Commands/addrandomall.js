@@ -21,7 +21,7 @@ module.exports = {
 	let disabled = new MessageEmbed()
     .setColor(config.colors.no)
     .setTitle("Your Owner disabled the Ranking-System! Sorry")
-    .setFooter("Milrato", config.AVATARURL)
+    .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
 	if(!ranking.enabled) return message.reply(disabled);
 	}

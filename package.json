@@ -1,7 +1,7 @@
 {
   "name": "titanesmc-bot",
   "version": "0.1.0",
-  "description": "Bot multipropósito oficial de TitanesMC, basado en Milrato.",
+  "description": "Bot multipropósito oficial de TitanesMC, basado en código adaptado con créditos en docs/UPSTREAM.md.",
   "private": true,
   "overrides": {
     "discord-giveaways": {

@@ -42,7 +42,7 @@ module.exports = {
           let sendembed = new MessageEmbed()
           .setTitle(`Log for Ticket-Channel: \`#${message.channel.name}\``)
           .setColor(config.colors.yes)
-          .setFooter("Milrato", config.AVATARURL)
+          .setFooter("TitanesMC Bot", config.AVATARURL)
           .setThumbnail(config.AVATARURL)
          try{
           let user = message.guild.members.cache.get(userid)
@@ -62,7 +62,7 @@ module.exports = {
 
           let embed = new discord.MessageEmbed()
           .setColor(config.colors.yes)
-          .setFooter("Milrato", config.AVATARURL)
+          .setFooter("TitanesMC Bot", config.AVATARURL)
           .setThumbnail(config.AVATARURL)
           .setTitle("Transcript created and sent!")
           .setDescription(`✅ Ticket will get deleted in 5 Seconds!`)

@@ -8,7 +8,7 @@ module.exports = {
   prefix: process.env.BOT_PREFIX || fileConfig.prefix || "!",
   cookie: process.env.YOUTUBE_COOKIE || fileConfig.cookie,
   brainshopApiKey: process.env.BRAINSHOP_API_KEY || "",
-  brainshopBotId: process.env.BRAINSHOP_BOT_ID || "153861",
+  brainshopBotId: process.env.BRAINSHOP_BOT_ID || "",
   translateApiUrl: process.env.TRANSLATE_API_URL || "https://api.mymemory.translated.net/get",
   AVATARURL: process.env.BOT_AVATAR_URL || fileConfig.AVATARURL,
   ownerId: process.env.BOT_OWNER_ID || "",
@@ -30,5 +30,6 @@ module.exports = {
     website: process.env.BOT_WEBSITE_URL || "",
     support: process.env.BOT_SUPPORT_URL || "",
     invite: process.env.BOT_INVITE_URL || "",
+    vote: process.env.BOT_VOTE_URL || "",
   },
 };

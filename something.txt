@@ -1,7 +1,4 @@
- Hey I CANT READ FILES LMFAO, please try something else ;)
- btw this Bot has been made by:    TOMATO#6966
-
- WEBSITE: https://milrato.eu
-
-
- DISCORD: https://discord.gg/wvCp7q88G3
+Archivo heredado conservado únicamente para compatibilidad histórica.
+La procedencia, licencia y créditos del código original están documentados en
+docs/UPSTREAM.md. La identidad y los enlaces operativos de TitanesMC se
+configuran mediante variables de entorno.

@@ -35,4 +35,4 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 
 Las dependencias importadas por el código están declaradas en el `package.json` raíz y `npm ci` genera un lockfile reproducible. La dependencia Git rota de `discord-giveaways` fue sustituida por una versión publicada.
 
-Queda pendiente retirar o reemplazar dependencias legacy vulnerables, especialmente las relacionadas con imágenes, HTTP y módulos que solo pertenecen a comandos heredados. La auditoría actual está registrada en `docs/security-audit.md`.
+Las dependencias directas legacy de imágenes y traducción fueron retiradas; `npm audit --omit=dev` queda limpio. Los créditos y la procedencia del upstream se conservan en `docs/UPSTREAM.md`, mientras que los enlaces operativos se configuran por entorno.

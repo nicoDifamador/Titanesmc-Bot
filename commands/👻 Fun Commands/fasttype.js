@@ -1,7 +1,7 @@
 const Canvas = require('canvas');
 
 const Discord = require(`discord.js`);
-const fastwords = ["Hello","Test","WoW","milraf","America","Milrato","Tomato","Discord","Fortnite","car","bat","volleyball","bridge","educate","enchanting","live","ex","youth","trial","contrary","mole","horseshoe","pipe","excitement","mouse","nail","air","excitement","meaning","gradual","realism","shadow","immune","teenager","border","contempt","treasurer","lawyer",
+const fastwords = ["Hello","Test","WoW","milraf","America","TitanesMC","Minecraft","Discord","Fortnite","car","bat","volleyball","bridge","educate","enchanting","live","ex","youth","trial","contrary","mole","horseshoe","pipe","excitement","mouse","nail","air","excitement","meaning","gradual","realism","shadow","immune","teenager","border","contempt","treasurer","lawyer",
 "seed","arrangement","force","conductor","float","stable","recycle","social","coalition","dangerous","inhibition","install","pioneer","finished","abortion","forge","hallway","cute","fossil","crackpot","expertise","salesperson","name","enchanting","live","love","everything","married","least","children","beautiful","wink","remember","playing","typing","fun","crying",
 "husband","something","mother","years","Year","Yeah","yes","no","ice-cream","actually","brother","sister","lmao","okay","welcome","chair","market","wait","brush","gold","thick","enemy","flexible","amputate","price","bitch","sulphur"];
 const { Client, Collection, MessageEmbed } = require("discord.js");

@@ -45,7 +45,7 @@ module.exports = {
                         }
             
         //COLOR
-        message.channel.send(qu.setTitle("Please answer with the EMBED `COLOR`").setDescription("*ONLY HEX code(`#ff00ff`)*\n\n*If you want Milrato's `COLOR`, enter `standard`*\n\n*If you don't want a `COLOR`, enter `no`*\n\nIf you want to cancel the EMBED Builder, type: `cancel`")).then(msg=>{
+        message.channel.send(qu.setTitle("Please answer with the EMBED `COLOR`").setDescription("*ONLY HEX code(`#ff00ff`)*\n\n*If you want TitanesMC's `COLOR`, enter `standard`*\n\n*If you don't want a `COLOR`, enter `no`*\n\nIf you want to cancel the EMBED Builder, type: `cancel`")).then(msg=>{
             msg.channel.awaitMessages(m=>m.author.id===message.author.id, { max: 1, time: 60000, errors: ['time'] }).then(collected => 
                 {
                     if(collected.first().content.toLowerCase() === "cancel")
