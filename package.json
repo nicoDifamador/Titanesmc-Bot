@@ -48,6 +48,7 @@
     "youtube-sr": "^3.0.3"
   },
   "scripts": {
+    "prestart": "node scripts/validate-config.js",
     "start": "node index.js",
     "test": "npm run audit:imports && node --check index.js && node scripts/test-core.js",
     "audit:imports": "node scripts/audit-imports.js",
