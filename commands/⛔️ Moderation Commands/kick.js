@@ -3,10 +3,10 @@ const config = require("../../config")
 module.exports = {
     name: "kick",
     category: "⛔️ Moderation Commands",
-    description: "bans a mentioned user",
+    description: "Expulsa a un usuario mencionado",
     usage: "kick <@USER> [REASON]",
     run: async (client, message, args) => {
-        if (!message.member.hasPermission(["BAN_MEMBERS"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
+        if (!message.member.hasPermission(["KICK_MEMBERS"])) return message.reply(`**${message.author.username}**, no tienes permiso para expulsar usuarios.`)
 
         let banMember = message.mentions.members.first() || message.guild.members.cache.get(args[0])
         console.log(banMember)
@@ -22,7 +22,7 @@ module.exports = {
             .setDescription(`> You've been kicked from ${message.guild.name} because of ${reason}.`)
         let i = 0;
         banMember.send(Sembed).catch(err => console.log(err.toString().red))
-        banMember.kick(banMember, reason).catch(err => {
+        banMember.kick(reason).catch(err => {
             console.log(err.toString().red)
             i++
            }).then(

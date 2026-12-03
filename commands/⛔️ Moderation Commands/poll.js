@@ -6,6 +6,7 @@ module.exports = {
     description: "Creates a poll",
     usage: "poll <POLLTEXT>",
     run: async (client, message, args) => {
+         if (!message.member.hasPermission(["MANAGE_MESSAGES"])) return message.reply("No tienes permiso para crear encuestas.");
 
          if (!args[0]) return message.reply('Enter a question for the poll!');
         //trime slice join

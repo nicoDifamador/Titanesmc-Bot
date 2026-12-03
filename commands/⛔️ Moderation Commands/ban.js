@@ -22,7 +22,7 @@ module.exports = {
             .setDescription(`> You've been banned from ${message.guild.name} because of ${reason}. You are permanently banned.`)
         let i = 0;
         banMember.send(Sembed).catch(err => console.log(err.toString().red))
-        banMember.ban(banMember, reason).catch(err => {
+        banMember.ban({ reason }).catch(err => {
             console.log(err.toString().red)
             i++
            }).then(

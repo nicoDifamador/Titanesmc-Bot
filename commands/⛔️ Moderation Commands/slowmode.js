@@ -7,15 +7,16 @@ module.exports = {
     usage: "[COMMAND] + [USER]",
     run: async (client, message, args) => {
 
-     if (!message.member.hasPermission(["VIEW_AUDIT_LOG"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
+     if (!message.member.hasPermission(["MANAGE_CHANNELS"])) return message.reply(`**${message.author.username}**, no tienes permiso para configurar el modo lento.`)
 
-        if (!isNaN(args[0]) || parseInt(args[0]) < 0) {
+        const seconds = Number(args[0]);
+        if (Number.isInteger(seconds) && seconds >= 0 && seconds <= 21600) {
               let embed = new Discord.MessageEmbed()
             .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
-                .setDescription(`✅ Slowmode successfully set to ${args[0]}!`)
+                .setDescription(`✅ Modo lento configurado en ${seconds} segundos.`)
                 
             message.reply(embed)
-            message.channel.setRateLimitPerUser(args[0])
+            message.channel.setRateLimitPerUser(seconds)
         } else {
             let embed2 = new Discord.MessageEmbed()
             .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
