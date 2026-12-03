@@ -14,9 +14,9 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 
 | Sistema | Ubicación heredada | Estado inicial | Acción TitanesMC |
 | --- | --- | --- | --- |
-| Núcleo y prefijos | `index.js`, `handlers/command.js` | No compatible con producción moderna | Migrar a intents y arquitectura actual |
+| Núcleo y prefijos | `index.js`, `handlers/command.js`, `src/discord-compat.js` | Adaptado a intents y Discord.js 14 con puente temporal | Validar conexión Discord real y retirar compatibilidad heredada gradualmente |
 | Moderación | `commands/⛔️ Moderation Commands/` | Recuperable, permisos demasiado amplios en algunos flujos | Conservar y aplicar permisos mínimos |
-| Música | `commands/🎶 Music Commmands/`, `functions.js`, `index.js` | Bloqueado por dependencias y APIs antiguas | Recuperar con backend moderno, evaluar Lavalink |
+| Música | `commands/🎶 Music Commmands/`, `functions.js`, `src/music-adapter.js`, `index.js` | DisTube 5 y plugins modernos con controles, colas y filtros recuperados | Validar fuentes, radio y reproducción en staging; evaluar Lavalink si escala |
 | Filtros de audio | `commands/♨️ Music-Filter Commands/`, `config.json` | Depende del backend de audio | Mantener equivalencia funcional |
 | Radio | `modules/radio.js`, `modules/radiomodule.js`, `radiostations.json` | Recuperable, URLs externas variables | Validar estaciones y disponibilidad |
 | Playlists | `playlists.json`, `databases/playlist*` | Persistencia local | Migrar a MariaDB |
@@ -27,7 +27,7 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 | Autoroles/reacciones | `modules/reactionrole.js` | Recuperable | Revisar eventos e intents |
 | Aplicaciones | `modules/apply.js` | Recuperable | Adaptar formularios y persistencia |
 | Logger | `modules/logger.js` | Recuperable | Revisar permisos, privacidad y auditoría |
-| Chatbot externo | `modules/chatbot.js` | Clave hardcodeada y API antigua | Sustituir o parametrizar con proveedor aprobado |
+| Chatbot externo | `modules/chatbot.js` | Proveedor Brainshop opt-in y credenciales parametrizadas por entorno | Aprobar proveedor, probar límites y privacidad antes de habilitarlo |
 | NSFW | `commands/🔞 NSFW Commands/` | No incluido en TitanesMC | Excluir y documentar |
 | Fun/SFW/social | Categorías `👻`, `🕹`, `🤩` | Recuperable por partes | Traducir y adaptar a comunidad Minecraft |
 | Estado Minecraft | `commands/🤖 Information Commands/mcstatus.js`, `src/minecraft-status.js` | Opt-in, Java Server List Ping o API JSON | Conectar la network/Velocity real y validar en staging |
