@@ -2,6 +2,7 @@ const { readdirSync } = require("fs");
 const { EmbedBuilder } = require("discord.js");
 const ascii = require("ascii-table");
 const config = require("../config");
+const { installMusicPanel } = require("../src/music-panel");
 
 module.exports = client => {
   const table = new ascii("Commands");
@@ -40,40 +41,12 @@ module.exports = client => {
     }, 30_000);
   });
 
-  const music = client.distube;
-  const send = (queue, title, description, color = config.colors.yes) => {
-    const channel = queue?.textChannel;
-    if (!channel) return;
-    const embed = new EmbedBuilder().setColor(color).setTitle(title);
-    if (description) embed.setDescription(description);
-    return channel.send({ embeds: [embed] }).catch(error => console.error("Music message failed:", error.message));
-  };
-
-  music.on("initQueue", queue => {
+  client.distube.on("initQueue", queue => {
     queue.autoplay = false;
     queue.volume = 30;
   });
-
-  music.on("playSong", (queue, song) => {
-    client.infos.inc("global", "songs", 1);
-    send(queue, "Reproduciendo", `[${song.name}](${song.url})\nDuración: \`${song.formattedDuration}\``);
-  });
-
-  music.on("addSong", (queue, song) => {
-    send(queue, "Canción agregada", `[${song.name}](${song.url})\nDuración: \`${song.formattedDuration}\``);
-  });
-
-  music.on("addList", (queue, playlist) => {
-    send(queue, "Playlist agregada", `**${playlist.name}** · ${playlist.songs.length} canciones`);
-  });
-
-  music.on("finish", queue => send(queue, "Cola finalizada", "No quedan canciones en la cola."));
-  music.on("empty", queue => send(queue, "Canal vacío", "Salí del canal porque quedó vacío."));
-  music.on("noRelated", queue => send(queue, "Sin canciones relacionadas", "No encontré otra canción para continuar.", config.colors.no));
-  music.on("error", (error, queue) => {
-    console.error("DisTube error:", error);
-    if (queue) send(queue, "Error de reproducción", String(error.message || error).slice(0, 1000), config.colors.no);
-  });
+  client.distube.on("playSong", () => client.infos.inc("global", "songs", 1));
+  installMusicPanel(client, config);
 
   console.log(table.toString());
   console.log("TitanesMC command handler loaded.");

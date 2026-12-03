@@ -6,6 +6,7 @@ const path = require("node:path");
 const JsonStore = require("../src/storage/JsonStore");
 const MariaDbStore = require("../src/storage/MariaDbStore");
 const { installMusicAdapter } = require("../src/music-adapter");
+const { queuePayload } = require("../src/music-panel");
 const economy = require("../src/economy");
 const minecraftStatus = require("../commands/🤖 Information Commands/mcstatus");
 const Discord = require("../src/discord-compat");
@@ -98,6 +99,18 @@ async function testMusicInput() {
   assert.equal(parseSeconds("wat"), null);
   assert.equal(parseQueuePosition("2", 3), 2);
   assert.equal(parseQueuePosition("3", 3), null);
+}
+
+async function testMusicPanel() {
+  const payload = queuePayload({
+    id: "guild",
+    paused: false,
+    volume: 40,
+    songs: [{ name: "Tema actual", url: "https://music.test/current", formattedDuration: "03:00" }, { name: "Siguiente", url: "https://music.test/next" }],
+  }, { colors: { yes: "#00ff00" } });
+  assert.equal(payload.embeds.length, 1);
+  assert.equal(payload.components[0].components.length, 5);
+  assert.match(payload.embeds[0].data.title, /TitanesMC Music/);
 }
 
 async function testEconomyStoreConfiguration() {
@@ -227,6 +240,7 @@ async function testDiscordCompatibilityHelpers() {
   await testMariaDbStore();
   await testMusicAdapter();
   await testMusicInput();
+  await testMusicPanel();
   await testEconomyStoreConfiguration();
   await testMinecraftStatusEndpoint();
   await testMigrationRecordDiscovery();
