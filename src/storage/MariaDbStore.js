@@ -154,6 +154,10 @@ class MariaDbStore {
   all() {
     return Object.entries(this.data).map(([key, value]) => ({ key, value: clone(value) }));
   }
+
+  flush() {
+    return this.writeQueue;
+  }
 }
 
 module.exports = MariaDbStore;

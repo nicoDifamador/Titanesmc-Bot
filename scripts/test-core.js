@@ -36,6 +36,7 @@ async function testMariaDbStore() {
   store.push("guild", "alpha", "items");
   store.delete("guild");
   await store.writeQueue;
+  await store.flush();
   assert.equal(store.has("guild"), false);
   assert.ok(writes.some(write => write.sql.startsWith("DELETE FROM bot_store_records")));
 }

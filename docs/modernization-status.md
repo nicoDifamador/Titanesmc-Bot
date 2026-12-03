@@ -18,6 +18,7 @@
 - [x] Añadir operaciones faltantes al puente de persistencia usadas por el código heredado.
 - [x] Preparar un esquema MariaDB inicial para la migración escalonada.
 - [x] Añadir backend MariaDB opcional con caché compatible y migrador JSON transaccional.
+- [x] Esperar escrituras pendientes al apagar y añadir scripts documentados de backup/restauración MariaDB.
 - [x] Documentar instalación y parámetros de FeatherPanel/Pterodactyl sin desplegar.
 - [x] Excluir la categoría NSFW del cargador de comandos TitanesMC.
 

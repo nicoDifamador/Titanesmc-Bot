@@ -114,7 +114,11 @@ if (config.storageBackend.toLowerCase() === "mariadb") {
     client.storageReady = Promise.resolve();
 }
 client.storagePool = databasePool;
-installRuntimeHandlers({ client, getPool: () => databasePool });
+installRuntimeHandlers({
+    client,
+    getPool: () => databasePool,
+    getStores: () => storeDefinitions.map(([property]) => client[property]),
+});
 //registering a command setup
 
 client.on("message", async message => {

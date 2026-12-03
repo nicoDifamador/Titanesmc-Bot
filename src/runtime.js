@@ -10,12 +10,17 @@ function log(level, event, details = {}) {
   else console.log(output);
 }
 
-function installRuntimeHandlers({ client, getPool = () => undefined }) {
+function installRuntimeHandlers({ client, getPool = () => undefined, getStores = () => [] }) {
   let shuttingDown = false;
   const shutdown = async signal => {
     if (shuttingDown) return;
     shuttingDown = true;
     log("info", "shutdown_started", { signal });
+    try {
+      await Promise.all(getStores().filter(store => typeof store?.flush === "function").map(store => store.flush()));
+    } catch (error) {
+      log("error", "storage_flush_failed", { error: serializeError(error) });
+    }
     try { client?.destroy(); } catch (error) {
       log("error", "discord_shutdown_failed", { error: serializeError(error) });
     }

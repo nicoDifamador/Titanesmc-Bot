@@ -16,7 +16,7 @@
 2. `discord-giveaways@6` se mantiene porque la rama recomendada por npm (`5.1.1`) falla al cargar con Discord.js 14 (`Discord.Intents is not a constructor`). Sus dependencias transitivas `deepmerge-ts` y `serialize-javascript` están fijadas mediante `overrides`; queda pendiente migrar el sistema de sorteos a un manager propio o una alternativa compatible.
 3. La compatibilidad Discord.js 12 → 14 todavía usa un puente temporal (`src/discord-compat.js`). Los comandos de música, radio y eventos deben migrarse a APIs nativas modernas y probarse con un servidor de staging.
 4. Persisten enlaces de marca del upstream en funciones visuales y algunos mensajes heredados. Deben pasar a la configuración TitanesMC o eliminarse antes del lanzamiento.
-5. La persistencia actual es un puente JSON local. Hay un esquema inicial en `database/schema.sql`, pero la migración final debe incluir repositorios MariaDB, migraciones, backups y comprobación de restauración.
+5. La persistencia actual es un puente JSON local. Hay un esquema inicial, migración transaccional, backup/restauración documentados y espera de escrituras pendientes en `database/schema.sql` y `scripts/`; falta validar todo con una instancia MariaDB de staging.
 6. Faltan pruebas con un bot real, permisos mínimos por comando y un despliegue reproducible en FeatherPanel/Pterodactyl.
 
 ## Criterio de salida

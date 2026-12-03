@@ -23,6 +23,17 @@ Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatori
 6. Para probar MariaDB, ejecutar `database/schema.sql`, configurar `STORAGE_BACKEND=mariadb`, validar la conexión y usar `npm run migrate:json` una sola vez sobre una copia respaldada.
 7. Pasar a producción solo después de completar MariaDB, backups y la auditoría de dependencias.
 
+## Backup y recuperación MariaDB
+
+Con las variables `DB_*` cargadas en el entorno del panel:
+
+```bash
+BACKUP_DIR=/ruta/persistente/backups ./scripts/backup-mariadb.sh
+./scripts/restore-mariadb.sh /ruta/persistente/backups/titanesmc-YYYYMMDDTHHMMSSZ.sql
+```
+
+El backup usa `mariadb-dump --single-transaction`, se guarda con permisos `0600` y debe copiarse fuera del servidor. La restauración es una operación explícita: probarla primero en una base de staging y validar el bot antes de usarla sobre producción.
+
 El proceso registra eventos críticos en formato JSON (rechazos de arranque, errores no controlados y apagado) para que el panel pueda recogerlos sin depender de archivos locales. `SIGTERM` y `SIGINT` cierran la conexión de Discord y el pool MariaDB antes de salir.
 
 No se incluye un despliegue automático ni se solicita el token desde este repositorio.
