@@ -19,9 +19,9 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 | Música | `commands/🎶 Music Commmands/`, `functions.js`, `src/music-adapter.js`, `index.js` | DisTube 5 y plugins modernos con controles, colas y filtros recuperados | Validar fuentes, radio y reproducción en staging; evaluar Lavalink si escala |
 | Filtros de audio | `commands/♨️ Music-Filter Commands/`, `config.json` | Depende del backend de audio | Mantener equivalencia funcional |
 | Radio | `modules/radio.js`, `modules/radiomodule.js`, `radiostations.json` | Recuperable, URLs externas variables | Validar estaciones y disponibilidad |
-| Playlists | `playlists.json`, `databases/playlist*` | Persistencia local | Migrar a MariaDB |
+| Playlists | `playlists.json`, `databases/playlist*` | Persistencia compatible JSON/MariaDB; el archivo heredado queda como referencia | Validar migración de playlists reales en staging |
 | Economía | `commands/💸 Economy Commands/`, `src/economy.js` | Store configurable JSON/MariaDB | Validar operaciones concurrentes y migración en staging |
-| Ranking/XP | `modules/ranking.js`, `commands/📈 Ranking Commands/` | Persistencia Enmap | Migrar con compatibilidad de datos |
+| Ranking/XP | `modules/ranking.js`, `commands/📈 Ranking Commands/` | Store configurable JSON/MariaDB con compatibilidad de operaciones heredadas | Validar concurrencia y migración de datos reales en staging |
 | Tickets | `modules/simpleticketmodule.js`, `commands/⛔️ Moderation Commands/close.js`, `src/transcript.js` | Transcripciones DOCX con temporales únicos y limpieza posterior | Validar cierre concurrente en staging y permisos del bot |
 | Bienvenidas/despedidas | `modules/welcomeleavesytem.js` | Recuperable | Adaptar mensajes e identidad TitanesMC |
 | Autoroles/reacciones | `modules/reactionrole.js` | Recuperable | Revisar eventos e intents |
