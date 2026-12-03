@@ -6,7 +6,7 @@
 - Comando de instalación: `npm ci`.
 - Comando de arranque: `npm start`.
 - Directorio de trabajo: raíz del repositorio.
-- Disco persistente: conservar `databases/` mientras exista el puente JSON.
+- Disco persistente: conservar `databases/` mientras exista el puente JSON y `BACKUP_STORAGE_DIR` si se usa el comando de backups.
 - FFmpeg: instalarlo en la imagen o seleccionar una imagen que ya lo incluya.
 
 También se incluye un `Dockerfile` reproducible basado en `node:22-bookworm-slim`; instala FFmpeg y las bibliotecas nativas que necesita Canvas, ejecuta `npm ci` y arranca como usuario no root. En FeatherPanel/Pterodactyl se puede usar esa imagen o trasladar sus paquetes del sistema a la imagen Node elegida.
@@ -43,4 +43,4 @@ El backup usa `mariadb-dump --single-transaction`, se guarda con permisos `0600`
 
 El proceso registra eventos críticos en formato JSON (rechazos de arranque, errores no controlados y apagado) para que el panel pueda recogerlos sin depender de archivos locales. `SIGTERM` y `SIGINT` cierran la conexión de Discord y el pool MariaDB antes de salir.
 
-No se incluye un despliegue automático ni se solicita el token desde este repositorio.
+No se incluye un despliegue automático ni se solicita el token desde este repositorio. Si se habilitan backups, configurar `BACKUP_STORAGE_DIR` en un volumen persistente y restringir su acceso al usuario del bot.

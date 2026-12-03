@@ -3,7 +3,8 @@ const Discord = require("discord.js");
 const config = require("../../config");
 const backup = require("discord-backup");
 
-backup.setStorageFolder(path.join(__dirname, "backups"));
+const backupStorage = path.resolve(process.env.BACKUP_STORAGE_DIR || path.join(process.cwd(), "backups"));
+backup.setStorageFolder(backupStorage);
 
 const LOAD_PERMISSIONS = [
   "MANAGE_CHANNELS",
