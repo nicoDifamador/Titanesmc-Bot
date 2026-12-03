@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -133,6 +134,34 @@ async function testMigrationRecordDiscovery() {
   }
 }
 
+async function testProductionConfigGate() {
+  const validator = path.join(__dirname, "validate-config.js");
+  const baseEnv = { ...process.env, DISCORD_TOKEN: "", RADIO_GUILD_ID: "", RADIO_VOICE_CHANNEL_ID: "" };
+  const jsonResult = spawnSync(process.execPath, [validator, "--production", "--allow-missing-token", "--allow-missing-ffmpeg"], {
+    env: { ...baseEnv, STORAGE_BACKEND: "json" },
+    encoding: "utf8",
+  });
+  assert.notEqual(jsonResult.status, 0);
+  assert.match(`${jsonResult.stdout}\n${jsonResult.stderr}`, /STORAGE_BACKEND=json/);
+
+  const mariadbResult = spawnSync(process.execPath, [validator, "--allow-missing-token", "--allow-missing-ffmpeg"], {
+    env: {
+      ...baseEnv,
+      STORAGE_BACKEND: "mariadb",
+      DB_HOST: "db",
+      DB_NAME: "titanesmc",
+      DB_USER: "titanesmc",
+      DB_PASSWORD: "test",
+      DB_PORT: "3306",
+      DB_CONNECTION_LIMIT: "5",
+      DB_CONNECT_TIMEOUT: "5000",
+      DB_ACQUIRE_TIMEOUT: "5000",
+    },
+    encoding: "utf8",
+  });
+  assert.equal(mariadbResult.status, 0, `${mariadbResult.stdout}\n${mariadbResult.stderr}`);
+}
+
 async function testDiscordCompatibilityHelpers() {
   const collection = new Discord.Collection([["one", 1], ["two", 2]]);
   assert.deepEqual(collection.keyArray(), ["one", "two"]);
@@ -158,6 +187,7 @@ async function testDiscordCompatibilityHelpers() {
   await testEconomyStoreConfiguration();
   await testMinecraftStatusEndpoint();
   await testMigrationRecordDiscovery();
+  await testProductionConfigGate();
   await testDiscordCompatibilityHelpers();
   console.log("Core tests passed.");
 })().catch(error => {
