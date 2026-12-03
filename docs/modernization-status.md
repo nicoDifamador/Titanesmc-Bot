@@ -37,6 +37,7 @@
 - [ ] Completar la recuperación de música y radio con una arquitectura mantenida.
 - [ ] Completar la adaptación de identidad, idioma y permisos de TitanesMC.
 - [ ] Añadir integraciones de Minecraft/Velocity.
+- [x] Añadir comando opt-in para consumir el estado JSON de Minecraft/Velocity sin datos simulados.
 - [x] Documentar la preparación de FeatherPanel/Pterodactyl.
 - [x] Añadir manejo de errores async, defaults seguros y apagado ordenado para paneles.
 - [ ] Añadir imagen Docker reproducible si el entorno final la requiere.

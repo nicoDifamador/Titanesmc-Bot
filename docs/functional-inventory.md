@@ -30,6 +30,7 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 | Chatbot externo | `modules/chatbot.js` | Clave hardcodeada y API antigua | Sustituir o parametrizar con proveedor aprobado |
 | NSFW | `commands/🔞 NSFW Commands/` | No incluido en TitanesMC | Excluir y documentar |
 | Fun/SFW/social | Categorías `👻`, `🕹`, `🤩` | Recuperable por partes | Traducir y adaptar a comunidad Minecraft |
+| Estado Minecraft | `commands/🤖 Information Commands/mcstatus.js` | Nuevo, opt-in | Conectar endpoint de la network/Velocity y validar en staging |
 
 ## Estado de dependencias
 

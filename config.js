@@ -10,6 +10,11 @@ module.exports = {
   brainshopApiKey: process.env.BRAINSHOP_API_KEY || "",
   brainshopBotId: process.env.BRAINSHOP_BOT_ID || "",
   translateApiUrl: process.env.TRANSLATE_API_URL || "https://api.mymemory.translated.net/get",
+  minecraft: {
+    host: process.env.MC_SERVER_HOST || "",
+    port: Number(process.env.MC_SERVER_PORT || 25565),
+    statusApiUrl: process.env.MC_STATUS_API_URL || "",
+  },
   AVATARURL: process.env.BOT_AVATAR_URL || fileConfig.AVATARURL,
   ownerId: process.env.BOT_OWNER_ID || "",
   supportGuildId: process.env.SUPPORT_GUILD_ID || "",
