@@ -1,6 +1,7 @@
 const Discord = require("discord.js");
 const fetch = require("node-fetch");
 const config = require("../../config");
+const { queryJavaStatus } = require("../../src/minecraft-status");
 
 function buildEndpoint({ host, port, statusApiUrl }) {
   if (!host || !statusApiUrl) return null;
@@ -10,6 +11,17 @@ function buildEndpoint({ host, port, statusApiUrl }) {
 
 function endpoint() { return buildEndpoint(config.minecraft); }
 
+async function fetchStatus() {
+  const url = endpoint();
+  if (url) {
+    const response = await fetch(url, { timeout: 10000, headers: { accept: "application/json" } });
+    if (!response.ok) throw new Error(`Minecraft status API returned HTTP ${response.status}`);
+    return response.json();
+  }
+  if (!config.minecraft.host) throw new Error("Minecraft status is not configured");
+  return queryJavaStatus({ host: config.minecraft.host, port: config.minecraft.port });
+}
+
 module.exports = {
   name: "mcstatus",
   aliases: ["server", "minecraft"],
@@ -18,12 +30,8 @@ module.exports = {
   usage: "mcstatus",
   cooldown: 10,
   run: async (client, message) => {
-    const url = endpoint();
-    if (!url) return message.reply("El estado de Minecraft todavía no está configurado. Define `MC_SERVER_HOST` y `MC_STATUS_API_URL`.");
-
-    const response = await fetch(url, { timeout: 10000, headers: { accept: "application/json" } });
-    if (!response.ok) throw new Error(`Minecraft status API returned HTTP ${response.status}`);
-    const data = await response.json();
+    if (!config.minecraft.host) return message.reply("El estado de Minecraft todavía no está configurado. Define `MC_SERVER_HOST`.");
+    const data = await fetchStatus();
     const online = data.online === true;
     const players = data.players && typeof data.players === "object" ? `${data.players.online ?? 0}/${data.players.max ?? "?"}` : "?";
     const motd = Array.isArray(data.motd?.clean) ? data.motd.clean.join(" ") : String(data.motd?.clean || data.motd || "Sin descripción");
@@ -38,4 +46,5 @@ module.exports = {
     return message.reply(embed);
   },
   buildEndpoint,
+  fetchStatus,
 };

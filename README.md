@@ -37,7 +37,7 @@ Las variables están enumeradas en `.env.example`. Las más importantes son:
 - `BOT_INVITE_URL`, `BOT_SUPPORT_URL`, `BOT_WEBSITE_URL`: enlaces públicos de TitanesMC.
 - `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOUNDCLOUD_CLIENT_ID` y `SOUNDCLOUD_OAUTH_TOKEN`: fuentes musicales opcionales.
 - `RADIO_GUILD_ID` y `RADIO_VOICE_CHANNEL_ID`: habilitan la radio fija solo si ambos están definidos.
-- `MC_SERVER_HOST`, `MC_SERVER_PORT` y `MC_STATUS_API_URL`: habilitan `mcstatus`; el endpoint debe devolver `online`, `players`, `version` y `motd`.
+- `MC_SERVER_HOST` y `MC_SERVER_PORT`: habilitan `mcstatus` mediante Java Server List Ping; `MC_STATUS_API_URL` es opcional para usar un endpoint JSON de la network/Velocity.
 
 ## Estado de producción
 

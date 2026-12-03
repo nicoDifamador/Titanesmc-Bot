@@ -9,6 +9,7 @@ const economy = require("../src/economy");
 const minecraftStatus = require("../commands/🤖 Information Commands/mcstatus");
 const Discord = require("../src/discord-compat");
 const utils = require("../utils");
+const { encodeVarInt, parseStatus } = require("../src/minecraft-status");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -87,6 +88,12 @@ async function testMinecraftStatusEndpoint() {
   assert.equal(minecraftStatus.buildEndpoint({ host: "", port: 25565, statusApiUrl: "https://status.test" }), null);
   assert.equal(minecraftStatus.buildEndpoint({ host: "network.example", port: 25565, statusApiUrl: "https://status.test/" }), "https://status.test/network.example%3A25565");
   assert.equal(minecraftStatus.buildEndpoint({ host: "network.example/evil", port: 25565, statusApiUrl: "https://status.test" }), null);
+  assert.deepEqual([...encodeVarInt(300)], [172, 2]);
+  const status = { version: { name: "Velocity" }, players: { online: 3, max: 100 } };
+  const json = Buffer.from(JSON.stringify(status));
+  const responseBody = Buffer.concat([encodeVarInt(0), encodeVarInt(json.length), json]);
+  const response = Buffer.concat([encodeVarInt(responseBody.length), responseBody]);
+  assert.deepEqual(parseStatus(response), status);
 }
 
 async function testDiscordCompatibilityHelpers() {
