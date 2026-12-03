@@ -4,6 +4,10 @@ const fileConfig = require("./config.json");
 
 module.exports = {
   ...fileConfig,
+  ERROR_MESSAGES: {
+    NO_PERMISSIONS: process.env.NO_PERMISSION_MESSAGE || "No tienes permisos suficientes para usar este comando.",
+  },
+  maximum_leaderboard: Number(process.env.MAXIMUM_LEADERBOARD || fileConfig.maximum_leaderboard || 50),
   token: process.env.DISCORD_TOKEN || fileConfig.token,
   prefix: process.env.BOT_PREFIX || fileConfig.prefix || "!",
   cookie: process.env.YOUTUBE_COOKIE || fileConfig.cookie,
