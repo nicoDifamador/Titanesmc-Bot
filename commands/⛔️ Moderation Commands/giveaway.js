@@ -34,10 +34,10 @@ module.exports = {
             if (!giveawayPrize) {
                 return message.channel.send(':x: You have to specify a valid prize! Usage: `//giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>`');
             }
-            client.giveawaysManager.start(giveawayChannel, {
+            await client.giveawaysManager.start(giveawayChannel, {
                 time: ms(giveawayDuration),
                 prize: giveawayPrize,
-                winnerCount: giveawayNumberWinners,
+                winnerCount: Number(giveawayNumberWinners),
                 hostedBy: message.author,
                 messages: {
                     giveaway: '🎉🎉 **GIVEAWAY** 🎉🎉',
@@ -81,7 +81,7 @@ module.exports = {
                      message.channel.send('Giveaway will end in less than ' + (client.giveawaysManager.options.updateCountdownEvery / 1000) + ' seconds...');
                 })
                 .catch((e) => {
-                    if (e.startsWith(`Giveaway with message ID ${giveaway.messageID} is already ended.`)) {
+                    if (String(e).startsWith(`Giveaway with message ID ${giveaway.messageID} is already ended.`)) {
                         message.channel.send('This giveaway is already ended!');
                     } else {
                         console.error(e);
@@ -104,7 +104,7 @@ module.exports = {
                       message.channel.send('Giveaway rerolled!');
                 })
                 .catch((e) => {
-                    if (e.startsWith(`Giveaway with message ID ${giveaway.messageID} is not ended.`)) {
+                    if (String(e).startsWith(`Giveaway with message ID ${giveaway.messageID} is not ended.`)) {
                         message.channel.send('This giveaway is not ended!');
                     } else {
                         console.error(e);
@@ -152,11 +152,10 @@ module.exports = {
             if(args[0].toLowerCase()==="server"){
                 let onServer = client.giveawaysManager.giveaways.filter((g) => g.guildID === message.guild.id && !g.ended);
                 let embed = new Discord.MessageEmbed().setColor(config.colors.yes).setTitle("All not ended Giveaways!")
-                buffer = "";
-                for(let i = 0; i < onServer.length; i++){
-                    let invite = await client.guilds.cache.get(onServer[i].guildID).channels.cache.first().createInvite();
-                    let CH = await client.guilds.cache.get(onServer.guildID).messages.fetch(onServer.messageID);
-                    buffer += `**>>** Prize: \`${onServer[i].prize}\` | Duration: \`${ms(new Date() - onServer[0].startAt)}\`\n | [\`JUMP TO IT\`](https://discord.com/channels/${onServer.guildID}/${onServer.channelID}/${onServer.messageID})\n`
+                let buffer = "";
+                for (const giveaway of onServer) {
+                    const jumpUrl = `https://discord.com/channels/${giveaway.guildID}/${giveaway.channelID}/${giveaway.messageID}`;
+                    buffer += `**>>** Premio: \`${giveaway.prize}\` | [\`ABRIR\`](${jumpUrl})\n`;
                 }
                 embed.setDescription(buffer ? buffer : "No Giveaways")
                 message.channel.send(embed)
@@ -165,10 +164,11 @@ module.exports = {
                 let allGiveaways = client.giveawaysManager.giveaways.filter((g) => !g.ended); // [ {Giveaway}, {Giveaway} ]
 
                 let embed = new Discord.MessageEmbed().setColor(config.colors.yes).setTitle("All GLOBALLY not ended Giveaways!")
-                buffer = "";
-                for(let i = 0; i < allGiveaways.length; i++){
-                    let invite = await client.guilds.cache.get(allGiveaways[i].guildID).channels.cache.first().createInvite();
-                    buffer += `**>>** Guild: [\`${client.guilds.cache.get(allGiveaways[i].guildID).name}\`](${invite}) | Prize: \`${allGiveaways[i].prize}\` | Duration: \`${ms(new Date() - allGiveaways[i].startAt)}\` | [\`JUMP TO IT\`](https://discord.com/channels/${allGiveaways[i].guildID}/${allGiveaways[i].channelID}/${allGiveaways[i].messageID})\n`
+                let buffer = "";
+                for (const giveaway of allGiveaways) {
+                    const guild = client.guilds.cache.get(giveaway.guildID);
+                    const jumpUrl = `https://discord.com/channels/${giveaway.guildID}/${giveaway.channelID}/${giveaway.messageID}`;
+                    buffer += `**>>** Servidor: \`${guild?.name || giveaway.guildID}\` | Premio: \`${giveaway.prize}\` | [\`ABRIR\`](${jumpUrl})\n`;
                 }
                 embed.setDescription(buffer ? buffer : "No Giveaways")
                 message.channel.send(embed)
