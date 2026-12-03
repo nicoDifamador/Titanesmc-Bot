@@ -14,12 +14,16 @@ function baseEmbed(client) {
 module.exports = client => {
   client.once("ready", async () => {
     try {
-      await client.application.commands.set([
+      const commands = [
         { name: "help", description: "Muestra las categorías de comandos disponibles." },
         { name: "info", description: "Muestra información sobre TitanesMC Bot." },
         { name: "invite", description: "Genera un enlace seguro para invitar el bot." },
-      ]);
-      console.log("Slash commands registered for TitanesMC.");
+      ];
+      const guildId = config.commandGuildId || undefined;
+      await client.application.commands.set(commands, guildId);
+      console.log(guildId
+        ? `Slash commands registered for TitanesMC guild ${guildId}.`
+        : "Slash commands registered globally for TitanesMC (global propagation can take time).");
     } catch (error) {
       console.error("Slash command registration failed:", error.message);
     }

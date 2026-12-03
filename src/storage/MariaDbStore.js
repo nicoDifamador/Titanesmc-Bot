@@ -93,13 +93,20 @@ class MariaDbStore {
     return clone(property === undefined ? this.data[id] : readPath(this.data[id], property));
   }
 
-  ensure(key, defaults) {
+  ensure(key, defaults, property) {
     const id = String(key);
-    if (!this.data[id]) {
-      this.data[id] = clone(defaults);
-      this.#persist(id);
+    let changed = false;
+    if (property === undefined) {
+      if (!this.data[id]) {
+        this.data[id] = clone(defaults);
+        changed = true;
+      }
+    } else if (readPath(this.data[id], property) === undefined) {
+      this.data[id] = writePath(this.data[id] || {}, property, defaults);
+      changed = true;
     }
-    return clone(this.data[id]);
+    if (changed) this.#persist(id);
+    return clone(property === undefined ? this.data[id] : readPath(this.data[id], property));
   }
 
   delete(key, property) {

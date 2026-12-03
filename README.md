@@ -35,6 +35,7 @@ Las variables están enumeradas en `.env.example`. Las más importantes son:
 - `DISCORD_TOKEN`: token privado del bot.
 - `BOT_PREFIX`: prefijo de comandos heredados.
 - `BOT_INVITE_URL`, `BOT_SUPPORT_URL`, `BOT_WEBSITE_URL`: enlaces públicos de TitanesMC.
+- `COMMAND_GUILD_ID`: ID del servidor de pruebas; registra los slash commands inmediatamente en ese servidor. Si se deja vacío, se registran globalmente y Discord puede tardar en propagarlos.
 - `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SOUNDCLOUD_CLIENT_ID` y `SOUNDCLOUD_OAUTH_TOKEN`: fuentes musicales opcionales.
 - `RADIO_GUILD_ID` y `RADIO_VOICE_CHANNEL_ID`: habilitan la radio fija solo si ambos están definidos.
 - `MC_SERVER_HOST` y `MC_SERVER_PORT`: habilitan `mcstatus` mediante Java Server List Ping; `MC_STATUS_API_URL` es opcional para usar un endpoint JSON de la network/Velocity.

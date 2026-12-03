@@ -22,6 +22,7 @@ module.exports = {
   AVATARURL: process.env.BOT_AVATAR_URL || fileConfig.AVATARURL,
   ownerId: process.env.BOT_OWNER_ID || "",
   supportGuildId: process.env.SUPPORT_GUILD_ID || "",
+  commandGuildId: process.env.COMMAND_GUILD_ID || "",
   radioGuildId: process.env.RADIO_GUILD_ID || "",
   radioVoiceChannelId: process.env.RADIO_VOICE_CHANNEL_ID || "",
   storageBackend: process.env.STORAGE_BACKEND || "json",
