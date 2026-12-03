@@ -17,6 +17,8 @@ La integración local efímera con MariaDB 10.11 ya fue comprobada con el esquem
 
 El workflow `.github/workflows/ci.yml` ejecuta la instalación, los tests y la auditoría de dependencias en cada push y pull request hacia `main`.
 
+La suite local fue ejecutada también con Node `22.12.0`, la versión objetivo del contenedor; pasó la auditoría de imports, secretos, pruebas core y carga completa del runtime.
+
 ## Variables
 
 Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatoria. No subir `.env`, tokens, cookies ni claves API como archivos del repositorio.
