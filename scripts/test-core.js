@@ -10,6 +10,7 @@ const minecraftStatus = require("../commands/🤖 Information Commands/mcstatus"
 const Discord = require("../src/discord-compat");
 const utils = require("../utils");
 const { encodeVarInt, parseStatus } = require("../src/minecraft-status");
+const { parseSeconds, parseQueuePosition } = require("../src/music-input");
 const { recordsFor } = require("../scripts/migrate-json-to-mariadb");
 
 async function testJsonStore() {
@@ -81,6 +82,14 @@ async function testMusicAdapter() {
   assert.equal(calls[0].options.message, message);
 }
 
+async function testMusicInput() {
+  assert.equal(parseSeconds("30"), 30);
+  assert.equal(parseSeconds("-1"), null);
+  assert.equal(parseSeconds("wat"), null);
+  assert.equal(parseQueuePosition("2", 3), 2);
+  assert.equal(parseQueuePosition("3", 3), null);
+}
+
 async function testEconomyStoreConfiguration() {
   const calls = [];
   const store = {
@@ -145,6 +154,7 @@ async function testDiscordCompatibilityHelpers() {
   await testJsonStore();
   await testMariaDbStore();
   await testMusicAdapter();
+  await testMusicInput();
   await testEconomyStoreConfiguration();
   await testMinecraftStatusEndpoint();
   await testMigrationRecordDiscovery();

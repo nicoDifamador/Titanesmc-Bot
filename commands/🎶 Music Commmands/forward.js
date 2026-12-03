@@ -1,5 +1,6 @@
 const functions = require("../../functions")
 const config = require("../../config")
+const { parseSeconds } = require("../../src/music-input");
 module.exports = {
     name: "forward",
     category: "🎶 Music Commmands",
@@ -29,11 +30,12 @@ module.exports = {
         if(!queue) return functions.embedbuilder(client, 3000, message, config.colors.no, "Nothing playing!")
 
     if(!args[0]) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + "Please add the amount you wanna rewind")
-   
-    let seektime2 = queue.currentTime + Number(args[0])*1000;
+    const seconds = parseSeconds(args[0]);
+    if (seconds === null) return functions.embedbuilder(client, 5000, message, config.colors.no, "Duración inválida", "Usa un número entre 0 y 86400 segundos.");
+    let seektime2 = queue.currentTime + seconds * 1000;
     if (seektime2 >= queue.songs[0].duration * 1000) { seektime2 = queue.songs[0].duration * 1000 - 1; }
     client.distube.seek(message, Number(seektime2));
-    functions.embedbuilder(client, 3000, message, config.colors.yes, "FORWARD!", `Forwarded the song for \`${Number(args[0])} seconds\``)
+    functions.embedbuilder(client, 3000, message, config.colors.yes, "FORWARD!", `Forwarded the song for \`${seconds} seconds\``)
     return
   }
   };

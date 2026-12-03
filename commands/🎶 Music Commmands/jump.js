@@ -1,5 +1,6 @@
 const functions = require("../../functions")
 const config = require("../../config")
+const { parseQueuePosition } = require("../../src/music-input");
 module.exports = {
     name: "jump",
     cooldown: 5, 
@@ -33,13 +34,14 @@ module.exports = {
     let queue = client.distube.getQueue(message);
     if (!queue) return functions.embedbuilder(client, 3000, message, config.colors.no, "There is nothing playing!");
 
-    if (0 <= Number(args[0]) && Number(args[0]) <= queue.songs.length) {
-        functions.embedbuilder(client, 3000, message, config.colors.yes, "SUCCESS", `Jumped ${parseInt(args[0])} songs!`)
-        return client.distube.jump(message, parseInt(args[0]))
+    const position = parseQueuePosition(args[0], queue.songs.length);
+    if (position !== null) {
+        functions.embedbuilder(client, 3000, message, config.colors.yes, "SUCCESS", `Jumped ${position} songs!`)
+        return client.distube.jump(message, position)
             .catch(err => message.channel.send("Invalid song number."));
     }
     else {
-        return functions.embedbuilder(client, 3000, message, config.colors.no, "ERROR", `Please use a number between **0** and **${DisTube.getQueue(message).length}**   |   *(0: disabled, 1: Repeat a song, 2: Repeat all the queue)*`)
+        return functions.embedbuilder(client, 3000, message, config.colors.no, "ERROR", `Please use a number between **0** and **${Math.max(0, queue.songs.length - 1)}**.`)
     }
   }
   };
