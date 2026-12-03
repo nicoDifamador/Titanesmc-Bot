@@ -123,6 +123,26 @@ installRuntimeHandlers({
     getPool: () => databasePool,
     getStores: () => storeDefinitions.map(([property]) => client[property]),
 });
+
+async function closeDatabasePool() {
+    if (!databasePool) return;
+    try {
+        await databasePool.end();
+    } catch (error) {
+        console.error("Database pool shutdown failed:", serializeError(error));
+    }
+}
+
+async function failStartup(error) {
+    if (error) console.error("Startup failed:", serializeError(error));
+    try {
+        await client.storageReady;
+    } catch (storageError) {
+        console.error("MariaDB storage initialization failed:", serializeError(storageError));
+    }
+    await closeDatabasePool();
+    process.exitCode = 1;
+}
 //registering a command setup
 
 client.on("message", async message => {
@@ -191,11 +211,10 @@ client.on("message", async message => {
 
 if (!config.token) {
     console.error("DISCORD_TOKEN is required. Copy .env.example to .env and configure it before starting the bot.");
-    process.exitCode = 1;
+    void failStartup();
 } else {
     client.storageReady.then(() => client.login(config.token)).catch(error => {
-        console.error("Startup failed:", error.message);
-        process.exitCode = 1;
+        void failStartup(error);
     });
 }
 

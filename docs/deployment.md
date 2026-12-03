@@ -13,7 +13,7 @@ También se incluye un `Dockerfile` reproducible basado en `node:22-bookworm-sli
 
 También se incluye `docker-compose.staging.yml` para probar el contenedor junto con MariaDB. Copiar `.env.example` a `.env`, completar las credenciales (incluyendo `DB_ROOT_PASSWORD`), configurar `DISCORD_TOKEN` y ejecutar `docker compose -f docker-compose.staging.yml up --build`. El servicio del bot espera el healthcheck de MariaDB y conserva datos y backups en volúmenes nombrados.
 
-La integración local efímera con MariaDB 10.11 ya fue comprobada con el esquema, el store persistente, un dump/restore y una migración JSON con fixture real. Aún queda ejecutar el staging completo con Docker/FeatherPanel y Discord antes de declarar producción.
+La integración local efímera con MariaDB 10.11 ya fue comprobada con el esquema, los nueve stores del runtime, un dump/restore y una migración JSON con fixture real. También se verificó que un arranque inválido sin token cierre el pool y termine con error, sin dejar el proceso colgado. Aún queda ejecutar el staging completo con Docker/FeatherPanel y Discord antes de declarar producción.
 
 El workflow `.github/workflows/ci.yml` ejecuta la instalación, los tests y la auditoría de dependencias en cada push y pull request hacia `main`.
 
