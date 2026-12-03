@@ -2,12 +2,13 @@ const Discord = require("discord.js");
 const fetch = require("node-fetch");
 const config = require("../../config");
 
-function endpoint() {
-  const { host, port, statusApiUrl } = config.minecraft;
+function buildEndpoint({ host, port, statusApiUrl }) {
   if (!host || !statusApiUrl) return null;
   if (!/^[a-zA-Z0-9._:-]+$/.test(host) || !Number.isInteger(port) || port < 1 || port > 65535) return null;
   return `${statusApiUrl.replace(/\/+$/, "")}/${encodeURIComponent(`${host}:${port}`)}`;
 }
+
+function endpoint() { return buildEndpoint(config.minecraft); }
 
 module.exports = {
   name: "mcstatus",
@@ -36,4 +37,5 @@ module.exports = {
       .setFooter(client.user.username, config.AVATARURL || undefined);
     return message.reply(embed);
   },
+  buildEndpoint,
 };
