@@ -1,0 +1,36 @@
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-titanesmc}
+      MARIADB_USER: ${DB_USER:-titanesmc}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD en .env}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb-admin ping -h 127.0.0.1 -u root -p$$MARIADB_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      STORAGE_BACKEND: mariadb
+      DB_HOST: mariadb
+      BACKUP_STORAGE_DIR: /app/backups
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    volumes:
+      - bot-backups:/app/backups
+
+volumes:
+  mariadb-data:
+  bot-backups:

@@ -11,6 +11,10 @@
 
 También se incluye un `Dockerfile` reproducible basado en `node:22-bookworm-slim`; instala FFmpeg y las bibliotecas nativas que necesita Canvas, ejecuta `npm ci` y arranca como usuario no root. En FeatherPanel/Pterodactyl se puede usar esa imagen o trasladar sus paquetes del sistema a la imagen Node elegida.
 
+También se incluye `docker-compose.staging.yml` para probar el contenedor junto con MariaDB. Copiar `.env.example` a `.env`, completar las credenciales (incluyendo `DB_ROOT_PASSWORD`), configurar `DISCORD_TOKEN` y ejecutar `docker compose -f docker-compose.staging.yml up --build`. El servicio del bot espera el healthcheck de MariaDB y conserva datos y backups en volúmenes nombrados.
+
+El workflow `.github/workflows/ci.yml` ejecuta la instalación, los tests y la auditoría de dependencias en cada push y pull request hacia `main`.
+
 ## Variables
 
 Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatoria. No subir `.env`, tokens, cookies ni claves API como archivos del repositorio.
