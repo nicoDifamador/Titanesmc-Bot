@@ -158,7 +158,7 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
 }
 async function create_transcript(message, client, msglimit){
     //do transcripting - making a docx file with design. Here the Docs: https://github.com/Ziv-Barber/officegen/blob/4bfff80e0915f884199495c0ea64e5a0f0549cfe/manual/docx/README.md#prgapi
-   await message.reply(new MessageEmbed().setAuthor("Transcripting...", "https://cdn.discordapp.com/emojis/757632044632375386.gif?v=1"))
+   await message.reply(new MessageEmbed().setAuthor("Transcripting...", config.AVATARURL || undefined))
     let docx = officegen({
       type: 'docx',
       author: client.user.username,

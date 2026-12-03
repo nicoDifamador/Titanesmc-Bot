@@ -67,7 +67,7 @@ module.exports = {
             const avatar = await Canvas.loadImage(url + ".png");
             ctx.drawImage(avatar, 10, 10, 192, 108); 
         }catch (e){
-            const url = "https://cdn.discordapp.com/attachments/805197222148177950/805791644011462676/cb-no-thumbnail.png"
+            const url = config.AVATARURL || "./bg.png"
             console.log(e)
             const avatar = await Canvas.loadImage(url);
             ctx.drawImage(avatar, 10, 10, 192, 108);

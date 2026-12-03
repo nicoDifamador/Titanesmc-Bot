@@ -11,7 +11,7 @@ module.exports = {
     if(!args[0]) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " Please add something you wanna search to")
     if (client.distube.isPlaying(message) && message.member.voice.channel.id !== message.member.guild.me.voice.channel.id) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " You must join my Voice Channel: " + ` \`${message.member.guild.me.voice.channel.name ? message.member.guild.me.voice.channel.name : ""}\``)
           
-    functions.embedbuilder(client, 3000, message, config.colors.yes, "<:youtube:769675858431705109> Searching!", args.join(" "))
+    functions.embedbuilder(client, 3000, message, config.colors.yes, "🔎 Searching!", args.join(" "))
     
     let result = await client.distube.search(args.join(" "));
     let searchresult = "";
@@ -26,7 +26,7 @@ module.exports = {
             searchresult += await " ";
         }
     }
-    await functions.embedbuilder(client, "null", message, config.colors.yes, "<:youtube:769675858431705109> Search Results:", searchresult)
+    await functions.embedbuilder(client, "null", message, config.colors.yes, "🔎 Search Results:", searchresult)
 
     let userinput;
     await message.channel.awaitMessages(m => m.author.id == message.author.id, { max: 1, time: 60000, errors: ["time"], }).then(collected => {
@@ -40,7 +40,7 @@ module.exports = {
         return functions.embedbuilder(client, "null", message, config.colors.no, "Something went wrong!")
     }
     if (!result[userinput - 1]) return functions.embedbuilder(client, "null", message, config.colors.no, "No encontré ese resultado.")
-    functions.embedbuilder(client, 10000, message, config.colors.yes, "<:youtube:769675858431705109> Searching!", `[${result[userinput - 1].name}](${result[userinput - 1].url})`, result[userinput - 1].thumbnail)
+    functions.embedbuilder(client, 10000, message, config.colors.yes, "🔎 Searching!", `[${result[userinput - 1].name}](${result[userinput - 1].url})`, result[userinput - 1].thumbnail)
     return client.distube.play(message, result[userinput - 1].url)
   }
   };

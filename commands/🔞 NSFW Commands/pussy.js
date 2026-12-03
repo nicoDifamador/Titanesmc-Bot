@@ -23,7 +23,7 @@ module.exports = {
     if (!message.channel.nsfw) return message.channel.send('You must use this command in an nsfw lounge!') 
 
     var lo = new Discord.MessageEmbed()
-                .setDescription(`Please wait... <a:Loading:592829210054098944>`)
+                .setDescription(`Please wait... ⏳`)
                 .setTimestamp().setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
 
     message.channel.send(lo).then(m => {

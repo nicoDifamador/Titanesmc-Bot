@@ -20,7 +20,7 @@ module.exports = {
                               if(!message.guild.roles.cache.get(client.settings.get(message.guild.id, `djroles`)[i])) continue;
                           leftb += "<@&" + client.settings.get(message.guild.id, `djroles`)[i] + "> | "
                   }
-              if(!isdj && !message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client, 6000, message, config.colors.no, "DJ-ROLE", `<:declined:780403017160982538> You don\'t have permission for this Command! You need to have: ${leftb}`)
+              if(!isdj && !message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client, 6000, message, config.colors.no, "DJ-ROLE", `❌ You don\'t have permission for this Command! You need to have: ${leftb}`)
           }
           //CHECK IF DJ LOL
   if (!client.distube.isPlaying(message)) return functions.embedbuilder(client, 3000, message, config.colors.no, "Nothing playing!")
@@ -39,7 +39,7 @@ module.exports = {
                   searchresult += await " ";
               }
           }
-          await functions.embedbuilder(client, "null", message, config.colors.yes, "<:youtube:769675858431705109> Search Results for Related Songs:", searchresult)
+          await functions.embedbuilder(client, "null", message, config.colors.yes, "🔎 Search Results for Related Songs:", searchresult)
           let userinput;
           await message.channel.awaitMessages(m => m.author.id == message.author.id, { max: 1, time: 60000, errors: ["time"], }).then(collected => {
               userinput = collected.first().content;
@@ -51,7 +51,7 @@ module.exports = {
           if (userinput === 404) {
               return functions.embedbuilder(client, "null", message, config.colors.no, "Something went wrong!")
           }
-          functions.embedbuilder(client, 10000, message, config.colors.yes, "<:youtube:769675858431705109> Adding:", `[${result[userinput - 1].name}](${result[userinput - 1].url})`, result[userinput - 1].thumbnail)
+          functions.embedbuilder(client, 10000, message, config.colors.yes, "🔎 Adding:", `[${result[userinput - 1].name}](${result[userinput - 1].url})`, result[userinput - 1].thumbnail)
           return client.distube.play(message, result[userinput - 1].url)
     return;
   }

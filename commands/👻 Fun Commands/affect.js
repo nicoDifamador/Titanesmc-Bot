@@ -12,7 +12,7 @@ module.exports = {
     description: "IMAGE CMD",
     usage: "affect",
     run: async (client, message, args) => {
-        let tempmsg = await message.channel.send(new MessageEmbed().setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL).setAuthor("Loading...", "https://cdn.discordapp.com/emojis/769935094285860894.gif"))
+        let tempmsg = await message.channel.send(new MessageEmbed().setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL).setAuthor("Loading...", "config.AVATARURL"))
         let user = message.mentions.users.first() || message.author;
         let avatar = user.displayAvatarURL({ dynamic: false, format: 'png' });
         let image = await canvacord.Canvas.affect(avatar);

@@ -19,6 +19,7 @@ const legacyRuntimePatterns = [
   [/\.overwritePermissions\(/, "removed overwritePermissions API"],
   [/guild\.owner\b/, "removed guild.owner API"],
   [/client\.setTimeout\(/, "removed client.setTimeout API"],
+  [/\b\d{17,20}\b/, "hardcoded Discord/server ID in active runtime"],
 ];
 
 function packageName(request) {

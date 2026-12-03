@@ -120,7 +120,7 @@ module.exports = (client) => {
                       MESSAGE_ID: "",
                       remove_others: false,
                       Parameters: [ 
-                          { Emoji: "", Role: "",Roles: ["799066077526491186"] }, 
+                          { Emoji: "", Role: "",Roles: [] },
                       ]
                       
                     },
@@ -260,7 +260,7 @@ module.exports = (client) => {
                       MESSAGE_ID: "",
                       remove_others: false,
                       Parameters: [ 
-                          { Emoji: "", Role: "",Roles: ["799066077526491186"] }, 
+                          { Emoji: "", Role: "",Roles: [] },
                       ]
                       
                     },

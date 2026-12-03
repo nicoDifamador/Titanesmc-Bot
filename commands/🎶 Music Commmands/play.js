@@ -24,13 +24,13 @@ module.exports = {
                                   if(!message.guild.roles.cache.get(client.settings.get(message.guild.id, `djroles`)[i])) continue;
                               leftb += "<@&" + client.settings.get(message.guild.id, `djroles`)[i] + "> | "
                       }
-                  if(!isdj && !message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client, 6000, message, config.colors.no, "DJ-ROLE", `<:declined:780403017160982538> You don\'t have permission for this Command! You need to have: ${leftb}`)
+                  if(!isdj && !message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client, 6000, message, config.colors.no, "DJ-ROLE", `❌ You don\'t have permission for this Command! You need to have: ${leftb}`)
               }
               //CHECK IF DJ LOL
       if (!message.member.voice.channel) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " You must join a Voice Channel")
       if(!args[0]) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " Please add something you wanna search to")
       if (client.distube.isPlaying(message) && message.member.voice.channel.id !== message.member.guild.me.voice.channel.id) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " You must join my Voice Channel: " + ` \`${message.member.guild.me.voice.channel.name ? message.member.guild.me.voice.channel.name : ""}\``)
-      functions.embedbuilder(client, 5000, message, config.colors.yes, "<:youtube:769675858431705109> Searching!", "```" + args.join(" ") + "```")
+      functions.embedbuilder(client, 5000, message, config.colors.yes, "🔎 Searching!", "```" + args.join(" ") + "```")
       if(args.join(" ").includes("deezer")){
         //Get album list for the given artist id
         let track = args.join(" ").split("/")
@@ -45,7 +45,7 @@ module.exports = {
               message.reply("El máximo actual para playlists de Deezer es de 25 canciones; se usarán las primeras 25.");
               tracklength = 25;
           } */
-          functions.embedbuilder(client, 5000, message, config.colors.yes, "<:youtube:769675858431705109> Fetching the songs!", "This will take me around about: " + tracklength/2 + " seconds");
+          functions.embedbuilder(client, 5000, message, config.colors.yes, "🔎 Fetching the songs!", "This will take me around about: " + tracklength/2 + " seconds");
           for(let i = 0; i < items.length; i++){
               let songInfo = await ytsr.searchOne(items[i].title) ;
               songsarray.push(songInfo.url)
@@ -68,7 +68,7 @@ module.exports = {
             message.reply("El máximo actual para playlists de Spotify es de 25 canciones; se usarán las primeras 25.");
             tracklength = 25;
         }
-        functions.embedbuilder(client, 5000, message, config.colors.yes, "<:youtube:769675858431705109> Fetching the songs!", "This will take me around about: " + tracklength/2 + " seconds");
+        functions.embedbuilder(client, 5000, message, config.colors.yes, "🔎 Fetching the songs!", "This will take me around about: " + tracklength/2 + " seconds");
         for(let i = 0; i < items.length; i++){
             let songInfo = await ytsr.searchOne(items[i].track.name) ;
             songsarray.push(songInfo.url)

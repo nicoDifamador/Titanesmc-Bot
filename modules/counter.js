@@ -57,7 +57,7 @@ module.exports = function (client, options) {
           console.log("counter: " + e)
         }
         if((counter.number+1) % 5 === 0)
-        message.react("776018311259488276")
+        message.react("✅")
         counter = client.setups.set(message.guild.id, counter.number + 1, "counter.number");
         counter = client.setups.set(message.guild.id, message.author.id , "counter.author");
       }
