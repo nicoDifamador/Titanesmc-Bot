@@ -141,7 +141,7 @@ async function failStartup(error) {
         console.error("MariaDB storage initialization failed:", serializeError(storageError));
     }
     await closeDatabasePool();
-    process.exitCode = 1;
+    process.exit(1);
 }
 //registering a command setup
 

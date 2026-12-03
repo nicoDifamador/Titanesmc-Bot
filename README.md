@@ -44,6 +44,7 @@ Las variables están enumeradas en `.env.example`. Las más importantes son:
 El arranque, la carga de módulos y la instalación reproducible están verificados localmente. La persistencia MariaDB ya tiene esquema, migrador y backup/restauración validados en una instancia efímera; falta repetir la validación completa en staging. El puente JSON no debe considerarse la solución final para varias réplicas. Antes de producción también faltan pruebas contra Discord, revisión completa de dependencias legacy, permisos mínimos por comando y validación del contenedor.
 
 Consulta [security-audit.md](docs/security-audit.md) y [modernization-status.md](docs/modernization-status.md) para el estado detallado.
+La evidencia requisito por requisito está en [acceptance-checklist.md](docs/acceptance-checklist.md).
 
 ## Créditos y licencia
 
