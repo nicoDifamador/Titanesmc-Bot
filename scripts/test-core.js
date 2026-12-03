@@ -13,6 +13,7 @@ const utils = require("../utils");
 const { encodeVarInt, parseStatus } = require("../src/minecraft-status");
 const { parseSeconds, parseQueuePosition } = require("../src/music-input");
 const { recordsFor } = require("../scripts/migrate-json-to-mariadb");
+const { createTranscript, outputPath: transcriptPath } = require("../src/transcript");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -134,6 +135,32 @@ async function testMigrationRecordDiscovery() {
   }
 }
 
+async function testTranscriptGeneration() {
+  const messages = new Discord.Collection([
+    ["message", {
+      author: { tag: "Tester#0001" },
+      createdAt: new Date("2026-01-01T12:00:00Z"),
+      content: "Mensaje de prueba",
+      attachments: new Discord.Collection(),
+    }],
+  ]);
+  const message = {
+    channel: {
+      name: "ticket-test",
+      id: "channel-test",
+      messages: { fetch: async () => messages },
+    },
+    reply: async () => {},
+    react: async () => {},
+  };
+  try {
+    await createTranscript({ message, client: { user: { username: "TitanesMC" } }, messageLimit: 100 });
+    assert.equal(fs.readFileSync(transcriptPath).subarray(0, 2).toString("hex"), "504b");
+  } finally {
+    try { fs.unlinkSync(transcriptPath); } catch {}
+  }
+}
+
 async function testProductionConfigGate() {
   const validator = path.join(__dirname, "validate-config.js");
   const baseEnv = { ...process.env, DISCORD_TOKEN: "", RADIO_GUILD_ID: "", RADIO_VOICE_CHANNEL_ID: "" };
@@ -188,6 +215,7 @@ async function testDiscordCompatibilityHelpers() {
   await testMinecraftStatusEndpoint();
   await testMigrationRecordDiscovery();
   await testProductionConfigGate();
+  await testTranscriptGeneration();
   await testDiscordCompatibilityHelpers();
   console.log("Core tests passed.");
 })().catch(error => {

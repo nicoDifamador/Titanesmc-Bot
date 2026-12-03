@@ -20,7 +20,7 @@
 5. La persistencia actual es un puente JSON local. Economía, configuración y sistemas heredados ya comparten el backend seleccionado; hay esquema inicial, migración transaccional, backup/restauración documentados y espera de escrituras pendientes en `database/schema.sql` y `scripts/`. Falta validar todo con una instancia MariaDB de staging.
 6. Faltan pruebas con un bot real, revisión final de permisos por comando y validación del Dockerfile en el entorno FeatherPanel/Pterodactyl.
 
-La instalación todavía muestra avisos de mantenimiento de dependencias transitivas de `officegen`, `@distube/spotify` y `canvas` (`glob`, `superagent`, `prebuild-install`, entre otras). No tienen vulnerabilidades reportadas por `npm audit`, pero quedan registrados como deuda técnica para sustituir el generador de transcripciones, revisar el adaptador de Spotify y evaluar el stack nativo de imágenes.
+La instalación todavía muestra avisos de mantenimiento de dependencias transitivas de `@distube/spotify` y `canvas` (`superagent`, `prebuild-install`, entre otras). Las transcripciones ya usan `docx` en lugar de `officegen`. Estos avisos no tienen vulnerabilidades reportadas por `npm audit`, pero quedan registrados como deuda técnica para revisar el adaptador de Spotify y evaluar el stack nativo de imágenes.
 
 La versión compatible de `canvacord` se fijó en `5.4.10`; `6.x` fue probada y descartada porque elimina las APIs `Canvas`, `Rank`, `Welcomer` y `Leaver` utilizadas por los comandos visuales. Su migración requiere adaptar esos comandos individualmente.
 
