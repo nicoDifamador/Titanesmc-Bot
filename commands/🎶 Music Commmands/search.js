@@ -31,7 +31,7 @@ module.exports = {
     let userinput;
     await message.channel.awaitMessages(m => m.author.id == message.author.id, { max: 1, time: 60000, errors: ["time"], }).then(collected => {
         userinput = collected.first().content;
-        if (Number(userinput) <= 0 && Number(userinput) > 10) {
+        if (!Number.isInteger(Number(userinput)) || Number(userinput) < 1 || Number(userinput) > Math.min(10, result.length)) {
             functions.embedbuilder(client, "null", message, config.colors.no, "Not a right number!", "so i use number 1!")
             userinput = 1;
         }
@@ -39,6 +39,7 @@ module.exports = {
     if (userinput === 404) {
         return functions.embedbuilder(client, "null", message, config.colors.no, "Something went wrong!")
     }
+    if (!result[userinput - 1]) return functions.embedbuilder(client, "null", message, config.colors.no, "No encontré ese resultado.")
     functions.embedbuilder(client, 10000, message, config.colors.yes, "<:youtube:769675858431705109> Searching!", `[${result[userinput - 1].name}](${result[userinput - 1].url})`, result[userinput - 1].thumbnail)
     return client.distube.play(message, result[userinput - 1].url)
   }

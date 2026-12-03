@@ -1,4 +1,5 @@
 const radio = require("../../modules/radio")
+const functions = require("../../functions")
 const config = require("../../config")
 module.exports = {
     name: "radio",

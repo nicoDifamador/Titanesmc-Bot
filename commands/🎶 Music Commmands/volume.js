@@ -27,9 +27,10 @@ module.exports = {
     if (client.distube.isPlaying(message) && message.member.voice.channel.id !== message.member.guild.me.voice.channel.id) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " You must join my Voice Channel: " + ` \`${message.member.guild.me.voice.channel.name ? message.member.guild.me.voice.channel.name : ""}\``)
           
     if(!args[0]) return functions.embedbuilder(client, 5000, message, config.colors.no, "`" + message.author.tag + "`"  + " Please add something you wanna search to")
-    if (Number(args[0]) > 500 && Number(args[0]) < 0) return functions.embedbuilder(client, "null", message, config.colors.no, "Not valid Number", "Please use a volume Number between `0` and `500`")
+    const volume = Number(args[0]);
+    if (!Number.isFinite(volume) || volume < 0 || volume > 500) return functions.embedbuilder(client, "null", message, config.colors.no, "Not valid Number", "Please use a volume Number between `0` and `500`")
     functions.embedbuilder(client, 3000, message, config.colors.yes, "VOLUME!", `changed volume to \`${args[0]} %\``)
-    await client.distube.setVolume(message, args[0]);
+    await client.distube.setVolume(message, volume);
     return;
   }
   };

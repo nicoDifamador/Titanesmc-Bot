@@ -37,6 +37,7 @@ const cooldowns = new Collection();
 //audiosetups
 client.distube = new DisTube(client, {
     emitNewSongOnly: true,
+    customFilters: config.customs || {},
     plugins: [
         new YouTubePlugin(config.cookie ? { cookies: config.cookie } : {}),
         new SpotifyPlugin({

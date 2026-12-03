@@ -37,8 +37,9 @@ module.exports = {
             loopis = Number(loopis);
 
             if (0 <= loopis && loopis <= 2) {
-                await client.distube.setRepeatMode(message, parseInt(args[0]));
-                await functions.embedbuilder(client, 3000, message, config.colors.yes, "Repeat mode set to:", `${args[0].replace("0", "OFF").replace("1", "Repeat song").replace("2", "Repeat Queue")}`)
+                await client.distube.setRepeatMode(message, loopis);
+                const labels = ["OFF", "Repeat song", "Repeat Queue"];
+                await functions.embedbuilder(client, 3000, message, config.colors.yes, "Repeat mode set to:", labels[loopis])
                 return;
             }
             else {
