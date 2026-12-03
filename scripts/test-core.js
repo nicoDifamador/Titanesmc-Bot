@@ -10,6 +10,7 @@ const minecraftStatus = require("../commands/🤖 Information Commands/mcstatus"
 const Discord = require("../src/discord-compat");
 const utils = require("../utils");
 const { encodeVarInt, parseStatus } = require("../src/minecraft-status");
+const { recordsFor } = require("../scripts/migrate-json-to-mariadb");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -96,6 +97,22 @@ async function testMinecraftStatusEndpoint() {
   assert.deepEqual(parseStatus(response), status);
 }
 
+async function testMigrationRecordDiscovery() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-migration-"));
+  try {
+    const storeDir = path.join(root, "settings");
+    fs.mkdirSync(storeDir, { recursive: true });
+    fs.writeFileSync(path.join(storeDir, "settings.json"), JSON.stringify({ guild: { prefix: "!" } }));
+    assert.deepEqual(recordsFor("settings", storeDir), [{
+      storeName: "settings",
+      recordKey: "guild",
+      payload: { prefix: "!" },
+    }]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
 async function testDiscordCompatibilityHelpers() {
   const collection = new Discord.Collection([["one", 1], ["two", 2]]);
   assert.deepEqual(collection.keyArray(), ["one", "two"]);
@@ -119,6 +136,7 @@ async function testDiscordCompatibilityHelpers() {
   await testMusicAdapter();
   await testEconomyStoreConfiguration();
   await testMinecraftStatusEndpoint();
+  await testMigrationRecordDiscovery();
   await testDiscordCompatibilityHelpers();
   console.log("Core tests passed.");
 })().catch(error => {

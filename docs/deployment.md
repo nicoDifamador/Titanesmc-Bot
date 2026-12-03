@@ -23,6 +23,7 @@ Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatori
 4. Arrancar en staging y probar mensajes, permisos, música, radio, tickets y persistencia.
 5. Configurar reinicio automático del panel y revisar logs.
 6. Para probar MariaDB, ejecutar `database/schema.sql`, configurar `STORAGE_BACKEND=mariadb`, validar la conexión y usar `npm run migrate:json` una sola vez sobre una copia respaldada.
+   Antes de conectar una base, `npm run migrate:json:dry` valida y cuenta los registros JSON que se migrarían sin escribir nada.
 7. Pasar a producción solo después de completar MariaDB, backups y la auditoría de dependencias.
 
 ## Backup y recuperación MariaDB

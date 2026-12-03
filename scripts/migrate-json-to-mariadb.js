@@ -27,10 +27,15 @@ function recordsFor(storeName, dataDir) {
 }
 
 async function main() {
-  if (config.storageBackend.toLowerCase() !== "mariadb") {
+  const dryRun = process.argv.includes("--dry-run");
+  if (!dryRun && config.storageBackend.toLowerCase() !== "mariadb") {
     throw new Error("Set STORAGE_BACKEND=mariadb before running this migration.");
   }
   const records = stores.flatMap(([name, directory]) => recordsFor(name, directory));
+  if (dryRun) {
+    console.log(`Migration dry-run: ${records.length} records found in ${stores.length} stores.`);
+    return records.length;
+  }
   const pool = mariadb.createPool(config.database);
   let connection;
   try {
@@ -55,7 +60,11 @@ async function main() {
   }
 }
 
-main().catch(error => {
-  console.error("JSON to MariaDB migration failed:", error.message);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch(error => {
+    console.error("JSON to MariaDB migration failed:", error.message);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { main, recordsFor, stores };
