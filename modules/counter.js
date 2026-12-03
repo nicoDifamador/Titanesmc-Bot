@@ -9,7 +9,7 @@ module.exports = function (client, options) {
     }
     let disabled = new MessageEmbed()
     .setColor(config.colors.no)
-    .setTitle("Your Owner disabled the COUNTER-Chat! Sorry")
+    .setTitle("El administrador deshabilitó el contador.")
     .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
     console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${description.version} from ("${description.filename}")`.bold.green)
@@ -36,7 +36,7 @@ module.exports = function (client, options) {
        
         if (!message.author.bot && message.author.id === counter.author) {
           message.delete().catch(e=> console.log("counter: " + e));
-          message.reply("Please wait for **your** turn").then(m => m.delete({timeout: 3000}).catch(e=>console.log("counter: " + e)));
+          message.reply("Espera tu turno, por favor").then(m => m.delete({timeout: 3000}).catch(e=>console.log("counter: " + e)));
           return;
         }
         

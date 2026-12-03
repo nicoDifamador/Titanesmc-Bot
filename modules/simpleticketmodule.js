@@ -19,7 +19,7 @@ module.exports = (client) => {
 console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${description.version} from ("${description.filename}")`.bold.green)
   let disabled = new MessageEmbed()
     .setColor(config.colors.no)
-    .setTitle("Your Owner disabled the Ticket-System! Sorry")
+    .setTitle("El administrador deshabilitó el sistema de tickets.")
     .setFooter("TitanesMC Bot", config.AVATARURL)  .setColor(config.colors.no)
     .setThumbnail(config.AVATARURL)
 
@@ -35,7 +35,7 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
               messageid: "",
               channelid: "",
               parentid: "",
-              message: "Hey {user}, thanks for opening an ticket! Someone will help you soon!",
+              message: "Hola {user}, gracias por abrir un ticket. El equipo te ayudará pronto.",
               adminroles: []
           }, "ticketsystem"
       );

@@ -1,6 +1,6 @@
 {
   "token": "",
-  "prefix": "//",
+  "prefix": "!",
   "cookie": "",
   "customs": {
     "clear": "dynaudnorm=f=200",

@@ -41,7 +41,7 @@ module.exports = (client) => {
             welcome: {
                 enabled: false,
                 channel: "",
-                message: `We hope that you enjoy it in here! :v: :heart:`,
+                message: `Esperamos que disfrutes tu estancia aquí. ❤️`,
                 roles: [],
                 background: {
                     enable: true,
@@ -59,7 +59,7 @@ module.exports = (client) => {
             leave: {
                 enabled: false,
                 channel: "",
-                message: `Good bye from: ${guild.name}`,
+                message: `Hasta luego desde: ${guild.name}`,
                 background: {
                     enable: true,
                     colors: {
@@ -89,7 +89,7 @@ module.exports = (client) => {
                 messageid: "",
                 channelid: "",
                 parentid: "",
-                message: "Hey {user}, thanks for opening an ticket! Someone will help you soon!",
+                message: "Hola {user}, gracias por abrir un ticket. El equipo te ayudará pronto.",
                 adminroles: []
             },
             jointocreate: {
@@ -189,7 +189,7 @@ module.exports = (client) => {
             welcome: {
                 enabled: false,
                 channel: "",
-                message: `We hope that you enjoy it in here! :v: :heart:`,
+                message: `Esperamos que disfrutes tu estancia aquí. ❤️`,
                 roles: [],
                 background: {
                     enable: true,
@@ -207,7 +207,7 @@ module.exports = (client) => {
             leave: {
                 enabled: false,
                 channel: "",
-                message: `Good bye from: ${message.guild.name}`,
+                message: `Hasta luego desde: ${message.guild.name}`,
                 background: {
                     enable: true,
                     colors: {
@@ -237,7 +237,7 @@ module.exports = (client) => {
                 messageid: "",
                 channelid: "",
                 parentid: "",
-                message: "Hey {user}, thanks for opening an ticket! Someone will help you soon!",
+                message: "Hola {user}, gracias por abrir un ticket. El equipo te ayudará pronto.",
                 adminroles: []
             },
             jointocreate: {
@@ -308,7 +308,7 @@ module.exports = (client) => {
               channel.permissionsFor(guild.me).has(PermissionFlagsBits.SendMessages)
           );
          channel.send(embed.setDescription(info.substr(0,1950) + `\`... to see all other cmds type: \`${config.prefix}help\``));
-         channel.send("**TUTORIAL VIDEO:**\nhttps://youtu.be/DpWLmoLd84Y")
+         channel.send(config.links.website ? `**Guía de configuración:**\n${config.links.website}` : "**Guía de configuración:** consulta la documentación de TitanesMC.")
         }
     client.on('voiceStateUpdate', (oldState,newState) => {
         if(newState.id === client.user.id && oldState.serverDeaf === true && newState.serverDeaf === false)

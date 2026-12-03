@@ -8,7 +8,7 @@ module.exports = function (bot, options) {
     }
     let disabled = new MessageEmbed()
     .setColor(config.colors.no)
-    .setTitle("Your Owner disabled all Join to Creates Channels! Sorry")
+    .setTitle("El administrador deshabilitó los canales de entrada automática.")
     .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
     console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${description.version} from ("${description.filename}")`.bold.green)

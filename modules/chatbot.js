@@ -9,7 +9,7 @@ module.exports = function (client, options) {
     }
     let disabled = new MessageEmbed()
     .setColor(config.colors.no)
-    .setTitle("Your Owner disabled the AI-Chat! Sorry")
+    .setTitle("El administrador deshabilitó el chat de IA.")
     .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
     console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${description.version} from ("${description.filename}")`.bold.green)

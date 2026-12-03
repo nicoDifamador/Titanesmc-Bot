@@ -15,7 +15,7 @@ module.exports = {
     if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client,"null", message, config.colors.no, "SETUPS", `❌ You don\'t have permission for this Command!`)
    let embed = new MessageEmbed()
    .setColor(config.colors.yes)
-   .setTitle("What Setup do u want?")
+   .setTitle("¿Qué sistema quieres configurar?")
    .setDescription(`
 **1.** \`Welcome/Leave System\`
 **2.** \`Ticket System\`
@@ -27,9 +27,9 @@ module.exports = {
 **8.** \`Logger System\`
 **9.** \`Application System\`
 **10.** \`Reaction Role System\`
-`).addField("**__TUTORIAL VIDEO__**", "https://youtu.be/DpWLmoLd84Y")
+`).addField("**__GUÍA DE CONFIGURACIÓN__**", config.links.website || "Consulta la documentación de TitanesMC.")
 
-   .setFooter("Pick the INDEX NUMBER", config.AVATARURL)
+   .setFooter("Selecciona el número del sistema", config.AVATARURL)
    .setThumbnail(config.AVATARURL)
 
 
@@ -709,7 +709,7 @@ function welcomesystem(){
           client.setups.set(message.guild.id, {
             enabled: true,
                 channel: "",
-                message: `We hope that you enjoy it in here! :v: :heart:`,
+                message: `Esperamos que disfrutes tu estancia aquí. ❤️`,
                 roles: [],
                 background: {
                     enable: true,
@@ -727,7 +727,7 @@ function welcomesystem(){
           client.setups.set(message.guild.id, {
             enabled: true,
             channel: "",
-            message: `Good bye from: ${message.guild.name}`,
+            message: `Hasta luego desde: ${message.guild.name}`,
             background: {
                 enable: true,
                 colors: {
@@ -1185,7 +1185,7 @@ ${!client.setups.get(message.guild.id, "welcome.enabled") ?
           client.setups.set(message.guild.id, {
             enabled: true,
             channel: "",
-            message: `We hope that you enjoy it in here! :v: :heart:`,
+            message: `Esperamos que disfrutes tu estancia aquí. ❤️`,
             roles: [],
             background: {
                 enable: true,
@@ -1282,7 +1282,7 @@ ${!client.setups.get(message.guild.id, "leave.enabled") ?
 
           let embed = new MessageEmbed()
           .setColor(config.colors.no)
-          .setTitle("Good bye from: `" + message.guild.name + "`")
+          .setTitle("Hasta luego desde: `" + message.guild.name + "`")
           .setDescription(client.setups.get(message.guild.id, "leave.message"))
           .setFooter(message.author.tag+ " | " + message.author.id, message.author.displayAvatarURL({dynamic:true}))
           .attachFiles(attachment)
@@ -1603,7 +1603,7 @@ ${!client.setups.get(message.guild.id, "leave.enabled") ?
           client.setups.set(message.guild.id, {
             enabled: true,
             channel: "",
-            message: `We hope that you enjoy it in here! :v: :heart:`,
+            message: `Esperamos que disfrutes tu estancia aquí. ❤️`,
             roles: [""],
             background: {
                 enable: true,
@@ -2241,7 +2241,7 @@ function ticketsystem(){
               messageid: "",
               channelid: "",
               parentid: "",
-              message: "Hey {user}, thanks for opening an ticket! Someone will help you soon!",
+              message: "Hola {user}, gracias por abrir un ticket. El equipo te ayudará pronto.",
               adminroles: []
             }, "ticketsystem");
           break;

@@ -20,7 +20,7 @@ module.exports = {
 	const { MessageEmbed } = require("discord.js");
 	let disabled = new MessageEmbed()
     .setColor(config.colors.no)
-    .setTitle("Your Owner disabled the Ranking-System! Sorry")
+    .setTitle("El administrador deshabilitó el sistema de ranking.")
     .setFooter("TitanesMC Bot", config.AVATARURL)
     .setThumbnail(config.AVATARURL)
 	if(!ranking.enabled) return message.reply(disabled);

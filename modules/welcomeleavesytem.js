@@ -18,7 +18,7 @@ module.exports = function (client, options) {
     client.setups.ensure(member.guild.id,  {
           enabled: false,
           channel: "",
-          message: `We hope that you enjoy it in here! :v: :heart:`,
+          message: `Esperamos que disfrutes tu estancia aquí. ❤️`,
           roles: [],
           background: {
               enable: true,
@@ -103,7 +103,7 @@ module.exports = function (client, options) {
         {
            enabled: false,
            channel: "",
-           message: `Good bye from: ${member.guild.name}`,
+           message: `Hasta luego desde: ${member.guild.name}`,
            background: {
                enable: true,
                colors: {
