@@ -149,9 +149,9 @@ module.exports = (client) => {
     //When a Role got deleted, try to remove it from the DJROLES
     client.on("roleDelete", function (role) {   
         try{client.settings.remove(role.guild.id, role.id, `djroles`);}catch{}
-        try{if(client.apply.get(role.guild.id, `TEMP_ROLE`)===role.id)client.setups.set(channel.guild.id, "", `TEMP_ROLE`);}catch{}
+        try{if(client.apply.get(role.guild.id, `TEMP_ROLE`)===role.id)client.apply.set(role.guild.id, "", `TEMP_ROLE`);}catch{}
         try{client.settings.remove(role.guild.id, role.id, `welcome.roles`);}catch{}
-        try{client.setups.remove(channel.guild.id, channel.id, `ticketsystem.adminroles`);}catch{}
+        try{client.setups.remove(role.guild.id, role.id, `ticketsystem.adminroles`);}catch{}
     });
     client.on("message", async message => {
         if(!message.guild) return;

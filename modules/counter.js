@@ -40,9 +40,9 @@ module.exports = function (client, options) {
           return;
         }
         
-        if (!message.author.bot && isNaN(message.content)) {
+        if (!message.author.bot && !/^\d+$/.test(message.content.trim())) {
           message.delete().catch(e=> console.log("counter: " + e));
-          message.reply("Messages in this channel must be a **number**").then(m => m.delete({timeout: 3000}).catch(e=>console.log("counter: " + e)));
+          message.reply("Los mensajes de este canal deben ser un **número entero**").then(m => m.delete({timeout: 3000}).catch(e=>console.log("counter: " + e)));
           return;
         }
         if (!message.author.bot && parseInt(message.content) !== counter.number + 1) {

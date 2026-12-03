@@ -36,11 +36,16 @@ module.exports = function (client, options) {
       })
      
       if (!config.brainshopApiKey) return message.channel.send("El chatbot no está configurado todavía.");
-      fetch(`https://api.brainshop.ai/get?bid=${encodeURIComponent(config.brainshopBotId)}&key=${encodeURIComponent(config.brainshopApiKey)}&uid=${encodeURIComponent(message.author.id)}&msg=${encodeURIComponent(message.content)}`)
-     .then(res => res.json())
+     fetch(`https://api.brainshop.ai/get?bid=${encodeURIComponent(config.brainshopBotId)}&key=${encodeURIComponent(config.brainshopApiKey)}&uid=${encodeURIComponent(message.author.id)}&msg=${encodeURIComponent(message.content)}`)
+     .then(res => {
+       if (!res.ok) throw new Error(`Brainshop HTTP ${res.status}`);
+       return res.json();
+     })
      .then(data => {
-     message.channel.send(data.cnt).catch(e => console.log("CHATBOT:".underline.red + " :: " + e.stack.toString().red));
-     });
+       if (typeof data.cnt !== "string" || !data.cnt.trim()) throw new Error("Brainshop returned an empty response");
+       return message.channel.send(data.cnt);
+     })
+     .catch(e => console.log("CHATBOT:".underline.red + " :: " + e.stack.toString().red));
     }
   })
 }
