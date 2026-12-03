@@ -5,6 +5,7 @@
 - El token, claves de APIs, propietario, URLs públicas y canales de radio se leen desde `.env`; no se necesitan credenciales en el repositorio.
 - `npm test` ejecuta `audit:secrets`, que inspecciona los archivos versionados en busca de tokens Discord, claves privadas y claves AWS.
 - El enlace de invitación generado usa `permissions=0` y no concede privilegios administrativos por defecto.
+- Los comandos de publicación de embeds requieren `MANAGE_MESSAGES`; la auditoría evita que vuelvan a usar `VIEW_AUDIT_LOG` como permiso excesivo.
 - El bloque de evaluación arbitraria (`eval`) del upstream fue retirado.
 - La categoría `🔞 NSFW Commands` se conserva como referencia histórica, pero no se carga en el runtime de TitanesMC.
 - El arranque sin `DISCORD_TOKEN` falla de forma explícita y no intenta autenticarse.

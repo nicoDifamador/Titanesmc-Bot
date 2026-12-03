@@ -12,6 +12,7 @@ const declared = new Set([
 const missing = [];
 const duplicateCommands = [];
 const compatibilityProblems = [];
+const permissionProblems = [];
 
 const legacyRuntimePatterns = [
   [/channel\.send\(\{\s*embed\s*:/, "Discord.js 12 channel.send({ embed }) payload"],
@@ -58,6 +59,11 @@ function inspect(file) {
     for (const [pattern, description] of legacyRuntimePatterns) {
       if (pattern.test(source)) compatibilityProblems.push(`${relative} -> ${description}`);
     }
+    if ((relative === path.join("commands", "⛔️ Moderation Commands", "embed.js")
+      || relative === path.join("commands", "⛔️ Moderation Commands", "advancedembed.js"))
+      && source.includes("VIEW_AUDIT_LOG")) {
+      permissionProblems.push(`${relative} -> content publishing must not require VIEW_AUDIT_LOG`);
+    }
   }
 }
 
@@ -81,11 +87,12 @@ for (const category of fs.readdirSync(commandRoot, { withFileTypes: true })) {
   }
 }
 
-if (missing.length || duplicateCommands.length || compatibilityProblems.length) {
+if (missing.length || duplicateCommands.length || compatibilityProblems.length || permissionProblems.length) {
   console.error("Import audit failed:");
   for (const item of missing) console.error(`- ${item}`);
   for (const item of duplicateCommands) console.error(`- duplicate command: ${item}`);
   for (const item of compatibilityProblems) console.error(`- compatibility regression: ${item}`);
+  for (const item of permissionProblems) console.error(`- permission regression: ${item}`);
   process.exitCode = 1;
 } else {
   console.log(`Import audit passed: ${commandNames.size} active commands and local/external imports are consistent.`);

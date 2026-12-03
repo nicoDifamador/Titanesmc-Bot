@@ -6,7 +6,7 @@ module.exports = {
     description: "Sends an selfmade Embed into an channel",
     usage: "embed TITLE ++ DESCRIPTION",
     run: async (client, message, args, prefix) => {
-        if (!message.member.hasPermission(["VIEW_AUDIT_LOG"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
+        if (!message.member.hasPermission(["MANAGE_MESSAGES"])) return message.reply(`**${message.author.username}**, necesitas gestionar mensajes para usar este comando.`)
         let rest_of_the_string = message.content.slice(prefix.length + 'embed'.length); //removes the first part
         if(!rest_of_the_string.includes("++")) return message.reply(`USAGE: \`${prefix}embed [TITLE] ++ [DESCRIPTION]\``)
         let array_of_arguments = rest_of_the_string.split('++'); //[title, description, link, image]

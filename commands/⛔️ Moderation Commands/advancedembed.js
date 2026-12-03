@@ -6,7 +6,7 @@ module.exports = {
     description: "Sends an selfmade Embed into an channel",
     usage: "advancedembed",
     run: async (client, message, args) => {
-        if (!message.member.hasPermission(["VIEW_AUDIT_LOG"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
+        if (!message.member.hasPermission(["MANAGE_MESSAGES"])) return message.reply(`**${message.author.username}**, necesitas gestionar mensajes para usar este comando.`)
          /**
          * 1. COLOR
          * 2. TITLE
