@@ -12,6 +12,7 @@ const stores = [
   ["points", "./databases/ranking"],
   ["reactionrole", "./databases/reactionrole"],
   ["apply", "./databases/apply"],
+  ["economy", "./databases/economy"],
 ];
 
 function recordsFor(storeName, dataDir) {

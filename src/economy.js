@@ -1,6 +1,6 @@
 const JsonStore = require("./storage/JsonStore");
 
-const store = new JsonStore({ name: "economy", dataDir: "./databases/economy" });
+let store = new JsonStore({ name: "economy", dataDir: "./databases/economy" });
 const DAILY_MS = 24 * 60 * 60 * 1000;
 const jobs = ["minero", "constructor", "herrero", "granjero", "explorador"];
 
@@ -8,6 +8,13 @@ function amount(value) {
   const parsed = Number(value);
   if (!Number.isSafeInteger(parsed) || parsed <= 0) throw new RangeError("amount must be a positive integer");
   return parsed;
+}
+
+function configureStore(nextStore) {
+  if (!nextStore || typeof nextStore.ensure !== "function" || typeof nextStore.set !== "function") {
+    throw new TypeError("Economy store must implement the Enmap-compatible store API");
+  }
+  store = nextStore;
 }
 
 function profile(userid) {
@@ -77,4 +84,4 @@ async function Leaderboard({ limit = 10, filter = () => true, search } = {}) {
   return rows.slice(0, limit);
 }
 
-module.exports = { FetchBalance, AddToBalance, Transfer, Daily, Work, Coinflip, Dice, Slots, Leaderboard };
+module.exports = { configureStore, FetchBalance, AddToBalance, Transfer, Daily, Work, Coinflip, Dice, Slots, Leaderboard };

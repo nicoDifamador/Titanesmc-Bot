@@ -5,6 +5,7 @@ const path = require("node:path");
 const JsonStore = require("../src/storage/JsonStore");
 const MariaDbStore = require("../src/storage/MariaDbStore");
 const { installMusicAdapter } = require("../src/music-adapter");
+const economy = require("../src/economy");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -64,10 +65,26 @@ async function testMusicAdapter() {
   assert.equal(calls[0].options.message, message);
 }
 
+async function testEconomyStoreConfiguration() {
+  const calls = [];
+  const store = {
+    records: {},
+    ensure(key, defaults) { calls.push(["ensure", key]); return this.records[key] || (this.records[key] = structuredClone(defaults)); },
+    get(key, property) { return property ? this.records[key]?.[property] : this.records[key]; },
+    set(key, value, property) { this.records[key] = this.records[key] || {}; this.records[key][property] = value; return value; },
+    all() { return Object.entries(this.records).map(([key, value]) => ({ key, value })); },
+  };
+  economy.configureStore(store);
+  await economy.AddToBalance("user", 25);
+  assert.equal((await economy.FetchBalance("user")).balance, 25);
+  assert.ok(calls.length > 0);
+}
+
 (async () => {
   await testJsonStore();
   await testMariaDbStore();
   await testMusicAdapter();
+  await testEconomyStoreConfiguration();
   console.log("Core tests passed.");
 })().catch(error => {
   console.error(error);

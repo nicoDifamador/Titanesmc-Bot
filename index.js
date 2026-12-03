@@ -87,6 +87,7 @@ const functions = require("./functions")
 const JsonStore = require("./src/storage/JsonStore");
 const MariaDbStore = require("./src/storage/MariaDbStore");
 const { installRuntimeHandlers, serializeError } = require("./src/runtime");
+const economy = require("./src/economy");
 const storeDefinitions = [
     ["settings", "./databases/settings", "settings"],
     ["setups", "./databases/setups", "setups"],
@@ -96,6 +97,7 @@ const storeDefinitions = [
     ["points", "./databases/ranking", "points"],
     ["reactionrole", "./databases/reactionrole", "reactionrole"],
     ["apply", "./databases/apply", "apply"],
+    ["economy", "./databases/economy", "economy"],
 ];
 
 let databasePool;
@@ -114,6 +116,7 @@ if (config.storageBackend.toLowerCase() === "mariadb") {
     client.storageReady = Promise.resolve();
 }
 client.storagePool = databasePool;
+economy.configureStore(client.economy);
 installRuntimeHandlers({
     client,
     getPool: () => databasePool,

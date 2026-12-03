@@ -7,7 +7,7 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 - 215 comandos JavaScript.
 - 12 módulos de sistema.
 - 3 handlers principales.
-- 8 directorios de persistencia Enmap.
+- 9 directorios de persistencia heredada/compatibles.
 - 13 categorías de comandos en el origen; la categoría NSFW se conserva como referencia, pero queda excluida del runtime TitanesMC.
 
 ## Matriz de recuperación
@@ -20,7 +20,7 @@ Inventario generado desde el baseline importado de Milrato (`d6f3b909cf3edb90c5c
 | Filtros de audio | `commands/♨️ Music-Filter Commands/`, `config.json` | Depende del backend de audio | Mantener equivalencia funcional |
 | Radio | `modules/radio.js`, `modules/radiomodule.js`, `radiostations.json` | Recuperable, URLs externas variables | Validar estaciones y disponibilidad |
 | Playlists | `playlists.json`, `databases/playlist*` | Persistencia local | Migrar a MariaDB |
-| Economía | `commands/💸 Economy Commands/`, `databases/` | Persistencia Enmap | Migrar con esquema y transacciones |
+| Economía | `commands/💸 Economy Commands/`, `src/economy.js` | Store configurable JSON/MariaDB | Validar operaciones concurrentes y migración en staging |
 | Ranking/XP | `modules/ranking.js`, `commands/📈 Ranking Commands/` | Persistencia Enmap | Migrar con compatibilidad de datos |
 | Tickets | `modules/simpleticketmodule.js`, `commands/⛔️ Moderation Commands/close.js` | Usa archivos temporales | Rehacer transcripciones y limpieza segura |
 | Bienvenidas/despedidas | `modules/welcomeleavesytem.js` | Recuperable | Adaptar mensajes e identidad TitanesMC |
