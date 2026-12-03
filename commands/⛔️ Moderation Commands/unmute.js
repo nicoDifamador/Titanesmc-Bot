@@ -13,7 +13,7 @@ module.exports = {
 
 	//running the command with the parameters: client, message, args, user, text, prefix
 	run: async (client, message, args, cmduser, text, prefix) => {
-		if (!message.member.hasPermission("ADMINISTRATOR"))
+		if (!message.member.hasPermission("MANAGE_ROLES"))
 			return message.reply(config.ERROR_MESSAGES.NO_PERMISSIONS).catch(error => console.log(error));
 
 
@@ -40,7 +40,7 @@ module.exports = {
 		if (!mutedrole) {
 			return message.reply(":x: You never muted someone, there is no muted role yet!")
 		}
-		if(!message.member.hasPermission("ADMINISTRATOR") && mutedrole.position > message.guild.me.roles.highest.position){
+		if(!message.member.hasPermission("MANAGE_ROLES") && mutedrole.position > message.guild.me.roles.highest.position){
 			return message.reply(":x: I cannot access the Role, because it's above me!")
 		}
 		try{

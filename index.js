@@ -139,7 +139,7 @@ client.on("message", async message => {
     //CHECK IF IN A BOT CHANNEL OR NOT
     const configuredBotChannels = client.settings.get(message.guild.id, "botchannel") || [];
     if(configuredBotChannels.length > 0){
-        if (!configuredBotChannels.includes(message.channel.id) && !message.member.hasPermission("ADMINISTRATOR")) {
+        if (!configuredBotChannels.includes(message.channel.id) && !message.member.hasPermission("MANAGE_GUILD")) {
             let leftb = "";
             for(let i = 0; i < configuredBotChannels.length; i++){
                 leftb  +="<#" + configuredBotChannels[i] + "> / "

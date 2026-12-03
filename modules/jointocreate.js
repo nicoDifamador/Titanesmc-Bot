@@ -124,7 +124,7 @@ module.exports = function (bot, options) {
     console.log(user.member.user.username + "#" + user.member.user.discriminator + " :: Created a Room")
     await user.guild.channels.create(`┇${user.member.user.username}'s Room`, {
       type: ChannelType.GuildVoice,
-      parent: user.channel.parent.id, //ADMINISTRATOR
+      parent: user.channel.parent.id,
       permissionOverwrites: [
         {
           id: user.id,

@@ -353,7 +353,7 @@ module.exports = (client) => {
         hasGuildMembersIntent: false,
         default: {
             botsCanWin: false,
-            exemptPermissions: ['MANAGE_MESSAGES', 'ADMINISTRATOR'],
+            exemptPermissions: ['MANAGE_MESSAGES', 'MANAGE_GUILD'],
             embedColor: config.colors.yes,
             reaction: '🎉',
             messages: {

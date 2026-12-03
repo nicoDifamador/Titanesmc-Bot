@@ -13,7 +13,7 @@ module.exports = {
 
 	//running the command with the parameters: client, message, args, user, text, prefix
 	run: async (client, message, args, cmduser, text, prefix) => {
-		if (!message.member.hasPermission("ADMINISTRATOR"))
+		if (!message.member.hasPermission("MANAGE_ROLES"))
 			return message.reply(config.ERROR_MESSAGES.NO_PERMISSIONS).catch(error => console.log(error));
 			
 		let member = message.mentions.members.first();

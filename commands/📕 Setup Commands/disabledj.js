@@ -7,7 +7,7 @@ module.exports = {
   description: "Let's you DELETE a DJ ROLE",
   usage: "removedj @ROLE",
   run: async (client, message, args) => {
-    if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client,"null", message, config.colors.no, "DISABLE-DJ-ROLES-SETUP", `❌ You don\'t have permission for this Command!`)
+    if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client,"null", message, config.colors.no, "DISABLE-DJ-ROLES-SETUP", `❌ You don\'t have permission for this Command!`)
     let role = message.mentions.roles.first();
     if (!role) return functions.embedbuilder(client,"null", message, config.colors.no, `ERROR`, `Please add a Channel via ping, for example: #channel!`)
     try {

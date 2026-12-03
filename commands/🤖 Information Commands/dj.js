@@ -8,7 +8,7 @@ module.exports = {
     description: "What is the DJ ROLE",
     usage: "dj",
     run: async (client, message, args) => {
-        if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client, "null", message, "#ff264a", "DISABLE-DJ-ROLE", `❌ You don\'t have permission for this Command!`)
+        if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client, "null", message, "#ff264a", "DISABLE-DJ-ROLE", `❌ You don\'t have permission for this Command!`)
 
         client.settings.delete(message.guild.id, `djrole`);
 

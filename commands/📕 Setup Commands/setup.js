@@ -12,7 +12,7 @@ module.exports = {
   usage: "setup",
   run: async (client, message, args) => {
 
-    if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client,"null", message, config.colors.no, "SETUPS", `❌ You don\'t have permission for this Command!`)
+    if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client,"null", message, config.colors.no, "SETUPS", `❌ You don\'t have permission for this Command!`)
    let embed = new MessageEmbed()
    .setColor(config.colors.yes)
    .setTitle("¿Qué sistema quieres configurar?")
@@ -1682,7 +1682,7 @@ ${!client.setups.get(message.guild.id, "jointocreate.enabled") ?
           .then((channel) => {
              message.guild.channels.create(`Create a Room`, {
               type: 'voice',
-              parent: channel.id, //ADMINISTRATOR
+              parent: channel.id,
               permissionOverwrites: [
                 {
                   id: message.guild.id,

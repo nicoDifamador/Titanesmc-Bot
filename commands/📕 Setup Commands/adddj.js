@@ -7,7 +7,7 @@ module.exports = {
   description: "Let's you define a DJ ROLE (as an array, aka you can have multiple)",
   usage: "adddj @role",
   run: async (client, message, args) => {
-    if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client, "null", message, config.colors.no, "DJ-ROLE", `❌ You don\'t have permission for this Command!`)
+    if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client, "null", message, config.colors.no, "DJ-ROLE", `❌ You don\'t have permission for this Command!`)
 
     let role = message.mentions.roles.first();
 

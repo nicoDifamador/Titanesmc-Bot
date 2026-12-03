@@ -20,6 +20,7 @@ const legacyRuntimePatterns = [
   [/guild\.owner\b/, "removed guild.owner API"],
   [/client\.setTimeout\(/, "removed client.setTimeout API"],
   [/\b\d{17,20}\b/, "hardcoded Discord/server ID in active runtime"],
+  [/ADMINISTRATOR/, "administrator bypass in active runtime; use the minimum scoped permission"],
 ];
 
 function packageName(request) {

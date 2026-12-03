@@ -78,70 +78,70 @@ module.exports = function (client) {
                     break;
                     /////////////////////////////////
                 case `setxpcounter`: 
-                if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
                     setxpcounter();
                 break; 
                     /////////////////////////////////
                 case `setglobalxpcounter`: 
-                if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
                     setglobalxpcounter();
                 break; 
                     /////////////////////////////////
                 case `addpoints`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
                     addpoints();
                     break;
                     /////////////////////////////////
                 case `setpoints`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     setpoints();
                     break;
                     /////////////////////////////////
                 case `removepoints`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     removepoints();
                     break;
                     /////////////////////////////////
                 case `addlevel`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     addlevel();
                     break;
                     /////////////////////////////////
                 case `setlevel`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     setlevel();
                     break;
                     /////////////////////////////////
                 case `removelevel`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     removelevel();
                     break;
                     /////////////////////////////////
                 case `resetranking`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     resetranking();
                     break;
                     /////////////////////////////////
                 case `registerall`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     registerall();
                     break;
                     /////////////////////////////////
                 case `addrandomall`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     addrandomall();
                     break;
                     /////////////////////////////////
                 case `resetrankingall`:
-                    if (!message.member.hasPermission("ADMINISTRATOR") && !message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
+                    if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply("You are not allowed to run this cmd!")
 
                     resetrankingall()
                     break;

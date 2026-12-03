@@ -190,7 +190,7 @@ module.exports = {
                 if (member.voice.channel.id !== member.guild.me.voice.channel.id) return embedbuilder(client,5000, message, config.colors.no, "`" + message.author.tag + "`"  + " You must join my Voice Channel")
     
                 let djrolefromenmap = reaction.message.guild.roles.cache.get(client.settings.get(reaction.message.guild.id, `djrole`))
-                if (!member.hasPermission("ADMINISTRATOR") && djrolefromenmap && !member.roles.cache.has(djrolefromenmap.id)) return embedbuilder(client,5000, reaction.message, config.colors.no, "DJ-ROLE", `❌ You don\'t have permission for this Command! You need to have: ${djrolefromenmap}`)
+                if (!member.hasPermission("MANAGE_GUILD") && djrolefromenmap && !member.roles.cache.has(djrolefromenmap.id)) return embedbuilder(client,5000, reaction.message, config.colors.no, "DJ-ROLE", `❌ You don\'t have permission for this Command! You need to have: ${djrolefromenmap}`)
     
                 switch (reaction.emoji.name) {
                     case "⏭️":

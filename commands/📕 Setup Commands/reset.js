@@ -7,7 +7,7 @@ module.exports = {
   description: "Resets / Deletes all of the Setups as well as the prefix!",
   usage: "reset",
   run: async (client, message, args) => {
-    if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client,"null", message, config.colors.no, "BOT-CHAT-SETUP", `❌ You don\'t have permission for this Command!`)
+    if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client,"null", message, config.colors.no, "BOT-CHAT-SETUP", `❌ You don\'t have permission for this Command!`)
 
     if (message.member.guild.ownerId !== message.author.id) return functions.embedbuilder(client,"null", message, config.colors.no, "RESET", `❌ You don\'t have permission for this Command! *Only the Server-Owner*`)
     let themsg = await message.reply("Do you really want to reset all SETTINGS? ||(*Reply with:* **__`yes`__**)||")

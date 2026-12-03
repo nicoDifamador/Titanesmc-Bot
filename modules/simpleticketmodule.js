@@ -85,7 +85,7 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
             if(!ticket.enabled) return message.reply("Ticket is not setup!")
             if (message.channel.parentId === ticket.parentid) {
         
-              if (!message.member.roles.cache.some(r => ticket.adminroles.includes(r.id)) && !message.member.hasPermission("ADMINISTRATOR"))
+              if (!message.member.roles.cache.some(r => ticket.adminroles.includes(r.id)) && !message.member.hasPermission("MANAGE_CHANNELS"))
                 return message.reply("You are not allowed to close this Ticket!").catch(error => console.log(error));
         
               if (!message.channel.topic?.includes("ticket")) return console.log("NOT A TICKET");

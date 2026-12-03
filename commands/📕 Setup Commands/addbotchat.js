@@ -9,7 +9,7 @@ module.exports = {
   usage: "addbotchat <#chat>",
   run: async (client, message, args) => {
   //command
-  if (!message.member.hasPermission("ADMINISTRATOR")) return functions.embedbuilder(client,"null", message, config.colors.no, "BOT-CHAT-SETUP", `❌ You don\'t have permission for this Command!`)
+  if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client,"null", message, config.colors.no, "BOT-CHAT-SETUP", `❌ You don\'t have permission for this Command!`)
 
   let channel = message.mentions.channels.first();
   if (!channel) return functions.embedbuilder(client,"null", message, config.colors.no, `ERROR`, `Please add a Channel via ping, for example: #channel!`)
