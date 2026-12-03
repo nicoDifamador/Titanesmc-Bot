@@ -4,9 +4,9 @@ const fetch = require("node-fetch");
 const Discord = require("discord.js")
 module.exports = function (client, options) {
     const description = {
-        name: "chatbot",
-        filename: "chatbot.js",
-        version: "3.2"
+        name: "apply",
+        filename: "apply.js",
+        version: "4.3"
     }
     let disabled = new MessageEmbed()
     .setColor(config.colors.no)
