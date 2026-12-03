@@ -11,6 +11,15 @@ const declared = new Set([
 ]);
 const missing = [];
 const duplicateCommands = [];
+const compatibilityProblems = [];
+
+const legacyRuntimePatterns = [
+  [/channel\.send\(\{\s*embed\s*:/, "Discord.js 12 channel.send({ embed }) payload"],
+  [/\.updateOverwrite\(/, "removed updateOverwrite API"],
+  [/\.overwritePermissions\(/, "removed overwritePermissions API"],
+  [/guild\.owner\b/, "removed guild.owner API"],
+  [/client\.setTimeout\(/, "removed client.setTimeout API"],
+];
 
 function packageName(request) {
   return request.startsWith("@") ? request.split("/").slice(0, 2).join("/") : request.split("/")[0];
@@ -41,6 +50,13 @@ function inspect(file) {
     if (request.startsWith("node:") || builtin.has(request)) continue;
     if (!declared.has(packageName(request))) missing.push(`${path.relative(root, file)} -> ${request}`);
   }
+  const relative = path.relative(root, file);
+  const active = !relative.startsWith(`commands${path.sep}🔞 NSFW Commands${path.sep}`);
+  if (active && relative !== path.join("scripts", "audit-imports.js")) {
+    for (const [pattern, description] of legacyRuntimePatterns) {
+      if (pattern.test(source)) compatibilityProblems.push(`${relative} -> ${description}`);
+    }
+  }
 }
 
 walk(root);
@@ -63,10 +79,11 @@ for (const category of fs.readdirSync(commandRoot, { withFileTypes: true })) {
   }
 }
 
-if (missing.length || duplicateCommands.length) {
+if (missing.length || duplicateCommands.length || compatibilityProblems.length) {
   console.error("Import audit failed:");
   for (const item of missing) console.error(`- ${item}`);
   for (const item of duplicateCommands) console.error(`- duplicate command: ${item}`);
+  for (const item of compatibilityProblems) console.error(`- compatibility regression: ${item}`);
   process.exitCode = 1;
 } else {
   console.log(`Import audit passed: ${commandNames.size} active commands and local/external imports are consistent.`);
