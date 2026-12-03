@@ -29,7 +29,6 @@ module.exports = {
           
 
     const queue = client.distube.getQueue(message);
-    if(queue.dispatcher  === null) return functions.embedbuilder(client, 3000, message, config.colors.no, "Nothing Playing!", "If it is a Stream, than you sometimes you cannot add a Filter");
     let filter = message.content.slice(config.prefix.length).split(" ")[0];
     if(args[0]){
       let bassboostfilter = `bassboost${Math.floor(Number(args[0]))}`;
