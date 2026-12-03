@@ -34,7 +34,7 @@ module.exports = {
   message.reply("I will remind you in: " + `\`${newargs[0]} Days\`, \`${newargs[1]} Hours\`, \`${newargs[2]} Minutes\`, \`${newargs[3]} Seconds\`   |   \`${new Date(future)}\` `)
   let olddate = Date();
       // Returns the Message
-      client.setTimeout(function () {
+      setTimeout(function () {
 
         message.author.send(
           `

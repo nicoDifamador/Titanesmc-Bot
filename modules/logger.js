@@ -265,7 +265,8 @@ let embed = new MessageEmbed()
  
   let channel = client.guilds.cache.get(guild.id).channels.cache.get(logger.channel)
     try {
-        channel.createWebhook(guild.name, {
+        channel.createWebhook({
+            name: guild.name,
             avatar: guild.iconURL({format: "png"}),
             }).then(async webhook => {
              await webhook.send({
