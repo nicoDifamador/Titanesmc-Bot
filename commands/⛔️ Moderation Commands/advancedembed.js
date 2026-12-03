@@ -135,7 +135,7 @@ module.exports = {
                         
                         channel.send(embed).then(msg =>{
                             try{
-                                if(msg.channel.type === "news")
+                                if(msg.channel.type === "news" || msg.channel.type === "GuildAnnouncement")
                                 msg.crosspost()
                         } catch (error) {
                             console.log(error.stack.toString().red)
@@ -158,7 +158,7 @@ module.exports = {
                             
                             channel.send(embed).then(msg =>{
                                 try{
-                                    if(msg.channel.type === "news")
+                                    if(msg.channel.type === "news" || msg.channel.type === "GuildAnnouncement")
                                     msg.crosspost()
                             } catch (error) {
                                 console.log(error.stack.toString().red)
@@ -178,7 +178,7 @@ module.exports = {
                             
                             message.channel.send(embed).then(msg =>{
                                 try{
-                                    if(msg.channel.type === "news")
+                                    if(msg.channel.type === "news" || msg.channel.type === "GuildAnnouncement")
                                     msg.crosspost()
                             } catch (error) {
                                 console.log(error.stack.toString().red)

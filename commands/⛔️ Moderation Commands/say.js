@@ -10,7 +10,7 @@ module.exports = {
         if(!args.length) return message.reply("Indica el texto que quieres publicar.");
         message.channel.send(args.join(" ")).then(msg =>{
             try{
-                if(msg.channel.type === "news")
+                if(msg.channel.type === "news" || msg.channel.type === "GuildAnnouncement")
                 msg.crosspost()
            } catch (error) {
                console.log(error.stack.toString().red)

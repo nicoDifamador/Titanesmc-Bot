@@ -21,7 +21,7 @@ module.exports = {
          
         message.channel.send(embed).then(msg =>{
             try{
-                if(msg.channel.type === "news")
+                if(msg.channel.type === "news" || msg.channel.type === "GuildAnnouncement")
                 msg.crosspost()
            } catch (error) {
                console.error(error)
