@@ -8,31 +8,32 @@ module.exports = {
     category: "⛔️ Moderation Commands",
     description: "Giveaway manager",
     usage: "giveaway <start/end/reroll/edit/delete/list>",
-    run: async (client, message, args) => {
+    run: async (client, message, args, prefix) => {
+        prefix = prefix || client.settings.get(message.guild.id, `prefix`) || config.prefix;
         if (!message.member.hasPermission("MANAGE_GUILD")) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
 
         if (!args[0]) return message.reply(new Discord.MessageEmbed()
             .setColor("RED")
             .setTitle("PLEASE USE A VALID PARAMETER!")
-            .setDescription("`//giveaway start <#channel> <Time> <Winners> <PRIZE>` -- *starts a giveaway*\n`//giveaway end <Giveaway_Id>` -- *Ends a Giveaway*\n`//giveaway edit <Giveaway_Id> <PRIZE>` -- *Edits a Giveaway's Prize*\n`//giveaway reroll <Giveaway_Id>` -- *Rerolls an ended Giveaway*\n`//giveaway list <server/all>` -- *Lists all global / Server based Giveaways*\n")
+            .setDescription(`\`${prefix}giveaway start <#channel> <Time> <Winners> <PRIZE>\` -- *starts a giveaway*\n\`${prefix}giveaway end <Giveaway_Id>\` -- *Ends a Giveaway*\n\`${prefix}giveaway edit <Giveaway_Id> <PRIZE>\` -- *Edits a Giveaway's Prize*\n\`${prefix}giveaway reroll <Giveaway_Id>\` -- *Rerolls an ended Giveaway*\n\`${prefix}giveaway list <server/all>\` -- *Lists all global / Server based Giveaways*\n`)
         ).catch(e => console.log(e.stack.toString().red))
         if (args[0].toLowerCase() === "start") {
             args.shift();
             let giveawayChannel = message.mentions.channels.first();
             if (!giveawayChannel) {
-                return message.channel.send(':x: You have to mention a valid channel! Usage: `//giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>`');
+                return message.channel.send(`:x: You have to mention a valid channel! Usage: \`${prefix}giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>\``);
             }
             let giveawayDuration = args[1];
             if (!giveawayDuration || isNaN(ms(giveawayDuration))) {
-                return message.channel.send(':x: You have to specify a valid duration! Usage: `//giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>`');
+                return message.channel.send(`:x: You have to specify a valid duration! Usage: \`${prefix}giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>\``);
             }
             let giveawayNumberWinners = args[2];
             if (isNaN(giveawayNumberWinners) || (parseInt(giveawayNumberWinners) <= 0)) {
-                return message.channel.send(':x: You have to specify a valid number of winners! Usage: `//giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>`');
+                return message.channel.send(`:x: You have to specify a valid number of winners! Usage: \`${prefix}giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>\``);
             }
             let giveawayPrize = args.slice(3).join(' ');
             if (!giveawayPrize) {
-                return message.channel.send(':x: You have to specify a valid prize! Usage: `//giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>`');
+                return message.channel.send(`:x: You have to specify a valid prize! Usage: \`${prefix}giveaway start <#Channel> <TIME e.g: 10s> <WINNERSAMOUNT> <PRIZE>\``);
             }
             await client.giveawaysManager.start(giveawayChannel, {
                 time: ms(giveawayDuration),
@@ -65,7 +66,7 @@ module.exports = {
         } else if (args[0].toLowerCase() === "end") {
             args.shift();
             if (!args[0]) {
-                return message.channel.send(':x: You have to specify a valid message ID! Usage: `//giveaway end <ID>`');
+                return message.channel.send(`:x: You have to specify a valid message ID! Usage: \`${prefix}giveaway end <ID>\``);
             }
              let giveaway =client.giveawaysManager.giveaways.find((g) => g.prize === args.join(' ')) ||
                  client.giveawaysManager.giveaways.find((g) => g.messageID === args[0]);
@@ -91,7 +92,7 @@ module.exports = {
         } else if (args[0].toLowerCase() === "reroll") {
             args.shift();
             if (!args[0]) {
-                return message.channel.send(':x: You have to specify a valid message ID! Usage: `//giveaway edit <ID>`');
+                return message.channel.send(`:x: You have to specify a valid message ID! Usage: \`${prefix}giveaway edit <ID>\``);
             }
             let giveaway =
                 client.giveawaysManager.giveaways.find((g) => g.prize === args.join(' ')) ||
@@ -117,11 +118,11 @@ module.exports = {
             args.shift();
             let messageID = args[0];
             if (!messageID) {
-                return message.channel.send(':x: You have to specify a valid messageID! Usage: `//giveaway edit <ID> <PRIZE>`');
+                return message.channel.send(`:x: You have to specify a valid messageID! Usage: \`${prefix}giveaway edit <ID> <PRIZE>\``);
             }
             let giveawayPrize = args.slice(1).join(' ');
             if (!giveawayPrize) {
-                return message.channel.send(':x: You have to specify a valid prize! Usage: `//giveaway edit <ID> <PRIZE>`');
+                return message.channel.send(`:x: You have to specify a valid prize! Usage: \`${prefix}giveaway edit <ID> <PRIZE>\``);
             }
             client.giveawaysManager.edit(messageID, {
                 newWinnerCount: 3,
@@ -138,7 +139,7 @@ module.exports = {
             args.shift();
             let messageID = args[0];
             if (!messageID) {
-                return message.channel.send(':x: You have to specify a valid messageID! Usage: `//giveaway delete <ID>`');
+                return message.channel.send(`:x: You have to specify a valid messageID! Usage: \`${prefix}giveaway delete <ID>\``);
             }
             client.giveawaysManager.delete(messageID).then(() => {
                 message.channel.send('Success! Giveaway deleted!');
@@ -148,7 +149,7 @@ module.exports = {
             });
         } else if (args[0].toLowerCase() === "list") {
             args.shift();
-            if(!args[0]) return message.reply("You did not enter a valid Parameter! Usage: `//giveaway list <all/server>`")
+            if(!args[0]) return message.reply(`You did not enter a valid Parameter! Usage: \`${prefix}giveaway list <all/server>\``)
             if(args[0].toLowerCase()==="server"){
                 let onServer = client.giveawaysManager.giveaways.filter((g) => g.guildID === message.guild.id && !g.ended);
                 let embed = new Discord.MessageEmbed().setColor(config.colors.yes).setTitle("All not ended Giveaways!")
@@ -177,7 +178,7 @@ module.exports = {
         } else return message.reply(new Discord.MessageEmbed()
             .setColor("RED")
             .setTitle("PLEASE USE A VALID PARAMETER!")
-            .setDescription("`//giveaway start <#channel> <Time> <Winners> <PRIZE>` -- *starts a giveaway*\n`//giveaway end <Giveaway_Id>` -- *Ends a Giveaway*\n`//giveaway edit <Giveaway_Id> <PRIZE>` -- *Edits a Giveaway's Prize*\n`//giveaway reroll <Giveaway_Id>` -- *Rerolls an ended Giveaway*\n`//giveaway list <server/all>` -- *Lists all global / Server based Giveaways*\n")
+            .setDescription(`\`${prefix}giveaway start <#channel> <Time> <Winners> <PRIZE>\` -- *starts a giveaway*\n\`${prefix}giveaway end <Giveaway_Id>\` -- *Ends a Giveaway*\n\`${prefix}giveaway edit <Giveaway_Id> <PRIZE>\` -- *Edits a Giveaway's Prize*\n\`${prefix}giveaway reroll <Giveaway_Id>\` -- *Rerolls an ended Giveaway*\n\`${prefix}giveaway list <server/all>\` -- *Lists all global / Server based Giveaways*\n`)
         ).catch(e => console.log(e.stack.toString().red))
     }
 }

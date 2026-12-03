@@ -1,7 +1,6 @@
 const config = require("../config");
 const canvacord = require("canvacord");
 const Discord = require("discord.js");
-const prefix = config.prefix;
 const embedcolor = config.colors.yes;
 const maximum_leaderboard = config.maximum_leaderboard; //maximum 50 users for the leaderboard!
 
@@ -24,6 +23,7 @@ module.exports = function (client) {
      try{
 
         if (message.author.bot || !message.guild) return;
+        const prefix = client.settings.get(message.guild.id, `prefix`) || config.prefix;
         client.setups.ensure(message.guild.id,  {
                 enabled: true,
                 backgroundimage: "null",
