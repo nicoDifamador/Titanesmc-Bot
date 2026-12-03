@@ -33,12 +33,15 @@ module.exports = client => {
       embed.setTitle("Invitar TitanesMC Bot")
         .setDescription(`[Abrir enlace de invitación](${inviteUrl(client)})`);
     } else if (interaction.commandName === "info") {
+      const prefix = interaction.guild
+        ? (client.settings.get(interaction.guild.id, `prefix`) || config.prefix)
+        : config.prefix;
       embed.setTitle("TitanesMC Bot")
         .setDescription("Bot multipropósito oficial de TitanesMC.")
         .addFields(
           { name: "Servidores", value: String(client.guilds.cache.size), inline: true },
           { name: "Comandos", value: String(client.commands.size), inline: true },
-          { name: "Prefijo heredado", value: `\`${config.prefix}\``, inline: true },
+          { name: "Prefijo heredado", value: `\`${prefix}\``, inline: true },
         );
       if (config.links.website) embed.addFields({ name: "Sitio web", value: config.links.website });
     } else if (interaction.commandName === "help") {
