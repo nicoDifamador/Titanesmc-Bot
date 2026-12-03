@@ -94,6 +94,13 @@ async function testDiscordCompatibilityHelpers() {
   assert.deepEqual(collection.array(), [1, 2]);
   assert.deepEqual(Discord.normalizeChannelCreateArgs("general", { type: "text" }), { name: "general", type: Discord.ChannelType.GuildText });
   assert.equal(Discord.normalizeChannelCreateArgs({ name: "voice", type: "voice" }).type, Discord.ChannelType.GuildVoice);
+  const embed = new Discord.MessageEmbed().addField("Estado", "OK", true);
+  assert.deepEqual(embed.data.fields, [{ name: "Estado", value: "OK", inline: true }]);
+  const member = {
+    permissions: new Discord.PermissionsBitField(Discord.PermissionFlagsBits.BanMembers),
+  };
+  assert.equal(Discord.GuildMember.prototype.hasPermission.call(member, "BAN_MEMBERS"), true);
+  assert.equal(Discord.GuildMember.prototype.hasPermission.call(member, "MANAGE_GUILD"), false);
 }
 
 (async () => {

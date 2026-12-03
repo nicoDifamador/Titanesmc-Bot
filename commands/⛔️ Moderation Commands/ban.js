@@ -15,7 +15,7 @@ module.exports = {
         let reason = args.slice(1).join(" ");
         if (!reason) reason = "no reason"
     
-        if (!message.guild.me.hasPermission(["BAN_MEMBERS", "ADMINISTRATOR"])) return message.reply("I dont have the permissions to ban users!")
+        if (!message.guild.me.hasPermission("BAN_MEMBERS")) return message.reply("I dont have the permissions to ban users!")
     
         let Sembed = new Discord.MessageEmbed()
             .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)

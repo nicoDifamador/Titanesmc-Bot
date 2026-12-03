@@ -10,7 +10,7 @@ module.exports = {
         if (isNaN(args[0])) return message.channel.send("You need to provide an ID.")
         let bannedMember = await client.users.fetch(args[0])
     
-        if (!message.guild.me.hasPermission(["BAN_MEMBERS", "ADMINISTRATOR"])) return message.reply("I dont have the permissions to ban users!")
+        if (!message.guild.me.hasPermission("BAN_MEMBERS")) return message.reply("I dont have the permissions to ban users!")
 
        
         let reason = args.slice(1).join(" ")

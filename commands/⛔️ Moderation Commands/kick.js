@@ -15,7 +15,7 @@ module.exports = {
         let reason = args.slice(1).join(" ");
         if (!reason) reason = "no reason"
     
-        if (!message.guild.me.hasPermission(["KICK_MEMBERS", "ADMINISTRATOR"])) return message.reply("I dont have the permissions to kick users!")
+        if (!message.guild.me.hasPermission("KICK_MEMBERS")) return message.reply("I dont have the permissions to kick users!")
     
         let Sembed = new Discord.MessageEmbed()
             .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)

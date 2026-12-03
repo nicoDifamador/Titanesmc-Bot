@@ -2,6 +2,10 @@ const Discord = require("discord.js");
 const { PermissionFlagsBits } = Discord;
 
 class LegacyEmbedBuilder extends Discord.EmbedBuilder {
+  addField(name, value, inline = false) {
+    return super.addFields({ name: String(name ?? ""), value: String(value ?? ""), inline: Boolean(inline) });
+  }
+
   setAuthor(name, iconURL, url) {
     if (name && typeof name === "object") return super.setAuthor(name);
     return super.setAuthor({ name: String(name ?? ""), iconURL: iconURL || undefined, url: url || undefined });
@@ -56,9 +60,12 @@ if (!Discord.GuildMember.prototype.hasPermission) {
   Discord.GuildMember.prototype.hasPermission = function hasPermission(permission) {
     const values = Array.isArray(permission) ? permission : [permission];
     return values.every(value => {
-      const normalized = typeof value === "string"
-        ? PermissionFlagsBits[value] || PermissionFlagsBits[value.toUpperCase()] || value
-        : value;
+      let normalized = value;
+      if (typeof value === "string") {
+        const legacyName = value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const canonical = Object.keys(PermissionFlagsBits).find(key => key.toUpperCase() === legacyName);
+        normalized = canonical ? PermissionFlagsBits[canonical] : value;
+      }
       return this.permissions.has(normalized);
     });
   };
