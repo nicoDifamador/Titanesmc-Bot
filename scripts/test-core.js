@@ -92,6 +92,8 @@ async function testDiscordCompatibilityHelpers() {
   const collection = new Discord.Collection([["one", 1], ["two", 2]]);
   assert.deepEqual(collection.keyArray(), ["one", "two"]);
   assert.deepEqual(collection.array(), [1, 2]);
+  assert.deepEqual(Discord.normalizeChannelCreateArgs("general", { type: "text" }), { name: "general", type: Discord.ChannelType.GuildText });
+  assert.equal(Discord.normalizeChannelCreateArgs({ name: "voice", type: "voice" }).type, Discord.ChannelType.GuildVoice);
 }
 
 (async () => {

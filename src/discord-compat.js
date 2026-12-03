@@ -85,6 +85,32 @@ if (!Object.getOwnPropertyDescriptor(Discord.Guild.prototype, "me")) {
   });
 }
 
+function normalizeChannelCreateArgs(nameOrOptions, legacyOptions) {
+  const options = typeof nameOrOptions === "string"
+    ? { ...(legacyOptions || {}), name: nameOrOptions }
+    : { ...(nameOrOptions || {}) };
+  const types = {
+    text: Discord.ChannelType.GuildText,
+    news: Discord.ChannelType.GuildAnnouncement,
+    announcement: Discord.ChannelType.GuildAnnouncement,
+    voice: Discord.ChannelType.GuildVoice,
+    stage: Discord.ChannelType.GuildStageVoice,
+    category: Discord.ChannelType.GuildCategory,
+    forum: Discord.ChannelType.GuildForum,
+  };
+  if (typeof options.type === "string" && Object.prototype.hasOwnProperty.call(types, options.type)) options.type = types[options.type];
+  return options;
+}
+
+Discord.normalizeChannelCreateArgs = normalizeChannelCreateArgs;
+if (Discord.GuildChannelManager?.prototype?.create && !Discord.GuildChannelManager.prototype.__titanesLegacyCreate) {
+  const channelCreate = Discord.GuildChannelManager.prototype.create;
+  Discord.GuildChannelManager.prototype.create = function create(nameOrOptions, legacyOptions) {
+    return channelCreate.call(this, normalizeChannelCreateArgs(nameOrOptions, legacyOptions));
+  };
+  Discord.GuildChannelManager.prototype.__titanesLegacyCreate = true;
+}
+
 module.exports = Discord;
 
 function normalizePayload(payload, options) {
