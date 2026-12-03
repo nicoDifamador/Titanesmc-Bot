@@ -1,5 +1,5 @@
 const Discord = require('discord.js')
-const urban = require('urban.js')
+const fetch = require('node-fetch')
 const config = require("../../config")
 module.exports = {
     name: "urban",
@@ -8,15 +8,20 @@ module.exports = {
   usage: "urban <your word>",
   run: async (client, message, args) => {
 
-  const bargs =  message.content.split(' ');
-  const searchString = bargs.slice(1).join(' ')
+  const searchString = args.join(' ').trim()
   if(!searchString)return message.channel.send(`You have to type in word`)
   
   
   
 try {
-  const urbans = await urban(searchString);
-  const description = `__**${urbans.word}**__\n\n**Definición**\n${urbans.definition}\n\n**Ejemplo**\n${urbans.example}\n\n**Etiquetas:** ${urbans.tags}\n\n👍 **${urbans.thumbsUp}** | 👎 **${urbans.thumbsDown}**`;
+  const response = await fetch(`https://api.urbandictionary.com/v0/define?term=${encodeURIComponent(searchString)}`, {
+    headers: { "User-Agent": "TitanesMC-Bot/1.0" },
+  });
+  if (!response.ok) throw new Error(`Urban Dictionary returned ${response.status}`);
+  const result = await response.json();
+  const urbans = result.list?.[0];
+  if (!urbans) return message.reply("No encontré una definición para ese término.");
+  const description = `__**${urbans.word}**__\n\n**Definición**\n${urbans.definition}\n\n**Ejemplo**\n${urbans.example}\n\n👍 **${urbans.thumbs_up}** | 👎 **${urbans.thumbs_down}**`;
   const embed = new Discord.MessageEmbed()
     .setDescription(description.slice(0, 4096))
     .setAuthor(message.author.username, message.author.displayAvatarURL())
