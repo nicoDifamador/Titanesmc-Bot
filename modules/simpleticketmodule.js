@@ -98,11 +98,10 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
         
               }
               let errortranscript = false;
-                await create_transcript(message, client, 500)
-                await delay(2000);
+              const transcriptPath = await create_transcript(message, client, 500);
                 try { // try to send the file
-                  const buffer = fs.readFileSync(`./transcript.docx`); //get a buffer file
-                  const attachment = new MessageAttachment(buffer, `./transcript.docx`); //send it as an attachment
+                  const buffer = fs.readFileSync(transcriptPath); //get a buffer file
+                  const attachment = new MessageAttachment(buffer, "transcript.docx"); //send it as an attachment
                   //send the Transcript Into the Channel and then Deleting it again from the FOLDER
                   let sendembed = new MessageEmbed()
                   .setTitle(`Log for Ticket-Channel: \`#${message.channel.name}\``)
@@ -132,11 +131,11 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
                   .setTitle("Transcript created and sent!")
                   .setDescription(`✅ Ticket will get deleted in 5 Seconds!`)
                   message.reply(embed) 
-                  fs.unlinkSync(`./transcript.docx`)
+                  fs.unlinkSync(transcriptPath)
                 } catch (error){ //if the file is to big to be sent, then catch it!
                  console.log(error)
                   message.reply(new MessageEmbed().setAuthor("ERROR! Transcript is to big, to be sent into the Channel!", message.member.user.displayAvatarURL({ dynamic: true })).setFooter("Smaller the maximum amount of Messages!"))
-                 fs.unlinkSync(`./transcript.docx`) //delete the docx
+                 try { fs.unlinkSync(transcriptPath); } catch {} //delete the docx
                  errortranscript = true;
                 }
         

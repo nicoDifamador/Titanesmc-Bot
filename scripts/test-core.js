@@ -13,7 +13,7 @@ const utils = require("../utils");
 const { encodeVarInt, parseStatus } = require("../src/minecraft-status");
 const { parseSeconds, parseQueuePosition } = require("../src/music-input");
 const { recordsFor } = require("../scripts/migrate-json-to-mariadb");
-const { createTranscript, outputPath: transcriptPath } = require("../src/transcript");
+const { createTranscript } = require("../src/transcript");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -153,11 +153,14 @@ async function testTranscriptGeneration() {
     reply: async () => {},
     react: async () => {},
   };
+  let transcriptPath;
   try {
-    await createTranscript({ message, client: { user: { username: "TitanesMC" } }, messageLimit: 100 });
+    transcriptPath = await createTranscript({ message, client: { user: { username: "TitanesMC" } }, messageLimit: 100 });
     assert.equal(fs.readFileSync(transcriptPath).subarray(0, 2).toString("hex"), "504b");
   } finally {
-    try { fs.unlinkSync(transcriptPath); } catch {}
+    if (transcriptPath) {
+      try { fs.unlinkSync(transcriptPath); } catch {}
+    }
   }
 }
 

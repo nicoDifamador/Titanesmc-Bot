@@ -1,9 +1,9 @@
 const fs = require("node:fs/promises");
+const os = require("node:os");
 const path = require("node:path");
+const crypto = require("node:crypto");
 const { Document, Packer, Paragraph, TextRun } = require("docx");
 const { MessageEmbed } = require("./discord-compat");
-
-const outputPath = path.resolve("transcript.docx");
 
 async function collectMessages(channel, messageLimit) {
   const requested = Number(messageLimit);
@@ -57,8 +57,9 @@ async function createTranscript({ message, client, messageLimit }) {
     description: `Transcript for #${message.channel.name} (${message.channel.id})`,
     sections: [{ children }],
   });
+  const outputPath = path.join(os.tmpdir(), `titanesmc-transcript-${process.pid}-${crypto.randomUUID()}.docx`);
   await fs.writeFile(outputPath, await Packer.toBuffer(document));
   return outputPath;
 }
 
-module.exports = { createTranscript, outputPath };
+module.exports = { createTranscript };
