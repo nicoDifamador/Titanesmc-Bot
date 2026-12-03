@@ -45,7 +45,6 @@ module.exports = client => {
     queue.autoplay = false;
     queue.volume = 30;
   });
-  client.distube.on("playSong", () => client.infos.inc("global", "songs", 1));
   installMusicPanel(client, config);
 
   console.log(table.toString());

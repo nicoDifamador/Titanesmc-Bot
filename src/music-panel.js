@@ -61,7 +61,11 @@ function installMusicPanel(client, config) {
     }
   };
 
-  for (const [event, status] of [["playSong", "playing"], ["addSong", "playing"], ["addList", "playing"], ["finish", "finished"], ["empty", "empty"]]) {
+  client.distube.on("playSong", queue => {
+    client.infos?.inc("global", "songs", 1);
+    void render(queue, "playing");
+  });
+  for (const [event, status] of [["addSong", "playing"], ["addList", "playing"], ["finish", "finished"], ["empty", "empty"]]) {
     client.distube.on(event, queue => { void render(queue, status); });
   }
   client.distube.on("error", (error, queue) => {
