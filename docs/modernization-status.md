@@ -44,4 +44,6 @@
 - [x] Añadir pruebas automatizadas de núcleo, imports, compatibilidad y validación de configuración.
 - [ ] Validar despliegue en un entorno de pruebas antes de producción.
 
+La persistencia MariaDB ya fue validada en una instancia efímera local con el esquema, escrituras, lectura después de recrear el store, migración JSON con fixture y dump/restore. Esta evidencia no sustituye la validación de staging con Docker/FeatherPanel y Discord real.
+
 No se autoriza el despliegue productivo hasta completar las validaciones funcionales y de seguridad.
