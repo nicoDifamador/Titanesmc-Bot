@@ -40,16 +40,18 @@ exports.embed = (title, description = '', fields = [], options = {}) => {
         });
     }
 
-    return new MessageEmbed({ fields, video: options.video || url })
+    const embed = new MessageEmbed({ fields })
         .setTitle(title)
         .setColor(color)
         .setDescription(description)
-        .setURL(url)
-        .setImage(options.image)
-        .setTimestamp(options.timestamp ? timestampToDate(options.timestamp) : null)
-        .setFooter(randomFooter())
-        .setAuthor(options.author === undefined ? '' : options.author)
-        .setThumbnail(options.thumbnail);
+        .setFooter(randomFooter());
+    if (url) embed.setURL(url);
+    if (options.video) embed.setURL(options.video);
+    if (options.image) embed.setImage(options.image);
+    if (options.timestamp) embed.setTimestamp(timestampToDate(options.timestamp));
+    if (options.author) embed.setAuthor(options.author);
+    if (options.thumbnail) embed.setThumbnail(options.thumbnail);
+    return embed;
 };
 
 function timestampToDate(timestamp) {

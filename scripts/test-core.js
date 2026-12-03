@@ -8,6 +8,7 @@ const { installMusicAdapter } = require("../src/music-adapter");
 const economy = require("../src/economy");
 const minecraftStatus = require("../commands/🤖 Information Commands/mcstatus");
 const Discord = require("../src/discord-compat");
+const utils = require("../utils");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -102,6 +103,7 @@ async function testDiscordCompatibilityHelpers() {
   assert.equal(Discord.GuildMember.prototype.hasPermission.call(member, "BAN_MEMBERS"), true);
   assert.equal(Discord.GuildMember.prototype.hasPermission.call(member, "MANAGE_GUILD"), false);
   assert.equal(Discord.User.prototype.__titanesLegacySend, true);
+  assert.doesNotThrow(() => utils.embed("Título", "Contenido"));
 }
 
 (async () => {
