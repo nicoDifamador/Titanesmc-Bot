@@ -50,7 +50,7 @@
   "scripts": {
     "prestart": "node scripts/validate-config.js",
     "start": "node index.js",
-    "test": "npm run audit:imports && npm run audit:secrets && node --check index.js && node scripts/test-core.js",
+    "test": "npm run audit:imports && npm run audit:secrets && node --check index.js && node scripts/test-core.js && node scripts/test-runtime-load.js",
     "audit:imports": "node scripts/audit-imports.js",
     "audit:secrets": "node scripts/audit-secrets.js",
     "validate:config": "node scripts/validate-config.js",
