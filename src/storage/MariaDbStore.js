@@ -33,6 +33,7 @@ class MariaDbStore {
     this.pool = pool;
     this.data = {};
     this.writeQueue = Promise.resolve();
+    this.writeErrors = [];
     this.ready = this.#load();
   }
 
@@ -46,29 +47,34 @@ class MariaDbStore {
     }
   }
 
+  #enqueue(operation, label) {
+    this.writeQueue = this.writeQueue
+      .catch(() => undefined)
+      .then(operation)
+      .catch(error => {
+        this.writeErrors.push({ error, label });
+        console.error(`MariaDB write failed for ${label}:`, error.message);
+      });
+    return this.writeQueue;
+  }
+
   #persist(key) {
     const recordKey = String(key);
     const payload = JSON.stringify(this.data[recordKey] ?? null);
-    this.writeQueue = this.writeQueue
-      .then(() => this.pool.query(
+    return this.#enqueue(() => this.pool.query(
         `INSERT INTO bot_store_records (store_name, record_key, payload)
          VALUES (?, ?, ?)
          ON DUPLICATE KEY UPDATE payload = VALUES(payload)`,
         [this.name, recordKey, payload]
-      ))
-      .catch(error => console.error(`MariaDB write failed for ${this.name}/${recordKey}:`, error.message));
-    return this.writeQueue;
+      ), `${this.name}/${recordKey}`);
   }
 
   #removeRecord(key) {
     const recordKey = String(key);
-    this.writeQueue = this.writeQueue
-      .then(() => this.pool.query(
+    return this.#enqueue(() => this.pool.query(
         "DELETE FROM bot_store_records WHERE store_name = ? AND record_key = ?",
         [this.name, recordKey]
-      ))
-      .catch(error => console.error(`MariaDB delete failed for ${this.name}/${recordKey}:`, error.message));
-    return this.writeQueue;
+      ), `${this.name}/${recordKey}`);
   }
 
   get(key, property) {
@@ -155,8 +161,14 @@ class MariaDbStore {
     return Object.entries(this.data).map(([key, value]) => ({ key, value: clone(value) }));
   }
 
-  flush() {
-    return this.writeQueue;
+  async flush() {
+    await this.writeQueue;
+    if (!this.writeErrors.length) return;
+    const failures = this.writeErrors.splice(0);
+    throw new AggregateError(
+      failures.map(({ error }) => error),
+      `MariaDB persistence failed for ${failures.length} operation(s)`
+    );
   }
 }
 

@@ -45,6 +45,17 @@ async function testMariaDbStore() {
   await store.flush();
   assert.equal(store.has("guild"), false);
   assert.ok(writes.some(write => write.sql.startsWith("DELETE FROM bot_store_records")));
+
+  const failingPool = {
+    query: async sql => {
+      if (sql.startsWith("SELECT")) return [];
+      throw new Error("database unavailable");
+    },
+  };
+  const failingStore = new MariaDbStore({ name: "failing", pool: failingPool });
+  await failingStore.ready;
+  failingStore.set("guild", { count: 1 });
+  await assert.rejects(() => failingStore.flush(), /MariaDB persistence failed/);
 }
 
 async function testMusicAdapter() {
