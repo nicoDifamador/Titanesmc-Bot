@@ -11,12 +11,13 @@ module.exports = {
   var amount = args[1] //Coins to gamble
 
   if (!roll || ![1, 2, 3, 4, 5, 6].includes(parseInt(roll))) return message.reply('Specify the \`roll\`, it should be a number between \`1\`-\`6\`')
-  if (!amount) return message.reply('Specify the **amount** you want to gamble!')
+  const wager = eco.parseAmount(amount);
+  if (!wager) return message.reply('La cantidad debe ser un número entero positivo.')
 
-  var output = eco.FetchBalance(message.author.id)
-  if (output.balance < amount) return message.reply('You have fewer coins than the amount you want to gamble!')
+  var output = await eco.FetchBalance(message.author.id)
+  if (output.balance < wager) return message.reply('No tienes suficientes monedas para apostar esa cantidad.')
 
-  var gamble = await eco.Dice(message.author.id, roll, amount).catch(console.error)
+  var gamble = await eco.Dice(message.author.id, roll, wager)
   message.reply(`The dice rolled **${gamble.dice}**. So you \`${gamble.output}\`! New balance: \`${gamble.newbalance} 💸\``)
   }
   };

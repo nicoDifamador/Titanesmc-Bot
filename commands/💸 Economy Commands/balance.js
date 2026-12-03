@@ -6,8 +6,7 @@ module.exports = {
   usage: "balance [@USER]",
   run: async (client, message, args) => {
   //command
-  let user = message.mentions.users.first();
-  if(!user) message.author;
+  let user = message.mentions.users.first() || message.author;
 
   var output = await eco.FetchBalance(user.id)
   message.reply(`${user} owns \`${output.balance} 💸\`.`);

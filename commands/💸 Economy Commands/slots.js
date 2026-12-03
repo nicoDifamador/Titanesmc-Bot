@@ -9,12 +9,13 @@ module.exports = {
   //command
   var amount = args[0] //Coins to gamble
  
-  if (!amount) return message.reply('Specify the amount you want to gamble!')
+  const wager = eco.parseAmount(amount);
+  if (!wager) return message.reply('La cantidad debe ser un número entero positivo.')
 
   var output = await eco.FetchBalance(message.author.id)
-  if (output.balance < amount) return message.reply('You have fewer coins than the amount you want to gamble!')
+  if (output.balance < wager) return message.reply('No tienes suficientes monedas para apostar esa cantidad.')
 
-  var gamble = await eco.Slots(message.author.id, amount, {
+  var gamble = await eco.Slots(message.author.id, wager, {
     width: 3,
     height: 1
   }).catch(console.error)

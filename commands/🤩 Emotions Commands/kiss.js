@@ -4,13 +4,13 @@ const neko = new client();
 const config = require("../../config")
 
 module.exports = {
-  name: "kiss",
+  name: "kissgif",
+  aliases: ["kissapi"],
   category: "🤩 Emotions Commands",
   description: "kisses a mentioned user",
   usage: "kiss [@User]",
   run: async (client, message, args) => {
-    let user = message.mentions.users.first();
-    if(!user) message.author;
+    let user = message.mentions.users.first() || message.author;
         
 
         async function work() {
@@ -26,6 +26,6 @@ module.exports = {
 
 }
 
-      work();
+      await work();
 }
                 };

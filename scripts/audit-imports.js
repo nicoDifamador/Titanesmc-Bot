@@ -10,6 +10,7 @@ const declared = new Set([
   ...Object.keys(packageJson.devDependencies || {}),
 ]);
 const missing = [];
+const duplicateCommands = [];
 
 function packageName(request) {
   return request.startsWith("@") ? request.split("/").slice(0, 2).join("/") : request.split("/")[0];
@@ -43,10 +44,30 @@ function inspect(file) {
 }
 
 walk(root);
-if (missing.length) {
+const commandNames = new Map();
+const commandRoot = path.join(root, "commands");
+for (const category of fs.readdirSync(commandRoot, { withFileTypes: true })) {
+  if (!category.isDirectory() || category.name === "🔞 NSFW Commands") continue;
+  const categoryPath = path.join(commandRoot, category.name);
+  for (const entry of fs.readdirSync(categoryPath)) {
+    if (!entry.endsWith(".js")) continue;
+    const file = path.join(categoryPath, entry);
+    try {
+      const command = require(file);
+      if (!command?.name) continue;
+      if (commandNames.has(command.name)) duplicateCommands.push(`${command.name}: ${path.relative(root, commandNames.get(command.name))} and ${path.relative(root, file)}`);
+      else commandNames.set(command.name, file);
+    } catch (error) {
+      missing.push(`${path.relative(root, file)} -> failed to load: ${error.message}`);
+    }
+  }
+}
+
+if (missing.length || duplicateCommands.length) {
   console.error("Import audit failed:");
   for (const item of missing) console.error(`- ${item}`);
+  for (const item of duplicateCommands) console.error(`- duplicate command: ${item}`);
   process.exitCode = 1;
 } else {
-  console.log("Import audit passed: local paths and external package declarations are consistent.");
+  console.log(`Import audit passed: ${commandNames.size} active commands and local/external imports are consistent.`);
 }

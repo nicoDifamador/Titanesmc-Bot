@@ -10,6 +10,10 @@ function amount(value) {
   return parsed;
 }
 
+function parseAmount(value) {
+  try { return amount(value); } catch { return null; }
+}
+
 function configureStore(nextStore) {
   if (!nextStore || typeof nextStore.ensure !== "function" || typeof nextStore.set !== "function") {
     throw new TypeError("Economy store must implement the Enmap-compatible store API");
@@ -84,4 +88,4 @@ async function Leaderboard({ limit = 10, filter = () => true, search } = {}) {
   return rows.slice(0, limit);
 }
 
-module.exports = { configureStore, FetchBalance, AddToBalance, Transfer, Daily, Work, Coinflip, Dice, Slots, Leaderboard };
+module.exports = { configureStore, parseAmount, FetchBalance, AddToBalance, Transfer, Daily, Work, Coinflip, Dice, Slots, Leaderboard };

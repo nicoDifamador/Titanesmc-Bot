@@ -8,12 +8,13 @@ module.exports = {
     var amount = args[1]
     let user = message.mentions.users.first();
     if (!user) return message.reply('Reply the user you want to send money to!')
-    if (!amount) return message.reply('Specify the amount you want to pay!')
+    const transferAmount = eco.parseAmount(amount);
+    if (!transferAmount) return message.reply('La cantidad debe ser un número entero positivo.')
  
     var output = await eco.FetchBalance(message.author.id)
-    if (output.balance < amount) return message.reply('You have fewer coins than the amount you want to transfer!')
+    if (output.balance < transferAmount) return message.reply('No tienes suficientes monedas para transferir esa cantidad.')
  
-    var transfer = await eco.Transfer(message.author.id, user.id, amount)
+    var transfer = await eco.Transfer(message.author.id, user.id, transferAmount)
     message.reply(`Transfering coins successfully done!\nBalance from \`${message.author.tag}\`: \`${transfer.FromUser} 💸\`\nBalance from \`${user.tag}\`: \`${transfer.ToUser} 💸\``);
   }
   };
