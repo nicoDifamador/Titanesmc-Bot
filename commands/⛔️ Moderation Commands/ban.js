@@ -9,10 +9,18 @@ module.exports = {
         if (!message.member.hasPermission(["BAN_MEMBERS"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
 
         let banMember = message.mentions.members.first() || message.guild.members.cache.get(args[0])
-        console.log(banMember)
         
         if (!banMember) return message.reply(`**${message.author.username}**, please tag a user to ban them!`)
-        let reason = args.slice(1).join(" ");
+        if (banMember.id === message.author.id || banMember.id === message.guild.ownerId) {
+            return message.reply("No puedes bloquearte a ti mismo ni al propietario del servidor.");
+        }
+        if (banMember.roles.highest.position >= message.member.roles.highest.position) {
+            return message.reply("No puedes bloquear a un miembro con jerarquía igual o superior a la tuya.");
+        }
+        if (banMember.roles.highest.position >= message.guild.me.roles.highest.position) {
+            return message.reply("No puedo bloquear a un miembro con jerarquía igual o superior a la mía.");
+        }
+        let reason = args.slice(1).join(" ").slice(0, 512);
         if (!reason) reason = "no reason"
     
         if (!message.guild.me.hasPermission("BAN_MEMBERS")) return message.reply("I dont have the permissions to ban users!")

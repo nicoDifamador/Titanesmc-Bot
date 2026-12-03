@@ -7,13 +7,13 @@ module.exports = {
     usage: "unban <@USER> [REASON]",
     run: async (client, message, args) => {
         if (!message.member.hasPermission(["BAN_MEMBERS"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
-        if (isNaN(args[0])) return message.channel.send("You need to provide an ID.")
+        if (!/^\d{17,20}$/.test(args[0] || "")) return message.channel.send("Debes proporcionar un ID de usuario válido.")
         let bannedMember = await client.users.fetch(args[0])
     
         if (!message.guild.me.hasPermission("BAN_MEMBERS")) return message.reply("I dont have the permissions to ban users!")
 
        
-        let reason = args.slice(1).join(" ")
+        let reason = args.slice(1).join(" ").slice(0, 512)
         if (!reason) reason = "No reason given!"
 
         try {
