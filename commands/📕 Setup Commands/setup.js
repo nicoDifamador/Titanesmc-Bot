@@ -10,7 +10,8 @@ module.exports = {
   category: "📕 Setup Commands",
   description: "Show the list of available setup systems!",
   usage: "setup",
-  run: async (client, message, args) => {
+  run: async (client, message, args, prefix) => {
+    prefix = prefix || client.settings.get(message.guild.id, `prefix`) || config.prefix;
 
     if (!message.member.hasPermission("MANAGE_GUILD")) return functions.embedbuilder(client,"null", message, config.colors.no, "SETUPS", `❌ You don\'t have permission for this Command!`)
    let embed = new MessageEmbed()
@@ -217,20 +218,20 @@ function applysystem(){
                                         message.channel.send(embed.setTitle(`Do you want to add a Role, when some1 applies?`).setDescription("Enter `no`, if not\n\nJust ping the Role")).then(msg=>{
                                             msg.channel.awaitMessages(m => m.author.id === userid, {max: 1, time: 60000, errors: ["TIME"]}).then(async collected => {
                                                 if(collected.first().content.toLowerCase() === "no") {
-                                                    return message.reply(`YOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`//setup\`->\`editsetup\` / rerunning: \`//setup\`* NOTE: ONLY ONE SETUP**/**GUILD`);
+                                                    return message.reply(`YOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`${prefix}setup\`->\`editsetup\` / rerunning: \`${prefix}setup\`* NOTE: ONLY ONE SETUP**/**GUILD`);
                                                 }
                                                 else{
                                                     let role = collected.first().mentions.roles.map(role => role.id).join(" ");
-                                                    if(!role) return message.reply(`COULD NOT FIND THE ROLE!\n\nYOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`//setup\`->\`editsetup\` / rerunning: \`//setup\`* NOTE: ONLY ONE SETUP**/**GUILD`)
+                                                    if(!role) return message.reply(`COULD NOT FIND THE ROLE!\n\nYOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`${prefix}setup\`->\`editsetup\` / rerunning: \`${prefix}setup\`* NOTE: ONLY ONE SETUP**/**GUILD`)
                                                     let guildrole = message.guild.roles.cache.get(role)
                                                     let botrole = message.guild.roles.cache.get(message.guild.me.roles.highest.id)
 
                                                     if(guildrole.position >= botrole.position){
-                                                        message.channel.send("I can't access that role, place \"me\" / \"my highest Role\" above other roles that you want me to manage.\n\n SO I AM USING **NO** ROLE, you can change it with: `e!editsetup role`")
-                                                        return message.reply(`YOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`//setup\`->\`editsetup\` / rerunning: \`//setup\`* NOTE: ONLY ONE SETUP**/**GUILD`)
+                                                        message.channel.send(`I can't access that role, place "me" / "my highest Role" above other roles that you want me to manage.\n\n SO I AM USING **NO** ROLE, you can change it with: \`${prefix}editsetup role\``)
+                                                        return message.reply(`YOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`${prefix}setup\`->\`editsetup\` / rerunning: \`${prefix}setup\`* NOTE: ONLY ONE SETUP**/**GUILD`)
                                                     }
                                                         client.apply.set(message.guild.id, role, "TEMP_ROLE")
-                                                    return message.reply(`YOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`//setup\`->\`editsetup\` / rerunning: \`//setup\`* NOTE: ONLY ONE SETUP**/**GUILD`)
+                                                    return message.reply(`YOUR APPLICATION SYSTEM IS READY 2 USE: ${ch}\n\n*You can edit Questions by running the cmd: \`${prefix}setup\`->\`editsetup\` / rerunning: \`${prefix}setup\`* NOTE: ONLY ONE SETUP**/**GUILD`)
                                                 }
                                             }).catch(error=>{
                                                 console.log(error)
@@ -819,7 +820,7 @@ ${!client.setups.get(message.guild.id, "welcome.enabled") ?
           channel.send(embed);
           client.setups.set(message.guild.id, true, "welcome.enabled")
           client.setups.set(message.guild.id, channel.id, "welcome.channel")
-          return message.reply("<#"+channel.id+ "> | Your Welcome Setup is completed now! Run the `//setup` cmd again to adjust the Roles, Welcome Message, and the Background Image!")
+          return message.reply(`<#${channel.id}> | Your Welcome Setup is completed now! Run the \`${prefix}setup\` cmd again to adjust the Roles, Welcome Message, and the Background Image!`)
         })
         break;
         case "1":
@@ -1290,7 +1291,7 @@ ${!client.setups.get(message.guild.id, "leave.enabled") ?
           channel.send(embed);
           client.setups.set(message.guild.id, true, "leave.enabled")
           client.setups.set(message.guild.id, channel.id, "leave.channel")
-          return message.reply("<#"+channel.id+ "> | Your Leave Setup is completed now! Run the `//setup` cmd again to adjust the Roles, Leave Message, and the Background Image!")
+          return message.reply(`<#${channel.id}> | Your Leave Setup is completed now! Run the \`${prefix}setup\` cmd again to adjust the Roles, Leave Message, and the Background Image!`)
         })
         break;
         case "1":
@@ -2048,7 +2049,7 @@ ${!client.setups.get(message.guild.id, "counter.enabled") ?
                     let themebd = new MessageEmbed()
                     .setColor(config.colors.yes)
                     .setTitle("Your Member-Counter Setup has been successfully created!")
-                    .setDescription(`You can edit the message by rerunning the \`//setup\` cmd\nI will change the number, for every 10 Members Joins/Leaves\n\nIf you don't want it any more, then just delete the channel!`)
+                    .setDescription(`You can edit the message by rerunning the \`${prefix}setup\` cmd\nI will change the number, for every 10 Members Joins/Leaves\n\nIf you don't want it any more, then just delete the channel!`)
                     .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)
               message.reply(themebd)
@@ -2211,7 +2212,7 @@ function ticketsystem(){
               msg.react("🔓")
                     let themebd = new MessageEmbed()
                     .setColor(config.colors.yes)
-                    .setTitle("Your Ticket Setup is created, you can edit everything by running `//setup` again")
+                    .setTitle(`Your Ticket Setup is created, you can edit everything by running \`${prefix}setup\` again`)
                     .setDescription(`<#${channel.id}>`)
                     .setFooter("TitanesMC Bot", config.AVATARURL)
                     .setThumbnail(config.AVATARURL)

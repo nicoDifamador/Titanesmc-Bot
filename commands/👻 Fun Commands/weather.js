@@ -7,11 +7,12 @@ module.exports = {
   category: "👻 Fun Commands",
   usage: "weather <C/F> <Location>",
   description: "Muestra el clima actual de una ubicación.",
-  run: async (client, message, args) => {
+  run: async (client, message, args, prefix) => {
+    prefix = prefix || client.settings.get(message.guild.id, `prefix`) || config.prefix;
     const degree = String(args[0] || "").toUpperCase();
     if (!["C", "F"].includes(degree)) return message.channel.send("Indica una unidad válida: `C` o `F`.");
     const location = args.slice(1).join(" ");
-    if (!location) return message.channel.send(`Uso: \`${config.prefix}weather <C/F> <Ubicación>\``);
+    if (!location) return message.channel.send(`Uso: \`${prefix}weather <C/F> <Ubicación>\``);
 
     try {
       const response = await fetch(`https://wttr.in/${encodeURIComponent(location)}?format=j1`, {
