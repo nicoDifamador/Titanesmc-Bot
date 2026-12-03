@@ -24,6 +24,8 @@ npm test
 npm start
 ```
 
+Para un contenedor reproducible: `docker build -t titanesmc-bot .` y ejecutarlo pasando las variables de `.env.example`; la imagen ya incluye FFmpeg y corre sin privilegios root.
+
 El bot se niega a iniciar si falta `DISCORD_TOKEN`. Las claves de integraciones son opcionales y deben permanecer fuera de Git.
 
 ## Configuración

@@ -9,6 +9,8 @@
 - Disco persistente: conservar `databases/` mientras exista el puente JSON.
 - FFmpeg: instalarlo en la imagen o seleccionar una imagen que ya lo incluya.
 
+También se incluye un `Dockerfile` reproducible basado en `node:22-bookworm-slim`; instala FFmpeg y las bibliotecas nativas que necesita Canvas, ejecuta `npm ci` y arranca como usuario no root. En FeatherPanel/Pterodactyl se puede usar esa imagen o trasladar sus paquetes del sistema a la imagen Node elegida.
+
 ## Variables
 
 Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatoria. No subir `.env`, tokens, cookies ni claves API como archivos del repositorio.
