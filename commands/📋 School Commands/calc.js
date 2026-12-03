@@ -2,7 +2,6 @@ const utils = require('../../utils');
 
 const math = require('math-expression-evaluator');
 const stripIndents = require('common-tags').stripIndents;
-const config = require("../../config")
 module.exports = {
   name: "calc",
   aliases: ["calculate"],
@@ -15,7 +14,9 @@ module.exports = {
   if(args.length < 1)
   return message.reply(`You must provide a equation to be solved on the calculator`);
 
-const question = args.join(' ');
+const question = args.join(' ').trim();
+if (question.length > 200 || !/^[0-9A-Za-z+\-*/().,!^&\s]+$/.test(question))
+  return message.reply("La expresión contiene caracteres no permitidos o es demasiado larga.");
 
 let answer;
 if(question.indexOf('9 + 10') > -1) {
@@ -23,8 +24,9 @@ if(question.indexOf('9 + 10') > -1) {
 } else {
   try {
       answer = math.eval(question);
+      if (typeof answer === "number" && !Number.isFinite(answer)) throw new Error("resultado no finito");
   } catch (err) {
-      message.channel.send(`Invalid math equation: ${err}`);
+      return message.reply("No pude interpretar esa expresión matemática.");
   }
 }
 
