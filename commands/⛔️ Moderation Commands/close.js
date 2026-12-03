@@ -18,16 +18,16 @@ module.exports = {
   run: async (client, message, args) => {
     let ticket = client.setups.get(message.guild.id, "ticketsystem")
     if(!ticket.enabled) return message.reply("Ticket is not setup!")
-    if (message.channel.parent.id === ticket.parentid) {
+    if (message.channel.parentId === ticket.parentid) {
 
       if (!message.member.roles.cache.some(r => ticket.adminroles.includes(r.id)) && !message.member.hasPermission("ADMINISTRATOR"))
         return message.reply("You are not allowed to close this Ticket!").catch(error => console.log(error));
 
-      if (!message.channel.topic.includes("ticket")) return console.log("NOT A TICKET");
+      if (!message.channel.topic?.includes("ticket")) return console.log("NOT A TICKET");
       let userid = message.channel.topic.slice("ticket-".length);
+      const ticketMember = message.guild.members.cache.get(userid);
       try {
-        let member = message.guild.members.cache.get(userid);
-        member.send(`Your ticket got closed by: \`${message.author.tag}\`! Here is a Transcript:`).catch(error => console.log(error));
+        ticketMember?.send(`Your ticket got closed by: \`${message.author.tag}\`! Here is a Transcript:`).catch(error => console.log(error));
 
       } catch (error) {
 
@@ -45,20 +45,16 @@ module.exports = {
           .setFooter("TitanesMC Bot", config.AVATARURL)
           .setThumbnail(config.AVATARURL)
          try{
-          let user = message.guild.members.cache.get(userid)
-          sendembed.setDescription(`${user.user}\n**\`${user.user.username}#${user.user.discriminator}\`**\n**\`(${user.user.id})\`**`)
-          sendembed.setThumbnail(user.user.displayAvatarURL({dynamic:true}))
-          try{
-              user.send(sendembed)
-              user.send(attachment)      
-          } catch{
-
-          }
+          if (!ticketMember) throw new Error("Ticket member is no longer available");
+          sendembed.setDescription(`${ticketMember.user}\n**\`${ticketMember.user.username}#${ticketMember.user.discriminator}\`**\n**\`(${ticketMember.user.id})\`**`)
+          sendembed.setThumbnail(ticketMember.user.displayAvatarURL({dynamic:true}))
+          ticketMember.send(sendembed).catch(() => {});
+          ticketMember.send(attachment).catch(() => {});
          } catch{
           sendembed.setDescription(message.channel.topic)
          }
-          message.author.send(sendembed)
-          message.author.send(attachment) 
+          message.author.send(sendembed).catch(() => {});
+          message.author.send(attachment).catch(() => {});
 
           let embed = new discord.MessageEmbed()
           .setColor(config.colors.yes)
@@ -77,9 +73,7 @@ module.exports = {
 
         if(errortranscript) {
           //change channel permissions plus overwrite  
-          message.channel.overwritePermissions([
-            { id: message.guild.roles.everyone, deny: ['VIEW_CHANNEL'],  },
-          ]);
+          await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { ViewChannel: false });
           //change channel name
           message.channel.setName("CLOSED!");
           message.channel.setTopic("BECAUSE TRANSCRIPT WAS TOO BIG")

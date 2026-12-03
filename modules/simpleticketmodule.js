@@ -54,21 +54,21 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
             if(alreadyticket) 
                 return user.send("Sorry, but you have an already open ticket!<#" + alreadyticket + ">").catch(e=>console.log("TICKET:".underline.red + " :: " + e.stack.toString().red));
 
-            reaction.message.guild.channels.create(channelname.substr(0,31), { parent: ticket.parentid, topic: `ticket-${user.id}` }).then(ch => {
-              ch.updateOverwrite(reaction.message.guild.roles.everyone, { //disabling all roles
-                  SEND_MESSAGES: false,
-                  VIEW_CHANNEL: false,
+            reaction.message.guild.channels.create(channelname.substr(0,31), { parent: ticket.parentid, topic: `ticket-${user.id}` }).then(async ch => {
+              await ch.permissionOverwrites.edit(reaction.message.guild.roles.everyone, { //disabling all roles
+                  SendMessages: false,
+                  ViewChannel: false,
               });
-              ch.updateOverwrite(user, {
-                  SEND_MESSAGES: true,
-                  VIEW_CHANNEL: true,
+              await ch.permissionOverwrites.edit(user, {
+                  SendMessages: true,
+                  ViewChannel: true,
               });
               if(reaction.message.guild.roles.cache.some(r=>ticket.adminroles.includes(r.id))){
                   for(let i = 0; i<ticket.adminroles.length; i++){
                         try{
-                            ch.updateOverwrite(ticket.adminroles[i], { //ticket support role id
-                                SEND_MESSAGES: true,
-                                VIEW_CHANNEL: true,
+                            await ch.permissionOverwrites.edit(ticket.adminroles[i], { //ticket support role id
+                                SendMessages: true,
+                                ViewChannel: true,
                             });
                         }catch (error) {
                             console.log(error.stack)
@@ -83,12 +83,12 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
             let message = reaction.message;
             let ticket = client.setups.get(message.guild.id, "ticketsystem")
             if(!ticket.enabled) return message.reply("Ticket is not setup!")
-            if (message.channel.parent.id === ticket.parentid) {
+            if (message.channel.parentId === ticket.parentid) {
         
               if (!message.member.roles.cache.some(r => ticket.adminroles.includes(r.id)) && !message.member.hasPermission("ADMINISTRATOR"))
                 return message.reply("You are not allowed to close this Ticket!").catch(error => console.log(error));
         
-              if (!message.channel.topic.includes("ticket")) return console.log("NOT A TICKET");
+              if (!message.channel.topic?.includes("ticket")) return console.log("NOT A TICKET");
               let userid = message.channel.topic.slice("ticket-".length);
               try {
                 let member = message.guild.members.cache.get(userid);
@@ -142,9 +142,7 @@ console.log(` :: ⬜️ Module: ${description.name} | Loaded version ${descripti
         
                 if(errortranscript) {
                   //change channel permissions plus overwrite  
-                  message.channel.overwritePermissions([
-                    { id: message.guild.roles.everyone, deny: ['VIEW_CHANNEL'],  },
-                  ]);
+                  await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { ViewChannel: false });
                   //change channel name
                   message.channel.setName("CLOSED!");
                   message.channel.setTopic("BECAUSE TRANSCRIPT WAS TOO BIG")
