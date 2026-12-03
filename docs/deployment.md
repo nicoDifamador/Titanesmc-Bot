@@ -15,6 +15,8 @@ También se incluye un `Dockerfile` reproducible basado en `node:22-bookworm-sli
 
 Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatoria. No subir `.env`, tokens, cookies ni claves API como archivos del repositorio.
 
+Antes de arrancar un staging se puede validar el entorno con `npm run validate:config`. La comprobación exige token y FFmpeg; para una revisión local sin credenciales ni FFmpeg se puede usar `npm run validate:config -- --allow-missing-token --allow-missing-ffmpeg`. Si se usa MariaDB, también exige `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`.
+
 ## Orden recomendado
 
 1. Crear el servidor con Node 22 y FFmpeg.
