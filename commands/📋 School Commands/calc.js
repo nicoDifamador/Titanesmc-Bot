@@ -31,10 +31,10 @@ if(question.indexOf('9 + 10') > -1) {
 }
 
 message.channel.send({
-  embed: utils.embed('', stripIndents`
+  embeds: [utils.embed('', stripIndents`
   **Equation:**\n\`\`\`\n${question}\n\`\`\`
   **Answer:**\n\`\`\`\n${answer}\n\`\`\`
-  `)
+  `)]
 });
   }
   };

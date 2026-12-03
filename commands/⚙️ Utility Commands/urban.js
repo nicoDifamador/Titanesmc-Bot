@@ -14,23 +14,18 @@ module.exports = {
   
   
   
-urban(searchString).then(urbans=>{
-  
-  message.channel.send({embed: {
-          
-      description: `__**${urbans.word}**__\n\n**Definition**\n${urbans.definition}\n\n**Example**\n${urbans.example}\n\n**Tags:** ${urbans.tags}\n\n👍 **${urbans.thumbsUp}** *Thumbs Up* **|** 👎 **${urbans.thumbsDown}** *Thumbs Down*`,
-      author: {
-          name: message.author.username,
-          icon_url: message.author.avatarURL,
-      },
-      color: 0xff0000,
-  
-
-      timestamp: new Date(),
-  
-  }
-})
-})
+try {
+  const urbans = await urban(searchString);
+  const description = `__**${urbans.word}**__\n\n**Definición**\n${urbans.definition}\n\n**Ejemplo**\n${urbans.example}\n\n**Etiquetas:** ${urbans.tags}\n\n👍 **${urbans.thumbsUp}** | 👎 **${urbans.thumbsDown}**`;
+  const embed = new Discord.MessageEmbed()
+    .setDescription(description.slice(0, 4096))
+    .setAuthor(message.author.username, message.author.displayAvatarURL())
+    .setColor(config.colors.yes)
+    .setTimestamp();
+  return message.channel.send({ embeds: [embed] });
+} catch {
+  return message.reply("No pude obtener esa definición en este momento.");
+}
 
   }
   };
