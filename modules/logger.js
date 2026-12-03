@@ -27,13 +27,18 @@ module.exports = {
             }
             let guildsChannel = newChannel.guild;
             if (!newCategory) newCategory = 'None';
-            if (!guildsChannel || !guildsChannel.available) return;
+            if (!guildsChannel || guildsChannel.available === false) return;
         
             let types = {
                 text: 'Text channel',
                 voice: 'Voice channel',
                 null: 'None',
                 news: "News Channel",
+                GuildText: "Text channel",
+                GuildAnnouncement: "Announcement channel",
+                GuildVoice: "Voice channel",
+                GuildCategory: "Category",
+                GuildForum: "Forum",
             };
             if (oldChannel.name !== newChannel.name) {
 
@@ -149,7 +154,7 @@ module.exports = {
             try{
                 if (message.author.bot) return;
                 
-                if (message.channel.type !== "text") return;
+                if (!message.guild || !message.channel.isTextBased?.()) return;
                 
                 send(message.guild, client, "ORANGE", `
                 **Author : ** <@${message.author.id}> - *${message.author.tag}*
@@ -178,8 +183,7 @@ ${message.content.replace(/`/g, "'")}
             try{
                 if (oldMessage.author.bot) return;
     
-            if (oldMessage.channel.type !== "text") return
-            if (newMessage.channel.type !== "text") return
+            if (!oldMessage.guild || !oldMessage.channel.isTextBased?.() || !newMessage.channel.isTextBased?.()) return
     
             if (oldMessage.content === newMessage.content) return
             send(oldMessage.guild, client, "YELLOW", `

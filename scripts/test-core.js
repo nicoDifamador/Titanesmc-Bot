@@ -7,6 +7,7 @@ const MariaDbStore = require("../src/storage/MariaDbStore");
 const { installMusicAdapter } = require("../src/music-adapter");
 const economy = require("../src/economy");
 const minecraftStatus = require("../commands/🤖 Information Commands/mcstatus");
+const Discord = require("../src/discord-compat");
 
 async function testJsonStore() {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), "titanes-json-"));
@@ -87,12 +88,19 @@ async function testMinecraftStatusEndpoint() {
   assert.equal(minecraftStatus.buildEndpoint({ host: "network.example/evil", port: 25565, statusApiUrl: "https://status.test" }), null);
 }
 
+async function testDiscordCompatibilityHelpers() {
+  const collection = new Discord.Collection([["one", 1], ["two", 2]]);
+  assert.deepEqual(collection.keyArray(), ["one", "two"]);
+  assert.deepEqual(collection.array(), [1, 2]);
+}
+
 (async () => {
   await testJsonStore();
   await testMariaDbStore();
   await testMusicAdapter();
   await testEconomyStoreConfiguration();
   await testMinecraftStatusEndpoint();
+  await testDiscordCompatibilityHelpers();
   console.log("Core tests passed.");
 })().catch(error => {
   console.error(error);

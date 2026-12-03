@@ -48,6 +48,10 @@ if (!Discord.Collection.prototype.array) {
   Discord.Collection.prototype.array = function array() { return [...this.values()]; };
 }
 
+if (!Discord.Collection.prototype.keyArray) {
+  Discord.Collection.prototype.keyArray = function keyArray() { return [...this.keys()]; };
+}
+
 if (!Discord.GuildMember.prototype.hasPermission) {
   Discord.GuildMember.prototype.hasPermission = function hasPermission(permission) {
     const values = Array.isArray(permission) ? permission : [permission];
