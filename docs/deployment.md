@@ -17,6 +17,8 @@ Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatori
 
 Antes de arrancar un staging se puede validar el entorno con `npm run validate:config`. La comprobación exige token y FFmpeg; para una revisión local sin credenciales ni FFmpeg se puede usar `npm run validate:config -- --allow-missing-token --allow-missing-ffmpeg`. Si se usa MariaDB, también exige `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`.
 
+Para bloquear explícitamente una configuración no apta para producción, ejecutar `npm run validate:config -- --production`. Este modo rechaza el backend JSON y valores numéricos inválidos; no sustituye la prueba real contra Discord, MariaDB y FFmpeg.
+
 ## Orden recomendado
 
 1. Crear el servidor con Node 22 y FFmpeg.

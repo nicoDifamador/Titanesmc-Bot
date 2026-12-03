@@ -5,6 +5,7 @@ const { spawnSync } = require("node:child_process");
 
 const allowMissingToken = process.argv.includes("--allow-missing-token");
 const allowMissingFfmpeg = process.argv.includes("--allow-missing-ffmpeg");
+const production = process.argv.includes("--production");
 const errors = [];
 const warnings = [];
 
@@ -22,11 +23,18 @@ if (!['json', 'mariadb'].includes(storageBackend)) {
   errors.push(`STORAGE_BACKEND no reconocido: ${storageBackend}. Usa json o mariadb.`);
 }
 if (storageBackend === "json") {
-  warnings.push("STORAGE_BACKEND=json: no usar este backend para varias réplicas en producción.");
+  const message = "STORAGE_BACKEND=json: no usar este backend para producción ni varias réplicas.";
+  if (production) errors.push(message);
+  else warnings.push(message);
 }
 if (storageBackend === "mariadb") {
   for (const variable of ["DB_HOST", "DB_NAME", "DB_USER", "DB_PASSWORD"]) {
     if (!process.env[variable]) errors.push(`${variable} es obligatorio con STORAGE_BACKEND=mariadb.`);
+  }
+  for (const variable of ["DB_PORT", "DB_CONNECTION_LIMIT", "DB_CONNECT_TIMEOUT", "DB_ACQUIRE_TIMEOUT"]) {
+    if (process.env[variable] && (!Number.isInteger(Number(process.env[variable])) || Number(process.env[variable]) <= 0)) {
+      errors.push(`${variable} debe ser un entero positivo.`);
+    }
   }
 }
 
