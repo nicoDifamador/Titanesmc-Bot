@@ -6,8 +6,8 @@ module.exports = {
     description: "Says text",
     usage: ",say TEXT",
     run: async (client, message, args) => {
-        if (!message.member.hasPermission(["VIEW_AUDIT_LOG"])) return message.reply(`**${message.author.username}**, you dont have the missing permissions!`)
-        if(!args) return message.reply("ADD SOMETHING TO SAY");
+        if (!message.member.hasPermission(["MANAGE_MESSAGES"])) return message.reply(`**${message.author.username}**, no tienes permiso para usar este comando.`)
+        if(!args.length) return message.reply("Indica el texto que quieres publicar.");
         message.channel.send(args.join(" ")).then(msg =>{
             try{
                 if(msg.channel.type === "news")

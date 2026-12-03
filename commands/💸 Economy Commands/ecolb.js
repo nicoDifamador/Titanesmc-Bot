@@ -7,8 +7,6 @@ module.exports = {
   usage: "ecolb",
   run: async (client, message, args) => {
   //command
-  let user = message.mentions.users.first();
-  if(!user) message.author;
   if (message.mentions.users.first()) {
  
     var output = await eco.Leaderboard({

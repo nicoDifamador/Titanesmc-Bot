@@ -9,8 +9,7 @@ module.exports = {
   description: "pats a mentioned user",
   usage: "pat [@User]",
   run: async (client, message, args) => {
-    let user = message.mentions.users.first();
-    if(!user) message.author;
+    let user = message.mentions.users.first() || message.author;
        
         async function work() {
         let owo = (await neko.sfw.pat());
@@ -25,6 +24,6 @@ module.exports = {
 
 }
 
-      work();
+      await work();
 }
                 };

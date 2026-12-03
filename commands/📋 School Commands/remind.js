@@ -10,18 +10,17 @@ module.exports = {
   category: "📋 School Commands",
   description: "Reminds you at a specific day for something",
   usage: "!remind <DAYS> + <HRS> + <MIN> + <SEC> + <CONTENT>",
-  run: async (client, message, args) => {
-    let newargs = message.content.slice("p!remind".length).split("+")
-    if(!args) return message.reply("USAGE: p!remind <DAYS> + <HRS> + <MIN> + <SEC> + <CONTENT>")
+  run: async (client, message, args, prefix = config.prefix) => {
+    const raw = message.content.slice(prefix.length + "remind".length).trim();
+    let newargs = raw.split("+").map(value => value.trim());
+    if(newargs.length < 5) return message.reply(`USO: ${prefix}remind <DÍAS> + <HORAS> + <MIN> + <SEG> + <CONTENIDO>`)
   //command
   let days = Number(newargs[0]) * 1000 * 60 * 60 * 24;
   let hour = Number(newargs[1]) * 1000 * 60 * 60;
   let mins = Number(newargs[2]) * 1000 * 60;
   let secs = Number(newargs[3]) * 1000;
-  if(!days) days = 0;
-  if(!hour) hour = 0;
-  if(!mins) mins = 0;
-  if(!secs) secs = 0;
+  if(!Number.isFinite(days) || !Number.isFinite(hour) || !Number.isFinite(mins) || !Number.isFinite(secs) || days < 0 || hour < 0 || mins < 0 || secs < 0)
+    return message.reply("Los tiempos deben ser números no negativos.");
   let content = newargs.slice(4).join(" ");
   if(!content) return message.reply("No content added")
   // Based off the delimiter, sets the time

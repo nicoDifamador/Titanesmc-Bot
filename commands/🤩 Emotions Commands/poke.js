@@ -10,8 +10,7 @@ module.exports = {
   usage: "poke [@User]",
   run: async (client, message, args) => {
  
-      let user = message.mentions.users.first();
-      if(!user) message.author;
+      let user = message.mentions.users.first() || message.author;
         
         async function work() {
         let owo = (await neko.sfw.poke());
@@ -26,6 +25,6 @@ module.exports = {
 
 }
 
-      work();
+      await work();
 }
                 };

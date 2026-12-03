@@ -9,8 +9,7 @@ module.exports = {
   description: "cuddles a mentioned user",
   usage: "cuddle [@USER]",
   run: async (client, message, args) => {
-        let user = message.mentions.users.first();
-        if(!user) message.author;
+        let user = message.mentions.users.first() || message.author;
         
 
         async function work() {
@@ -26,6 +25,6 @@ module.exports = {
 
 }
 
-      work();
+      await work();
 }
                 };

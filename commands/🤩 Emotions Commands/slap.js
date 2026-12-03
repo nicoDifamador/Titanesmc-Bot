@@ -11,8 +11,7 @@ module.exports = {
   run: async (client, message, args) => {
  
   
-      let user = message.mentions.users.first();
-      if(!user) message.author;
+      let user = message.mentions.users.first() || message.author;
        
         async function work() {
         let owo = (await neko.sfw.slap());
@@ -27,6 +26,6 @@ module.exports = {
 
 }
 
-      work();
+      await work();
 }
                 };
