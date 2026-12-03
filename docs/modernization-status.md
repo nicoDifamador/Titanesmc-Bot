@@ -40,8 +40,8 @@
 - [x] Añadir comando opt-in para consumir el estado JSON de Minecraft/Velocity sin datos simulados.
 - [x] Documentar la preparación de FeatherPanel/Pterodactyl.
 - [x] Añadir manejo de errores async, defaults seguros y apagado ordenado para paneles.
-- [ ] Añadir imagen Docker reproducible si el entorno final la requiere.
-- [ ] Añadir pruebas automatizadas e integración.
+- [x] Añadir imagen Docker reproducible con Node 22, FFmpeg y dependencias nativas.
+- [x] Añadir pruebas automatizadas de núcleo, imports, compatibilidad y validación de configuración.
 - [ ] Validar despliegue en un entorno de pruebas antes de producción.
 
 No se autoriza el despliegue productivo hasta completar las validaciones funcionales y de seguridad.

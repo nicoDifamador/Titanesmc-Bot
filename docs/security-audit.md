@@ -18,7 +18,7 @@
 3. La compatibilidad Discord.js 12 → 14 todavía usa un puente temporal (`src/discord-compat.js`). Los comandos de música, radio y eventos deben migrarse a APIs nativas modernas y probarse con un servidor de staging.
 4. Los enlaces de marca del upstream fueron retirados de los comandos y mensajes activos; la referencia histórica queda únicamente en `docs/UPSTREAM.md` y avisos de procedencia.
 5. La persistencia actual es un puente JSON local. Economía, configuración y sistemas heredados ya comparten el backend seleccionado; hay esquema inicial, migración transaccional, backup/restauración documentados y espera de escrituras pendientes en `database/schema.sql` y `scripts/`. Falta validar todo con una instancia MariaDB de staging.
-6. Faltan pruebas con un bot real, permisos mínimos por comando y un despliegue reproducible en FeatherPanel/Pterodactyl.
+6. Faltan pruebas con un bot real, revisión final de permisos por comando y validación del Dockerfile en el entorno FeatherPanel/Pterodactyl.
 
 La versión compatible de `canvacord` se fijó en `5.4.10`; `6.x` fue probada y descartada porque elimina las APIs `Canvas`, `Rank`, `Welcomer` y `Leaver` utilizadas por los comandos visuales. Su migración requiere adaptar esos comandos individualmente.
 
