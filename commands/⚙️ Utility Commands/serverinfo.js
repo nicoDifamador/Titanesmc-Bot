@@ -8,13 +8,13 @@ usage: "serverinfo",
 run: async (client, message, args) => {
 
 //command
-let servericon = message.guild.iconURL;
+const owner = await message.guild.fetchOwner().catch(() => message.guild.members.cache.get(message.guild.ownerId));
 let serverembed = new Discord.MessageEmbed()
 .setTitle("Server Information")
 .setColor(config.colors.yes)
 
 .addField("Server Name", "\`"+message.guild.name+"\`")
-.addField("Owner",  "\`"+`${message.guild.owner.user.username}#${message.guild.owner.user.discriminator}+"\`"`, true)
+.addField("Owner",  `\`${owner?.user?.tag || message.guild.ownerId}\``, true)
 .addField("Channels",  "\`"+message.guild.channels.cache.size+"\`", true)
 .addField("Roles",  "\`"+message.guild.roles.cache.size+"\`", true)
 .addField("Created On",  "\`"+message.guild.createdAt+"\`")
