@@ -28,6 +28,8 @@ async function testJsonStore() {
     assert.deepEqual(store.get("guild", "items"), []);
     store.ensure("nested", { enabled: false }, "counter");
     assert.deepEqual(store.get("nested", "counter"), { enabled: false });
+    store.ensure("nested", { channel: "", options: { enabled: true } });
+    assert.deepEqual(store.get("nested"), { counter: { enabled: false }, channel: "", options: { enabled: true } });
     store.delete("guild");
     assert.equal(store.has("guild"), false);
   } finally {
@@ -45,6 +47,8 @@ async function testMariaDbStore() {
   await store.ready;
   store.ensure("nested", { enabled: false }, "counter");
   assert.deepEqual(store.get("nested", "counter"), { enabled: false });
+  store.ensure("nested", { channel: "", options: { enabled: true } });
+  assert.deepEqual(store.get("nested"), { counter: { enabled: false }, channel: "", options: { enabled: true } });
   store.set("guild", { items: [] });
   store.push("guild", "alpha", "items");
   store.delete("guild");

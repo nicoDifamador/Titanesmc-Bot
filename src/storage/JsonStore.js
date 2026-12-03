@@ -26,6 +26,21 @@ function writePath(value, key, next) {
   return value;
 }
 
+function mergeMissing(target, defaults) {
+  if (!target || typeof target !== "object" || Array.isArray(target)
+    || !defaults || typeof defaults !== "object" || Array.isArray(defaults)) return false;
+  let changed = false;
+  for (const [key, value] of Object.entries(defaults)) {
+    if (target[key] === undefined) {
+      target[key] = clone(value);
+      changed = true;
+    } else if (target[key] && typeof target[key] === "object" && !Array.isArray(target[key])) {
+      changed = mergeMissing(target[key], value) || changed;
+    }
+  }
+  return changed;
+}
+
 class JsonStore {
   constructor({ name, dataDir }) {
     if (!name || !dataDir) throw new TypeError("JsonStore requires name and dataDir");
@@ -74,11 +89,11 @@ class JsonStore {
       if (!this.data[id]) {
         this.data[id] = clone(defaults);
         changed = true;
-      }
+      } else changed = mergeMissing(this.data[id], defaults);
     } else if (readPath(this.data[id], property) === undefined) {
       this.data[id] = writePath(this.data[id] || {}, property, defaults);
       changed = true;
-    }
+    } else changed = mergeMissing(readPath(this.data[id], property), defaults);
     if (changed) this.#persist();
     return clone(property === undefined ? this.data[id] : readPath(this.data[id], property));
   }
