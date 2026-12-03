@@ -31,7 +31,8 @@ async function main() {
   if (!dryRun && config.storageBackend.toLowerCase() !== "mariadb") {
     throw new Error("Set STORAGE_BACKEND=mariadb before running this migration.");
   }
-  const records = stores.flatMap(([name, directory]) => recordsFor(name, directory));
+  const dataRoot = path.resolve(process.env.MIGRATION_DATA_ROOT || process.cwd());
+  const records = stores.flatMap(([name, directory]) => recordsFor(name, path.resolve(dataRoot, directory)));
   if (dryRun) {
     console.log(`Migration dry-run: ${records.length} records found in ${stores.length} stores.`);
     return records.length;

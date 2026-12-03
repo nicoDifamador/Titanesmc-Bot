@@ -13,6 +13,8 @@ También se incluye un `Dockerfile` reproducible basado en `node:22-bookworm-sli
 
 También se incluye `docker-compose.staging.yml` para probar el contenedor junto con MariaDB. Copiar `.env.example` a `.env`, completar las credenciales (incluyendo `DB_ROOT_PASSWORD`), configurar `DISCORD_TOKEN` y ejecutar `docker compose -f docker-compose.staging.yml up --build`. El servicio del bot espera el healthcheck de MariaDB y conserva datos y backups en volúmenes nombrados.
 
+La integración local efímera con MariaDB 10.11 ya fue comprobada con el esquema, el store persistente, un dump/restore y una migración JSON con fixture real. Aún queda ejecutar el staging completo con Docker/FeatherPanel y Discord antes de declarar producción.
+
 El workflow `.github/workflows/ci.yml` ejecuta la instalación, los tests y la auditoría de dependencias en cada push y pull request hacia `main`.
 
 ## Variables
@@ -34,6 +36,7 @@ Para bloquear explícitamente una configuración no apta para producción, ejecu
 5. Configurar reinicio automático del panel y revisar logs.
 6. Para probar MariaDB, ejecutar `database/schema.sql`, configurar `STORAGE_BACKEND=mariadb`, validar la conexión y usar `npm run migrate:json` una sola vez sobre una copia respaldada.
    Antes de conectar una base, `npm run migrate:json:dry` valida y cuenta los registros JSON que se migrarían sin escribir nada.
+   Para una prueba aislada se puede apuntar el migrador a otra raíz con `MIGRATION_DATA_ROOT=/ruta/de/prueba npm run migrate:json:dry`.
 7. Pasar a producción solo después de completar MariaDB, backups y la auditoría de dependencias.
 
 ## Backup y recuperación MariaDB
