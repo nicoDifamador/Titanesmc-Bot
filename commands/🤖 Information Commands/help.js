@@ -15,12 +15,12 @@ module.exports = {
     let prefix = client.settings.get(message.guild.id, `prefix`);
     if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
  if (args[0]) {
-            return getCMD(client, message, args[0]);
+            return getCMD(client, message, args[0], prefix);
         } else {
-            return getAll(client, message);
+            return getAll(client, message, prefix);
         }
  
-async function getAll(client, message) {
+async function getAll(client, message, prefix) {
     const embed = new MessageEmbed()
         .setColor(config.colors.yes).setFooter(client.user.username, config.AVATARURL)
         .addField("**__TITANESMC BOT:__**", `
@@ -32,7 +32,7 @@ async function getAll(client, message) {
         .addField("**__SOPORTE__**", supportLine())
         .setFooter(`To see command descriptions and usage type   ${prefix}help [CMD Name]`, config.AVATARURL)
         .setTitle(`Help Menu\n\nPrefix: \`${prefix}\``)
-        .setDescription("***Use the Prefix infront of EACH command, to see its properties!***\n\n***TO GET STARTED:*** Type: `//setup`")
+        .setDescription(`***Use the Prefix infront of EACH command, to see its properties!***\n\n***TO GET STARTED:*** Type: \`${prefix}setup\``)
 
         message.author.send(embed).then(msg=>
             { 
@@ -50,7 +50,7 @@ async function getAll(client, message) {
             .setColor(config.colors.yes)
             .setThumbnail(client.user.displayAvatarURL())
             .setTitle("HELP MENU")
-            .setFooter(`To see command descriptions and inforamtion, type: ${config.prefix}help [CMD NAME]`, client.user.displayAvatarURL())
+            .setFooter(`To see command descriptions and inforamtion, type: ${prefix}help [CMD NAME]`, client.user.displayAvatarURL())
             for (let i = 0; i < 5 && j + i < client.categories.length; i += 1) {
                 const current = client.categories[j+i]
                 const info = commands(current);
@@ -75,7 +75,7 @@ async function getAll(client, message) {
         console.log(error)
     }
 }
-function getCMD(client, message, input) {
+function getCMD(client, message, input, prefix) {
     const embed = new MessageEmbed() //creating a new Embed
 
     const cmd = client.commands.get(input.toLowerCase()) || client.commands.get(client.aliases.get(input.toLowerCase())) //getting the command by name/alias
@@ -90,11 +90,11 @@ function getCMD(client, message, input) {
     if(cmd.cooldown) embed.addField("**Cooldown**", `\`${cmd.cooldown} Seconds\``)
         else embed.addField("**Cooldown**", `\`2 Seconds\``)
     if(cmd.useage){
-        embed.addField("**Useage**", `\`${config.prefix}${cmd.useage}\``);
+        embed.addField("**Useage**", `\`${prefix}${cmd.useage}\``);
         embed.setFooter("Syntax: <> = required, [] = optional"); 
     }
     if(cmd.usage){
-        embed.addField("**Useage**", `\`${config.prefix}${cmd.usage}\``);
+        embed.addField("**Useage**", `\`${prefix}${cmd.usage}\``);
         embed.setFooter("Syntax: <> = required, [] = optional"); 
     }
     return message.channel.send(embed.setColor("GREEN"));
