@@ -1,6 +1,13 @@
 const Discord = require("discord.js");
 const { PermissionFlagsBits } = Discord;
 
+function normalizePermissionFlag(value) {
+  if (typeof value !== "string") return value;
+  const legacyName = value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const canonical = Object.keys(PermissionFlagsBits).find(key => key.toUpperCase() === legacyName);
+  return canonical ? PermissionFlagsBits[canonical] : value;
+}
+
 class LegacyEmbedBuilder extends Discord.EmbedBuilder {
   addField(name, value, inline = false) {
     return super.addFields({ name: String(name ?? ""), value: String(value ?? ""), inline: Boolean(inline) });
@@ -60,13 +67,7 @@ if (!Discord.GuildMember.prototype.hasPermission) {
   Discord.GuildMember.prototype.hasPermission = function hasPermission(permission) {
     const values = Array.isArray(permission) ? permission : [permission];
     return values.every(value => {
-      let normalized = value;
-      if (typeof value === "string") {
-        const legacyName = value.toUpperCase().replace(/[^A-Z0-9]/g, "");
-        const canonical = Object.keys(PermissionFlagsBits).find(key => key.toUpperCase() === legacyName);
-        normalized = canonical ? PermissionFlagsBits[canonical] : value;
-      }
-      return this.permissions.has(normalized);
+      return this.permissions.has(normalizePermissionFlag(value));
     });
   };
 }
@@ -106,6 +107,13 @@ function normalizeChannelCreateArgs(nameOrOptions, legacyOptions) {
     forum: Discord.ChannelType.GuildForum,
   };
   if (typeof options.type === "string" && Object.prototype.hasOwnProperty.call(types, options.type)) options.type = types[options.type];
+  if (Array.isArray(options.permissionOverwrites)) {
+    options.permissionOverwrites = options.permissionOverwrites.map(overwrite => ({
+      ...overwrite,
+      allow: Array.isArray(overwrite.allow) ? overwrite.allow.map(normalizePermissionFlag) : overwrite.allow,
+      deny: Array.isArray(overwrite.deny) ? overwrite.deny.map(normalizePermissionFlag) : overwrite.deny,
+    }));
+  }
   return options;
 }
 

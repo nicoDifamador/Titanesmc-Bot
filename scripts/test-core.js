@@ -207,6 +207,10 @@ async function testDiscordCompatibilityHelpers() {
   assert.deepEqual(collection.array(), [1, 2]);
   assert.deepEqual(Discord.normalizeChannelCreateArgs("general", { type: "text" }), { name: "general", type: Discord.ChannelType.GuildText });
   assert.equal(Discord.normalizeChannelCreateArgs({ name: "voice", type: "voice" }).type, Discord.ChannelType.GuildVoice);
+  assert.deepEqual(
+    Discord.normalizeChannelCreateArgs({ name: "welcome", permissionOverwrites: [{ allow: ["READ_MESSAGE_HISTORY"], deny: ["SEND_MESSAGES"] }] }).permissionOverwrites[0],
+    { allow: [Discord.PermissionFlagsBits.ReadMessageHistory], deny: [Discord.PermissionFlagsBits.SendMessages] },
+  );
   const embed = new Discord.MessageEmbed().addField("Estado", "OK", true);
   assert.deepEqual(embed.data.fields, [{ name: "Estado", value: "OK", inline: true }]);
   const member = {
