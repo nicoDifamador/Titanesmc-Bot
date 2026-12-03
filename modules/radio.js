@@ -3,11 +3,11 @@
   ////////////////////////////
   const { MessageEmbed } = require("discord.js");
   const Discord = require("discord.js");
+  const { ActionRowBuilder, ButtonBuilder, ButtonStyle } = require("discord.js");
   const config = require("../config")
   //all radio stations
   const { Radiostations } = require("../radiostations.json")
   const radios  =  require("../radiostations.json")
-  const paginationEmbed = require("discord.js-pagination")
   ////////////////////////////
   //////COMMAND BEGIN/////////
   ////////////////////////////
@@ -392,6 +392,26 @@ const Reqeustembed =  new Discord.MessageEmbed()
         Ukraineembed,
         Reqeustembed
         ];  
-    return paginationEmbed(message, pages, ['⏪', '⏩'], 600000);
+    return paginateRadio(message, pages);
 }catch(e){console.log("RADIO:".underline.red + " :: " + e.stack.toString().red)}
+}
+
+async function paginateRadio(message, pages) {
+  if (!pages.length) return;
+  let index = 0;
+  const components = () => [new ActionRowBuilder().addComponents(
+    new ButtonBuilder().setCustomId("radio:previous").setEmoji("⏪").setStyle(ButtonStyle.Secondary).setDisabled(index === 0),
+    new ButtonBuilder().setCustomId("radio:next").setEmoji("⏩").setStyle(ButtonStyle.Secondary).setDisabled(index === pages.length - 1),
+  )];
+  const sent = await message.channel.send({ embeds: [pages[index]], components: components() });
+  const collector = sent.createMessageComponentCollector({ time: 600000 });
+  collector.on("collect", async interaction => {
+    if (interaction.user.id !== message.author.id) {
+      return interaction.reply({ content: "Solo quien solicitó la lista puede navegarla.", ephemeral: true });
+    }
+    index += interaction.customId.endsWith("next") ? 1 : -1;
+    await interaction.update({ embeds: [pages[index]], components: components() });
+  });
+  collector.on("end", () => sent.edit({ components: [] }).catch(() => {}));
+  return sent;
 }
