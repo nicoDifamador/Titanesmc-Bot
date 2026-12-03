@@ -46,13 +46,10 @@ module.exports = {
 			let highestrolepos = message.guild.me.roles.highest.position;
 			console.log(Number(highestrolepos)-1)
 			mutedrole = await message.guild.roles.create({
-					data: {
-						name: 'muted',
-						color: '#222222', //grey color
-						hoist: false, //hoist true
-						position: Number(highestrolepos) - 1, //muted role under highest Bot Role!
-					  //permissions: ["SEND_MESSAGES"]
-					},
+					name: 'muted',
+					color: '#222222', //grey color
+					hoist: false, //hoist true
+					position: Number(highestrolepos) - 1, //muted role under highest Bot Role!
 					reason: 'This role got created, to mute Members!',
 				})
 				.catch(e => {
@@ -71,14 +68,14 @@ module.exports = {
 		}	
 		if(!mutetime || mutetime === undefined) return message.reply("ERROR, please add a TIME! Usage: `mute @User <Time+Format(e.g: 10m)> [REASON]` example: `mute @User 10m He is doing bad stuff!`")
 		
-		await message.guild.channels.cache.forEach(ch => {
-			try{
-				ch.updateOverwrite(mutedrole, { SEND_MESSAGES: false, ADD_REACTIONS: false, CONNECT: false, SPEAK: false });
-			}catch (e) {console.log(e)}
-		})
+		for (const ch of message.guild.channels.cache.values()) {
+			try {
+				await ch.permissionOverwrites.edit(mutedrole, { SendMessages: false, AddReactions: false, Connect: false, Speak: false });
+			} catch (e) { console.log(e.message); }
+		}
 
 		try{
-			member.roles.add(mutedrole);
+			await member.roles.add(mutedrole);
 		}catch{
 			message.channel.send("Something went wrong!")
 		}

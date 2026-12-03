@@ -44,14 +44,14 @@ module.exports = {
 			return message.reply(":x: I cannot access the Role, because it's above me!")
 		}
 		try{
-			member.roles.remove(mutedrole);
+			await member.roles.remove(mutedrole);
 		}catch{
 			message.channel.send("Something went wrong!")
 		}
 		let embed = new Discord.MessageEmbed()
 		.setColor(config.colors.yes)
 		.setTitle(`Unmuted: \`${member.user.tag}\``)
-		.setThumbnail(member.tag.displayAvatarURL({dynamic:true}))
+		.setThumbnail(member.user.displayAvatarURL({dynamic:true}))
 		.setFooter(`By: ${message.author.tag}`, message.author.displayAvatarURL({dynamic:true}))
 		message.channel.send(embed)
 		try{
