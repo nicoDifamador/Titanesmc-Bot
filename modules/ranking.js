@@ -5,6 +5,12 @@ const prefix = config.prefix;
 const embedcolor = config.colors.yes;
 const maximum_leaderboard = config.maximum_leaderboard; //maximum 50 users for the leaderboard!
 
+function safeRankInteger(value, { min = 0, max = 100000 } = {}) {
+    if (!/^\d+$/.test(String(value ?? "").trim())) return null;
+    const parsed = Number(value);
+    return Number.isSafeInteger(parsed) && parsed >= min && parsed <= max ? parsed : null;
+}
+
 module.exports = function (client) {
     const description = {
         name: "RANKING",
@@ -436,7 +442,9 @@ module.exports = function (client) {
                 const key = `${message.guild.id}-${rankuser.id}`;
                 databasing(rankuser);
                 if (!args[1]) return message.reply("PLEASE ADD POINTS TO ADD! Usage: `setxpcounter @USER 2`");
-                client.points.set(key, Number(args[1]), `xpcounter`); //set points to 0
+                const multiplier = safeRankInteger(args[1], { min: 1, max: 100 });
+                if (multiplier === null) return message.reply("El multiplicador debe ser un entero entre 1 y 100.");
+                client.points.set(key, multiplier, `xpcounter`);
                 const embed = new Discord.MessageEmbed()
                 .setColor(embedcolor)
                 .setDescription(`Successfully set XP COUNTER to \`${args[1]}x\` for: \`${rankuser.tag}\``)
@@ -450,7 +458,9 @@ module.exports = function (client) {
         function setglobalxpcounter(){
             try {
                 if (!args[0]) return message.reply("PLEASE ADD POINTS TO ADD! Usage: `setglobalxpcounter 2`");
-                client.points.set(message.guild.id, Number(args[0]), `setglobalxpcounter`); //set points to 0
+                const multiplier = safeRankInteger(args[0], { min: 1, max: 100 });
+                if (multiplier === null) return message.reply("El multiplicador debe ser un entero entre 1 y 100.");
+                client.points.set(message.guild.id, multiplier, `setglobalxpcounter`);
                 const embed = new Discord.MessageEmbed()
                 .setColor(embedcolor)
                 .setDescription(`Successfully set GLOBAL XP COUNTER to \`${args[0]}x\` for: \`${message.guild.name}\``)
@@ -479,8 +489,9 @@ module.exports = function (client) {
                 const neededPoints = client.points.get(key, `neededpoints`);
                 let leftpoints = neededPoints - curPoints;
                 if (!args[1] && !amount) return message.reply("PLEASE ADD POINTS TO ADD! Usage: `addpoints @USER 100`");
-                if (!amount) amount = Number(args[1]);
-                if (amount < 0) removepoints(amount);
+                if (!amount) amount = args[1];
+                amount = safeRankInteger(amount);
+                if (amount === null) return message.reply("Los puntos deben ser un entero entre 0 y 100000.");
                 let toaddpoints = amount;
                 addingpoints(toaddpoints, leftpoints);
 
@@ -504,7 +515,7 @@ module.exports = function (client) {
                             .setColor(embedcolor);
                         //send ping and embed message only IF the adding will be completed!
                         if (toaddpoints - leftpoints < newneededPoints)
-                            message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                            message.channel.send(embed).catch(e=>console.log("ranking: " + e));
 
                         addingpoints(toaddpoints - leftpoints, newneededPoints); //Ofc there is still points left to add so... lets do it!
                     } else {
@@ -538,9 +549,9 @@ module.exports = function (client) {
                 const key = `${message.guild.id}-${rankuser.id}`;
                 databasing(rankuser);
 
-                let toaddpoints = Number(args[1]);
                 if (!args[1]) return message.reply("PLEASE ADD POINTS TO SET! Usage: `addpoints @USER 100`");
-                if (Number(args[1]) < 0) args[1] = 0;
+                let toaddpoints = safeRankInteger(args[1]);
+                if (toaddpoints === null) return message.reply("Los puntos deben ser un entero entre 0 y 100000.");
                 const neededPoints = client.points.get(key, `neededpoints`);
                 addingpoints(toaddpoints, neededPoints);
 
@@ -563,7 +574,7 @@ module.exports = function (client) {
                             .setDescription(`You've leveled up to Level: **\`${newLevel}\`**! (Points: \`${newPoints}\` / \`${newneededPoints}\`) `)
                             .setColor(embedcolor);
                         //send ping and embed message
-                        message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                        message.channel.send(embed).catch(e=>console.log("ranking: " + e));
 
                         addingpoints(toaddpoints - neededPoints, newneededPoints); //Ofc there is still points left to add so... lets do it!
                     } else {
@@ -600,8 +611,9 @@ module.exports = function (client) {
                 const neededPoints = client.points.get(key, `neededpoints`);
 
                 if (!args[1] && !amount) return message.reply("PLEASE ADD POINTS TO REMOVE! Usage: `addpoints @USER 100`");
-                if (!amount) amount = Number(args[1]);
-                if (amount < 0) addpoints(amount);
+                if (!amount) amount = args[1];
+                amount = safeRankInteger(amount);
+                if (amount === null) return message.reply("Los puntos deben ser un entero entre 0 y 100000.");
 
                 removingpoints(amount, curPoints);
 
@@ -630,7 +642,7 @@ module.exports = function (client) {
                             .setColor(embedcolor);
                         //send ping and embed message only IF the removing will be completed!
                         if (amount - removedpoints < neededPoints)
-                            message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                            message.channel.send(embed).catch(e=>console.log("ranking: " + e));
 
                         removingpoints(amount - removedpoints, newneededPoints); //Ofc there is still points left to add so... lets do it!
                     } else {
@@ -668,8 +680,9 @@ module.exports = function (client) {
                 databasing(rankuser);
                 let newLevel = client.points.get(key, `level`);
                 if (!args[1]) return message.reply("Please add the amount of Levels you want to add to! Usage: addlevel @User 4");
-                if (Number(args[1]) < 0) args[1] = 0;
-                for (let i = 0; i < Number(args[1]); i++) {
+                const levels = safeRankInteger(args[1], { min: 0, max: 1000 });
+                if (levels === null) return message.reply("Los niveles deben ser un entero entre 0 y 1000.");
+                for (let i = 0; i < levels; i++) {
                     client.points.set(key, 0, `points`); //set points to 0
                     client.points.inc(key, `level`); //add 1 to level
                     //HARDING UP!
@@ -686,7 +699,7 @@ module.exports = function (client) {
                     }))
                     .setDescription(`You've leveled up to Level: **\`${newLevel}\`**! (Points: \`${newPoints}\` / \`${newneededPoints}\`) `)
                     .setColor(embedcolor);
-                message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                message.channel.send(embed).catch(e=>console.log("ranking: " + e));
                 rank(rankuser); //also sending the rankcard
                 const sssembed = new Discord.MessageEmbed()
                 .setColor(embedcolor)
@@ -714,8 +727,9 @@ module.exports = function (client) {
                 databasing(rankuser);
 
                 if (!args[1]) return message.reply("Please add the amount of Levels you want to set to! Usage: setlevel @User 3");
-                if (Number(args[1]) < 1) args[1] = 1;
-                client.points.set(key, Number(args[1]), `level`); //set level to the wanted level
+                const requestedLevel = safeRankInteger(args[1], { min: 1, max: 100000 });
+                if (requestedLevel === null) return message.reply("El nivel debe ser un entero entre 1 y 100000.");
+                client.points.set(key, requestedLevel, `level`);
                 client.points.set(key, 0, `points`); //set the points to 0
 
                 let newLevel = client.points.get(key, `level`); //set level to the wanted level
@@ -736,7 +750,7 @@ module.exports = function (client) {
                     }))
                     .setDescription(`You've leveled up to Level: **\`${newLevel}\`**! (Points: \`${newPoints}\` / \`${newneededPoints}\`) `)
                     .setColor(embedcolor);
-                message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                message.channel.send(embed).catch(e=>console.log("ranking: " + e));
                 rank(rankuser); //also sending the rankcard
                 const sssembed = new Discord.MessageEmbed()
                 .setColor(embedcolor)
@@ -764,15 +778,16 @@ module.exports = function (client) {
                 databasing(rankuser);
                 let newLevel = client.points.get(key, `level`);
                 if (!args[1]) return message.reply("Please add the amount of Levels you want to remove to! Usage: removelevel @User 4");
-                if (Number(args[1]) < 0) args[1] = 0;
-                for (let i = 0; i < Number(args[1]); i++) {
+                const levels = safeRankInteger(args[1], { min: 0, max: 1000 });
+                if (levels === null) return message.reply("Los niveles deben ser un entero entre 0 y 1000.");
+                for (let i = 0; i < levels; i++) {
                     client.points.set(key, 0, `points`); //set points to 0
                     client.points.dec(key, `level`); //add 1 to level
                     //HARDING UP!
                     newLevel = client.points.get(key, `level`); //get current NEW level
                     if(newLevel < 1) client.points.set(key, 1 ,`level`); //if smaller then 1 set to 1
                 }
-                snewLevel = client.points.get(key, `level`); //get current NEW level
+                let snewLevel = client.points.get(key, `level`); //get current NEW level
                 let counter = Number(snewLevel) / 4;
 
                 client.points.set(key, 400, `neededpoints`) //set neededpoints to 0 for beeing sure
@@ -790,7 +805,7 @@ module.exports = function (client) {
                     }))
                     .setDescription(`You've leveled down to Level: **\`${newLevel}\`**! (Points: \`${newPoints}\` / \`${newneededPoints}\`) `)
                     .setColor(embedcolor);
-                message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                message.channel.send(embed).catch(e=>console.log("ranking: " + e));
                 rank(rankuser); //also sending the rankcard
                 const sssembed = new Discord.MessageEmbed()
                 .setColor(embedcolor)
@@ -832,7 +847,7 @@ module.exports = function (client) {
                     }))
                     .setDescription(`You've been resetted to Level: **\`1\`**! (Points: \`0\` / \`400\`) `)
                     .setColor(embedcolor);
-                message.channel.send(rankuser, embed).catch(e=>console.log("ranking: " + e));
+                message.channel.send(embed).catch(e=>console.log("ranking: " + e));
                 rank(rankuser); //also sending the rankcard
                 const sssembed = new Discord.MessageEmbed()
                 .setColor(embedcolor)
@@ -879,7 +894,10 @@ module.exports = function (client) {
 
         function addrandomall() {
             let maxnum = 5;
-            if (args[0]) maxnum = Number(args[0]);
+            if (args[0]) {
+                maxnum = safeRankInteger(args[0], { min: 1, max: 100 });
+                if (maxnum === null) return message.reply("La cantidad debe ser un entero entre 1 y 100.");
+            }
             let allmembers = message.guild.members.cache.keyArray();
             for (let i = 0; i < allmembers.length; i++) {
                 //Call the databasing function!
