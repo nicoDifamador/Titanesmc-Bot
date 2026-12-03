@@ -5,7 +5,7 @@ const { spawnSync } = require("node:child_process");
 
 const allowMissingToken = process.argv.includes("--allow-missing-token");
 const allowMissingFfmpeg = process.argv.includes("--allow-missing-ffmpeg");
-const production = process.argv.includes("--production");
+const production = process.argv.includes("--production") || process.env.NODE_ENV === "production";
 const errors = [];
 const warnings = [];
 

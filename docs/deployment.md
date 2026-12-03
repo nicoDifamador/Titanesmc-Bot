@@ -23,7 +23,7 @@ Antes de arrancar un staging se puede validar el entorno con `npm run validate:c
 
 `npm start` ejecuta esta validación automáticamente antes de cargar el runtime; un panel no iniciará el bot parcialmente si falta una variable obligatoria o FFmpeg.
 
-Para bloquear explícitamente una configuración no apta para producción, ejecutar `npm run validate:config -- --production`. Este modo rechaza el backend JSON y valores numéricos inválidos; no sustituye la prueba real contra Discord, MariaDB y FFmpeg.
+Para bloquear explícitamente una configuración no apta para producción, ejecutar `npm run validate:config -- --production`. El modo también se activa automáticamente cuando `NODE_ENV=production`; rechaza el backend JSON y valores numéricos inválidos, pero no sustituye la prueba real contra Discord, MariaDB y FFmpeg.
 
 ## Orden recomendado
 

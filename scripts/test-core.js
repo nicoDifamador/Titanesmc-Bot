@@ -167,8 +167,8 @@ async function testTranscriptGeneration() {
 async function testProductionConfigGate() {
   const validator = path.join(__dirname, "validate-config.js");
   const baseEnv = { ...process.env, DISCORD_TOKEN: "", RADIO_GUILD_ID: "", RADIO_VOICE_CHANNEL_ID: "" };
-  const jsonResult = spawnSync(process.execPath, [validator, "--production", "--allow-missing-token", "--allow-missing-ffmpeg"], {
-    env: { ...baseEnv, STORAGE_BACKEND: "json" },
+  const jsonResult = spawnSync(process.execPath, [validator, "--allow-missing-token", "--allow-missing-ffmpeg"], {
+    env: { ...baseEnv, NODE_ENV: "production", STORAGE_BACKEND: "json" },
     encoding: "utf8",
   });
   assert.notEqual(jsonResult.status, 0);
@@ -177,6 +177,7 @@ async function testProductionConfigGate() {
   const mariadbResult = spawnSync(process.execPath, [validator, "--allow-missing-token", "--allow-missing-ffmpeg"], {
     env: {
       ...baseEnv,
+      NODE_ENV: "production",
       STORAGE_BACKEND: "mariadb",
       DB_HOST: "db",
       DB_NAME: "titanesmc",
