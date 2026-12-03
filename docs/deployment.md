@@ -23,4 +23,6 @@ Crear las variables de `.env.example` en el panel. `DISCORD_TOKEN` es obligatori
 6. Para probar MariaDB, ejecutar `database/schema.sql`, configurar `STORAGE_BACKEND=mariadb`, validar la conexión y usar `npm run migrate:json` una sola vez sobre una copia respaldada.
 7. Pasar a producción solo después de completar MariaDB, backups y la auditoría de dependencias.
 
+El proceso registra eventos críticos en formato JSON (rechazos de arranque, errores no controlados y apagado) para que el panel pueda recogerlos sin depender de archivos locales. `SIGTERM` y `SIGINT` cierran la conexión de Discord y el pool MariaDB antes de salir.
+
 No se incluye un despliegue automático ni se solicita el token desde este repositorio.

@@ -8,6 +8,7 @@
 - La categoría `🔞 NSFW Commands` se conserva como referencia histórica, pero no se carga en el runtime de TitanesMC.
 - El arranque sin `DISCORD_TOKEN` falla de forma explícita y no intenta autenticarse.
 - `npm test` cubre imports, sintaxis, operaciones del store JSON, operaciones del store MariaDB con pool simulado y normalización del adaptador musical.
+- El runtime registra rechazos/promesas no controladas, excepciones y apagado ordenado; los comandos asíncronos propagan sus errores al handler central.
 
 ## Riesgos pendientes antes de producción
 

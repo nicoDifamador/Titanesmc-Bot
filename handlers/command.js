@@ -55,7 +55,7 @@ module.exports = client => {
   });
 
   music.on("playSong", (queue, song) => {
-    client.infos.set("global", Number(client.infos.get("global", "songs")) + 1, "songs");
+    client.infos.inc("global", "songs", 1);
     send(queue, "Reproduciendo", `[${song.name}](${song.url})\nDuración: \`${song.formattedDuration}\``);
   });
 

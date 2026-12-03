@@ -35,6 +35,7 @@
 - [ ] Completar la adaptación de identidad, idioma y permisos de TitanesMC.
 - [ ] Añadir integraciones de Minecraft/Velocity.
 - [x] Documentar la preparación de FeatherPanel/Pterodactyl.
+- [x] Añadir manejo de errores async, defaults seguros y apagado ordenado para paneles.
 - [ ] Añadir imagen Docker reproducible si el entorno final la requiere.
 - [ ] Añadir pruebas automatizadas e integración.
 - [ ] Validar despliegue en un entorno de pruebas antes de producción.

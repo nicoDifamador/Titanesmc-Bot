@@ -86,6 +86,7 @@ const functions = require("./functions")
 //databases setups
 const JsonStore = require("./src/storage/JsonStore");
 const MariaDbStore = require("./src/storage/MariaDbStore");
+const { installRuntimeHandlers, serializeError } = require("./src/runtime");
 const storeDefinitions = [
     ["settings", "./databases/settings", "settings"],
     ["setups", "./databases/setups", "setups"],
@@ -113,6 +114,7 @@ if (config.storageBackend.toLowerCase() === "mariadb") {
     client.storageReady = Promise.resolve();
 }
 client.storagePool = databasePool;
+installRuntimeHandlers({ client, getPool: () => databasePool });
 //registering a command setup
 
 client.on("message", async message => {
@@ -120,18 +122,19 @@ client.on("message", async message => {
     if(!message.guild) return;
     //GET THE PREFIX
     let prefix = client.settings.get(message.guild.id, `prefix`);
-    if (prefix === null) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
+    if (!prefix) prefix = config.prefix;           //if not prefix set it to standard prefix in the config file
 
     if (!message.content.startsWith(prefix) && message.content.includes(client.user.id))
         message.reply(new Discord.MessageEmbed().setColor(config.colors.yes).setAuthor(`${message.author.username}, My prefix is ${prefix}, to get started; type ${prefix}help`, message.author.displayAvatarURL({ dynamic: true }), config.links.invite || undefined));
     if(!message.content.startsWith(prefix)) return;
     
     //CHECK IF IN A BOT CHANNEL OR NOT
-    if(client.settings.get(message.guild.id, `botchannel`).toString()!==""){
-        if (!client.settings.get(message.guild.id, `botchannel`).includes(message.channel.id) && !message.member.hasPermission("ADMINISTRATOR")) {
+    const configuredBotChannels = client.settings.get(message.guild.id, "botchannel") || [];
+    if(configuredBotChannels.length > 0){
+        if (!configuredBotChannels.includes(message.channel.id) && !message.member.hasPermission("ADMINISTRATOR")) {
             let leftb = "";
-            for(let i = 0; i < client.settings.get(message.guild.id, `botchannel`).length; i++){
-                leftb  +="<#" +client.settings.get(message.guild.id, `botchannel`)[i] + "> / "
+            for(let i = 0; i < configuredBotChannels.length; i++){
+                leftb  +="<#" + configuredBotChannels[i] + "> / "
             }       
             return functions.embedbuilder(client,5000, message, config.colors.no, `Not in the Bot Chat!`, `There is a Bot chat setup in this GUILD! try using the Bot Commands here: 
             > ${leftb}`)
@@ -168,14 +171,11 @@ client.on("message", async message => {
             timestamps.set(message.author.id, now);
             setTimeout(() => timestamps.delete(message.author.id), cooldownAmount);
 
-            client.infos.set("global", Number(client.infos.get("global", "cmds")) + 1, "cmds");
-            try{
-                command.run(client, message, args, prefix);
-            }catch (error){
-                console.log(error.toString().red)
-                functions.embedbuilder(client,5000, message, "RED", "ERROR: ", "```" + error.toString().substr(0, 100) + "```" + "\n\n**Error got sent to my owner!**")
-                functions.errorbuilder(error.stack.toString().substr(0, 2000))
-            }
+            client.infos.inc("global", "cmds", 1);
+            Promise.resolve(command.run(client, message, args, prefix)).catch(error => {
+                console.error("Command execution failed:", serializeError(error));
+                functions.embedbuilder(client, 5000, message, "RED", "ERROR: ", "```" + String(error).substr(0, 100) + "```" + "\n\n**El error fue registrado para revisión.**");
+            });
         }
     else
         return message.reply(`Unkown command, try: ${prefix}help`)
